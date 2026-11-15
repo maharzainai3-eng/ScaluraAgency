@@ -479,6 +479,66 @@
       font-weight: 800;
     }
 
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+
+    /* Section: The Complete System / Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .service-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #CBD5E1;
+    }
+    .service-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #EFF6FF;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+    .service-card p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .service-metric-tag {
+      font-size: 12px;
+      color: var(--blue);
+      background: #F8FAFC;
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
     /* Section 5: Offer Packaging */
     .tiers-grid {
       display: grid;
@@ -943,7 +1003,7 @@
         grid-template-columns: 1fr;
         gap: 36px;
       }
-      .proof-grid, .problem-grid, .mechanism-grid, .tiers-grid, .testimonials-grid {
+      .proof-grid, .problem-grid, .mechanism-grid, .services-grid, .tiers-grid, .testimonials-grid {
         grid-template-columns: 1fr;
       }
       .footer-top {
@@ -1158,6 +1218,67 @@
             <li><strong>Closed-Loop CRM Job Attribution</strong> reporting</li>
             <li><strong>Weekly Competitor Map Pack</strong> rank tracking</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: THE COMPLETE GROWTH SYSTEM (SERVICES) -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">The Complete Solution</span>
+        <h2>Everything Your Business Needs to <strong>Capture &amp; Book Every Lead</strong></h2>
+        <p>We bundle web design, automated lead response, Google dominance, and CRM tracking into one seamless engine. <strong>No fragmented vendors. No dropped balls.</strong></p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1: Ultra-Fast Website & Funnels -->
+        <div class="service-card">
+          <div class="service-icon-wrap">⚡</div>
+          <h3>High-Speed Conversion Websites</h3>
+          <p>Sub-2 second load on mobile, tap-to-call sticky navigation, and clear friction-free conversion paths built specifically for homeowners and patients.</p>
+          <div class="service-metric-tag">Metric: <strong>&lt;2s Load &amp; Call Conversion Rate</strong></div>
+        </div>
+
+        <!-- Service 2: Missed-Call AI Speed-to-Lead -->
+        <div class="service-card">
+          <div class="service-icon-wrap">📲</div>
+          <h3>Missed-Call AI Text-Back (&lt;30s)</h3>
+          <p>Instant two-way conversational SMS kicks off the moment a call is missed. Triages urgency, answers questions, and books estimates directly into your calendar.</p>
+          <div class="service-metric-tag">Metric: <strong>&lt;30s Response Time (94% Recovery)</strong></div>
+        </div>
+
+        <!-- Service 3: Google Business Profile & Map Pack -->
+        <div class="service-card">
+          <div class="service-icon-wrap">📍</div>
+          <h3>Google Map Pack &amp; Local SEO</h3>
+          <p>Complete GBP overhaul, geo-tagged photo strategy, local citation distribution, and service-area expansion to lock your business into the top 3 Map Pack.</p>
+          <div class="service-metric-tag">Metric: <strong>Top 3 Map Pack Search Position</strong></div>
+        </div>
+
+        <!-- Service 4: Local Services Ads (LSAs) & PPC -->
+        <div class="service-card">
+          <div class="service-icon-wrap">🎯</div>
+          <h3>Local Services Ads (Google Guaranteed)</h3>
+          <p>Full LSA onboarding, background verification guidance, negative keyword sculpturing, and bid optimization so you only pay for verified, booked leads.</p>
+          <div class="service-metric-tag">Metric: <strong>Cost Per Qualified Booked Call</strong></div>
+        </div>
+
+        <!-- Service 5: GoHighLevel CRM & Pipeline Architecture -->
+        <div class="service-card">
+          <div class="service-icon-wrap">⚙️</div>
+          <h3>Automated CRM &amp; Pipeline Engine</h3>
+          <p>Custom deal pipelines, technician dispatch notifications, automated no-show recovery, and multi-channel follow-up sequences running 24/7 in the background.</p>
+          <div class="service-metric-tag">Metric: <strong>100% Lead Follow-Up Coverage</strong></div>
+        </div>
+
+        <!-- Service 6: Automated 5-Star Review Engine -->
+        <div class="service-card">
+          <div class="service-icon-wrap">⭐</div>
+          <h3>Automated 5-Star Review Collector</h3>
+          <p>Trigger review request SMS workflows 2 hours post-job or post-appointment. Automatically filters happy clients to Google Maps to steadily build local authority.</p>
+          <div class="service-metric-tag">Metric: <strong>+8 to 15 Verified 5-Star Reviews/Mo</strong></div>
         </div>
       </div>
     </div>
