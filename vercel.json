@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "routes": [
+    { "src": "/hvac", "dest": "/hvac-funnel.html" },
+    { "src": "/dental", "dest": "/dental-funnel.html" },
+    { "src": "/book", "dest": "/index.html#book" },
+    { "handle": "filesystem" }
+  ]
+}

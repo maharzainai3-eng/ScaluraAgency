@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dental & Medical Patient Acquisition System — Scalura Agency</title>
+  <meta name="description" content="24/7 patient booking engines, automated review generation, and Google Maps dominance for dental and medical practices. HIPAA-compliant workflows that capture after-hours patients.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1A3C8F;
+      --navy-dark: #0D2461;
+      --blue: #2D7DD2;
+      --sky: #4FC3F7;
+      --amber: #F6A623;
+      --amber-hover: #E09217;
+      --bg: #F8FAFF;
+      --text: #1A202C;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    .funnel-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand img { height: 38px; border-radius: 4px; }
+    .brand-title { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .phone-btn {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 8px 14px;
+      background: #EDF2F7;
+      border-radius: 20px;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+    .alert-pill {
+      display: inline-block;
+      background: #EFF6FF;
+      color: var(--blue);
+      border: 1px solid #BFDBFE;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--navy); }
+    .hero-sub {
+      font-size: 18px;
+      color: #475569;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    .funnel-box {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 40px -15px rgba(26,60,143,0.12);
+      margin-bottom: 60px;
+    }
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      text-align: left;
+    }
+    .funnel-form h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .funnel-form p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--amber);
+      color: #1A202C;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--amber-hover); }
+
+    .deliverables-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+    .deliverables-box h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .d-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .d-check { color: #10B981; font-weight: 800; }
+
+    /* Case Study Card */
+    .proof-card-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 36px;
+      text-align: left;
+      margin-bottom: 60px;
+    }
+    .proof-card-box h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+    .proof-card-box p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .funnel-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Header -->
+  <header class="funnel-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo_icon.png" alt="Scalura Logo">
+        <span class="brand-title">SCALURA</span>
+      </a>
+      <div>
+        <a href="tel:18137967646" class="phone-btn">📞 1(813) 796-7646</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="alert-pill">Dental · Med-Spa · Healthcare Practices</div>
+      <h1>Patients Search for Care at 10 PM.<br><span>Are You Capturing Them 24/7?</span></h1>
+      <p class="hero-sub">
+        High-ticket dental implants, cosmetic procedures, and patient inquiries happen outside 9-to-5 clinic hours. Scalura installs automated, compliant patient booking engines that capture, qualify, and confirm appointments without adding front-desk overhead.
+      </p>
+
+      <!-- Funnel Container -->
+      <div class="funnel-box">
+        <div class="funnel-grid">
+          <!-- Form -->
+          <div class="funnel-form">
+            <h3>Request Practice Growth Audit</h3>
+            <p>We’ll evaluate your online booking velocity, Google review pipeline, and local Map Pack positioning.</p>
+            <form onsubmit="event.preventDefault(); alert('Practice audit requested! Zain will reach out to schedule.');">
+              <div class="form-group">
+                <label>Clinic / Practice Name</label>
+                <input type="text" placeholder="e.g. Metro Dental Arts / Glow MedSpa" required>
+              </div>
+              <div class="form-group">
+                <label>Specialty</label>
+                <select required>
+                  <option value="">Select specialty...</option>
+                  <option value="general-dentistry">General & Family Dentistry</option>
+                  <option value="cosmetic-dentistry">Cosmetic Dentistry / Implants</option>
+                  <option value="medspa">Medical Spa / Aesthetics</option>
+                  <option value="specialist">Specialist Medical Clinic</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Direct Contact Phone</label>
+                <input type="tel" placeholder="(555) 000-0000" required>
+              </div>
+              <div class="form-group">
+                <label>Monthly Patient Volume</label>
+                <select required>
+                  <option value="under100">&lt; 100 Patients / mo</option>
+                  <option value="100-300">100 – 300 Patients / mo</option>
+                  <option value="300+">300+ Patients / mo</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-submit">Claim Free Practice Audit →</button>
+            </form>
+          </div>
+
+          <!-- Deliverables Overview -->
+          <div class="deliverables-box">
+            <h4>What Scalura Installs For Your Clinic:</h4>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>24/7 Automated Patient Booking Bot:</strong>
+                <span style="color: var(--muted); display:block;">Captures after-hours website & WhatsApp inquiries and schedules consultations.</span>
+              </div>
+            </div>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>Automated 5-Star Review Generation:</strong>
+                <span style="color: var(--muted); display:block;">Triggers SMS review requests 2 hours post-appointment, building Google dominance.</span>
+              </div>
+            </div>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>Compliant Intake Routing:</strong>
+                <span style="color: var(--muted); display:block;">Captures appointment intent without exposing PHI; integrates cleanly with your EHR/PMS.</span>
+              </div>
+            </div>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>Sub-2s Mobile Practice Portal:</strong>
+                <span style="color: var(--muted); display:block;">Fast-loading, trust-first doctor profiles, treatment overviews, and one-tap booking.</span>
+              </div>
+            </div>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>No-Show Reduction Engine:</strong>
+                <span style="color: var(--muted); display:block;">Multi-channel SMS & email appointment confirmations and reminders.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Healthcare Case Study -->
+      <div class="proof-card-box">
+        <span style="font-size: 11px; font-weight: 700; color: var(--sky); letter-spacing: 2px; text-transform: uppercase;">Real Clinic Result</span>
+        <h3>"After-hours patient requests are no longer missed and our staff saves hours every week."</h3>
+        <p>
+          "Zain automated our doctor and nurse bookings and patient discussions over WhatsApp using GoHighLevel. Our front desk used to drown in follow-ups and after-hours emergency calls were constantly falling through the cracks. Now the system books inquiries autonomously and routes verified appointments straight to our calendar."
+        </p>
+        <div style="font-size: 13px; font-weight: 600; color: var(--sky);">
+          — Clinic Operations Lead · Healthcare Practice · Canada
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

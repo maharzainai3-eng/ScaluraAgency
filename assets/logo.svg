@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" width="520" height="180" fill="none">
+  <defs>
+    <linearGradient id="scGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D7DD2" />
+      <stop offset="100%" stop-color="#1A3C8F" />
+    </linearGradient>
+    <linearGradient id="scGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A3C8F" />
+      <stop offset="100%" stop-color="#0D2461" />
+    </linearGradient>
+    <filter id="drop" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1A3C8F" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Geometric Isometric S Mark -->
+  <g transform="translate(30, 20) scale(0.28)" filter="url(#drop)">
+    <!-- Top Piece of Geometric S -->
+    <path d="M 124 146 L 247 217 L 247 348 L 193 317 L 193 252 L 124 212 Z" fill="url(#scGrad)" />
+    <path d="M 124 146 L 0 217 L 0 348 L 124 277 Z" fill="url(#scGradDark)" />
+    <!-- Bottom Piece of Geometric S -->
+    <path d="M 124 354 L 247 283 L 247 414 L 124 485 Z" fill="url(#scGrad)" />
+    <path d="M 124 354 L 0 425 L 0 294 L 54 325 L 54 390 L 124 350 Z" fill="url(#scGradDark)" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="135" y="92" font-family="'Montserrat', sans-serif" font-size="42" font-weight="800" letter-spacing="4" fill="#1A3C8F">SCALURA</text>
+  <rect x="136" y="104" width="55" height="3" rx="1.5" fill="#2D7DD2" />
+  <text x="204" y="122" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.5" fill="#64748B">GROWTH SYSTEMS FOR LOCAL BUSINESS</text>
+</svg>

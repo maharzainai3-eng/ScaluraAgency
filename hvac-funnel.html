@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HVAC & Contractor Growth Engine — Scalura Agency</title>
+  <meta name="description" content="Never lose another high-ticket HVAC or remodeling job to a missed call. Get 30-second automated text-back, top Google Map Pack rankings, and qualified booked estimates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1A3C8F;
+      --navy-dark: #0D2461;
+      --blue: #2D7DD2;
+      --sky: #4FC3F7;
+      --amber: #F6A623;
+      --amber-hover: #E09217;
+      --bg: #F8FAFF;
+      --text: #1A202C;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Single-Goal Minimal Header (No distraction links) */
+    .funnel-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand img { height: 38px; border-radius: 4px; }
+    .brand-title { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .phone-btn {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 8px 14px;
+      background: #EDF2F7;
+      border-radius: 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+    .alert-pill {
+      display: inline-block;
+      background: #EFF6FF;
+      color: var(--blue);
+      border: 1px solid #BFDBFE;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--navy); }
+    .hero-sub {
+      font-size: 18px;
+      color: #475569;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    /* Form + Calendar Funnel Box */
+    .funnel-box {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 40px -15px rgba(26,60,143,0.12);
+      margin-bottom: 60px;
+    }
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      text-align: left;
+    }
+    .funnel-form h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .funnel-form p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--amber);
+      color: #1A202C;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--amber-hover); }
+
+    .deliverables-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+    .deliverables-box h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .d-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .d-check { color: #10B981; font-weight: 800; }
+
+    /* Comparison Table */
+    .comparison-sec {
+      margin-bottom: 60px;
+    }
+    .comparison-sec h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 30px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .table-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th { background: var(--navy); color: #FFFFFF; padding: 16px 20px; font-weight: 700; }
+    td { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    .col-highlight { background: #F0FDF4; font-weight: 600; color: #166534; }
+
+    /* Sticky Bottom Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+      z-index: 999;
+    }
+    @media (max-width: 768px) {
+      .funnel-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+      .mobile-bar { display: flex; gap: 10px; }
+      .mobile-bar a { flex: 1; text-align: center; font-size: 13px; padding: 10px; }
+      body { padding-bottom: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Header -->
+  <header class="funnel-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo_icon.png" alt="Scalura Logo">
+        <span class="brand-title">SCALURA</span>
+      </a>
+      <div class="header-cta">
+        <a href="tel:18137967646" class="phone-btn">📞 1(813) 796-7646</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="alert-pill">HVAC · Plumbing · Remodeling Growth Engine</div>
+      <h1>Stop Missing $3,000 Jobs<br><span>While You’re In The Field.</span></h1>
+      <p class="hero-sub">
+        When an emergency AC repair or remodeling prospect calls and you don't answer within 60 seconds, they call your competitor. Scalura installs an automated speed-to-lead engine that texts back in &lt;30 seconds and books the estimate on your calendar.
+      </p>
+
+      <!-- Funnel Container -->
+      <div class="funnel-box">
+        <div class="funnel-grid">
+          <!-- Form -->
+          <div class="funnel-form">
+            <h3>Get Your Free Lead Leakage Audit</h3>
+            <p>We'll analyze your current Google ranking, missed call recovery, and cost per booked estimate.</p>
+            <form onsubmit="event.preventDefault(); alert('Request submitted! Zain will contact you within 15 minutes.');">
+              <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" placeholder="e.g. Apex Comfort Heating & Air" required>
+              </div>
+              <div class="form-group">
+                <label>Trade / Niche</label>
+                <select required>
+                  <option value="">Select your trade...</option>
+                  <option value="hvac">HVAC / Heating & Cooling</option>
+                  <option value="plumbing">Plumbing</option>
+                  <option value="remodeling">Kitchen & Bath Remodeling</option>
+                  <option value="roofing">Roofing & General Contracting</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Direct Mobile Phone (for audit delivery)</label>
+                <input type="tel" placeholder="(555) 000-0000" required>
+              </div>
+              <div class="form-group">
+                <label>Current Monthly Revenue</label>
+                <select required>
+                  <option value="under50k">&lt; $50k / month</option>
+                  <option value="50k-150k">$50k – $150k / month</option>
+                  <option value="150k+">$150k+ / month</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-submit">Claim Free Contractor Audit →</button>
+            </form>
+          </div>
+
+          <!-- Deliverables Overview -->
+          <div class="deliverables-box">
+            <h4>What Gets Installed For Your Business:</h4>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>30-Second Missed-Call AI Text-Back:</strong>
+                <span style="color: var(--muted); display:block;">Immediately engages callers before they search for anyone else.</span>
+              </div>
+            </div>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>Google Map Pack (GBP) Overhaul:</strong>
+                <span style="color: var(--muted); display:block;">Rank #1 to #3 when homeowners search "AC repair near me".</span>
+              </div>
+            </div>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>Local Services Ads (LSA) Verification:</strong>
+                <span style="color: var(--muted); display:block;">Get the Google Guaranteed badge and pay only for real phone calls.</span>
+              </div>
+            </div>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>Sub-2s Mobile Landing Page:</strong>
+                <span style="color: var(--muted); display:block;">Built specifically for tap-to-call mobile conversions.</span>
+              </div>
+            </div>
+            <div class="d-item">
+              <span class="d-check">✓</span>
+              <div>
+                <strong>Closed-Loop CRM Attribution:</strong>
+                <span style="color: var(--muted); display:block;">Track exact ROI per technician and crew.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Before / After Contrast -->
+      <div class="comparison-sec">
+        <h2>The Contrast: How Scalura Changes Your Business</h2>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Standard Contractor Setup</th>
+                <th class="col-highlight">With Scalura System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Missed Calls</strong></td>
+                <td>Goes to voicemail; 80% hang up and hire competitor</td>
+                <td class="col-highlight">AI texts back in &lt;30s, answers FAQ, books call</td>
+              </tr>
+              <tr>
+                <td><strong>Google Map Pack</strong></td>
+                <td>Stuck on page 2 or 3; losing all free high-intent traffic</td>
+                <td class="col-highlight">Top 3 Map Pack rank with automated review collection</td>
+              </tr>
+              <tr>
+                <td><strong>Website Speed</strong></td>
+                <td>5–8 second load with heavy sliders; 70% bounce</td>
+                <td class="col-highlight">Sub-2 second clean mobile load with click-to-call hero</td>
+              </tr>
+              <tr>
+                <td><strong>Ad Tracking</strong></td>
+                <td>Agency reports "clicks" and "impressions"</td>
+                <td class="col-highlight">Reports actual booked jobs and revenue closed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sticky Mobile Action Bar -->
+  <div class="mobile-bar">
+    <a href="tel:18137967646" class="phone-btn" style="background: var(--navy); color: #fff;">📞 Call Now</a>
+    <a href="#top" class="btn-submit" style="margin: 0; padding: 10px; text-decoration: none;">Get Free Audit</a>
+  </div>
+
+</body>
+</html>

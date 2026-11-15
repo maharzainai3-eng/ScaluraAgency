@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scalura Agency — Complete Growth Systems for Local Businesses & Clinics</title>
+  <meta name="description" content="Scalura installs complete digital growth systems for HVAC, contractors, plumbing, remodeling, and medical practices. High-converting websites, automated lead response, Google dominance, and CRM tracking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1A3C8F;
+      --navy-dark: #0D2461;
+      --blue: #2D7DD2;
+      --sky: #4FC3F7;
+      --amber: #F6A623;
+      --amber-hover: #E09217;
+      --bg-page: #F8FAFF;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+      --text-dark: #1A202C;
+      --text-muted: #64748B;
+      --text-light: #F1F5F9;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(26,60,143,0.06);
+      --shadow-md: 0 10px 25px -5px rgba(26,60,143,0.1);
+      --shadow-lg: 0 20px 40px -10px rgba(13,36,97,0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.15;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .eyebrow-light {
+      color: var(--sky);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 30px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background-color: var(--amber);
+      color: #1A202C;
+      box-shadow: 0 4px 14px rgba(246,166,35,0.35);
+    }
+    .btn-primary:hover {
+      background-color: var(--amber-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(246,166,35,0.45);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-secondary:hover {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-ghost-white {
+      background-color: rgba(255,255,255,0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-ghost-white:hover {
+      background-color: rgba(255,255,255,0.2);
+      border-color: #FFFFFF;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 0;
+    }
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-logo img {
+      height: 42px;
+      width: auto;
+      border-radius: 6px;
+    }
+    .logo-text-block {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .logo-sub {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .phone-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 6px 12px;
+      background: #EDF2F7;
+      border-radius: 20px;
+    }
+    .phone-pill:hover {
+      background: #E2E8F0;
+    }
+
+    /* Section 1: Hero */
+    .hero-section {
+      padding: 80px 0 60px;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-page) 100%);
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 54px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .hero-content h1 span {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-description {
+      font-size: 19px;
+      color: #334155;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--card-border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .hero-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-active {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
+    }
+
+    /* Hero Dashboard Visual Mockup */
+    .hero-mockup-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .mockup-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mockup-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .mockup-body {
+      padding: 24px;
+    }
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .metric-box {
+      background: var(--bg-page);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .metric-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .mockup-live-event {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .event-icon {
+      font-size: 20px;
+    }
+    .event-details {
+      font-size: 12px;
+      color: #065F46;
+    }
+    .event-details strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    /* Section 2: Authority & Proof Marquee */
+    .proof-banner {
+      background: #FFFFFF;
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+      padding: 24px 0;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .proof-item h4 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .proof-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Section 3: The Problem */
+    .section {
+      padding: 90px 0;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+    .section-header h2 {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .section-header p {
+      font-size: 17px;
+      color: var(--text-muted);
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+    .problem-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    .problem-card:hover {
+      transform: translateY(-4px);
+    }
+    .card-num {
+      width: 36px;
+      height: 36px;
+      background: #FEE2E2;
+      color: #DC2626;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .problem-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .problem-card p {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .contrast-statement-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 36px 40px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+    .contrast-statement-box h3 {
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .contrast-statement-box p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7;
+    }
+
+    /* Section 4: The 3-Step Mechanism */
+    .mechanism-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+    .mechanism-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 36px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: #EFF6FF;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .mechanism-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .mechanism-card p {
+      font-size: 15px;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+    .deliverable-list {
+      list-style: none;
+    }
+    .deliverable-list li {
+      font-size: 14px;
+      color: #334155;
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .deliverable-list li::before {
+      content: "✓";
+      color: #10B981;
+      font-weight: 800;
+    }
+
+    /* Section 5: Offer Packaging */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .tier-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .tier-card.featured {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      transform: scale(1.03);
+      box-shadow: var(--shadow-lg);
+    }
+    .tier-card.featured h3,
+    .tier-card.featured .tier-stage,
+    .tier-card.featured .tier-price {
+      color: #FFFFFF;
+    }
+    .tier-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--amber);
+      color: #1A202C;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+    .tier-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .tier-stage {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .tier-card.featured .tier-stage {
+      color: var(--sky);
+    }
+    .tier-features {
+      list-style: none;
+      margin: 24px 0 32px;
+      flex-grow: 1;
+    }
+    .tier-features li {
+      font-size: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid #F1F5F9;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .tier-card.featured .tier-features li {
+      border-color: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.9);
+    }
+    .tier-boundary-note {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Section 6: About Zain & Authentic Operational Authority */
+    .about-box {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-founder-visual {
+      text-align: center;
+    }
+    .founder-avatar-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--navy);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+    .founder-title-block h4 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .founder-title-block p {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .founder-socials a {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--navy);
+      background: var(--bg-page);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+    }
+    .about-founder-text h3 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+    .about-founder-text p {
+      font-size: 16px;
+      color: #475569;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .about-stats-row {
+      display: flex;
+      gap: 36px;
+      padding-top: 24px;
+      margin-top: 24px;
+      border-top: 1px solid var(--card-border);
+    }
+    .stat-metric-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .stat-metric-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section 7: Real Testimonials */
+    .testimonials-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #FFFFFF;
+      padding: 90px 0;
+    }
+    .testimonials-section h2 {
+      color: #FFFFFF;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      backdrop-filter: blur(10px);
+    }
+    .testimonial-quote {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .testimonial-quote::before {
+      content: "“";
+      font-size: 44px;
+      color: var(--sky);
+      position: absolute;
+      top: -24px;
+      left: -8px;
+      font-family: Georgia, serif;
+      opacity: 0.8;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-initial {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      color: #FFFFFF;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      border: 2px solid var(--sky);
+    }
+    .author-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .author-role {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+    .author-project {
+      font-size: 11px;
+      color: var(--sky);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    /* Section 8: Native Strategy Call Scheduler (BAMFAM) */
+    .scheduler-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-lg);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .scheduler-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+    }
+    .scheduler-info h3 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .scheduler-info p {
+      font-size: 15px;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+    .agenda-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .agenda-icon {
+      color: var(--blue);
+      font-weight: 800;
+    }
+    .phone-support-box {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--card-border);
+    }
+    .phone-support-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 16px;
+      margin-top: 4px;
+    }
+    .calendar-mockup {
+      background: var(--bg-page);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 380px;
+    }
+    .calendar-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .slot-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .slot-pill:hover, .slot-pill.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 60px 0 30px;
+      font-size: 14px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p {
+      margin-top: 14px;
+      line-height: 1.6;
+      max-width: 320px;
+    }
+    .footer-col h5 {
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul a {
+      color: #94A3B8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-col ul a:hover {
+      color: var(--sky);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid, .scheduler-grid, .about-box {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .proof-grid, .problem-grid, .mechanism-grid, .tiers-grid, .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-content h1 {
+        font-size: 38px;
+      }
+      .tier-card.featured {
+        transform: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .about-box { padding: 32px 20px; }
+      .scheduler-card { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo_icon.png" alt="Scalura Agency Logo" />
+        <div class="logo-text-block">
+          <span class="logo-title">SCALURA</span>
+          <span class="logo-sub">Growth Systems</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#mechanism">How It Works</a></li>
+        <li><a href="#services">The System</a></li>
+        <li><a href="#tiers">Offer Tiers</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:18137967646" class="phone-pill">
+          <span>📞</span> 1(813) 796-7646
+        </a>
+        <a href="#book" class="btn btn-primary" style="padding: 10px 18px; font-size: 13px;">Book Call</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">Complete Growth Infrastructure</span>
+        <h1>More Booked Jobs.<br><span>Less Chasing Leads.</span></h1>
+        <p class="hero-description">
+          We install the complete growth system for HVAC companies, contractors, remodelers, and medical practices — fast-converting website, Google Maps dominance, 30-second missed-call automation, and full CRM attribution. All working as one engine.
+        </p>
+        <div class="hero-ctas">
+          <a href="#book" class="btn btn-primary">Book Free Strategy Call →</a>
+          <a href="#problem" class="btn btn-secondary">See Why Leads Leak</a>
+        </div>
+        <div class="hero-badges">
+          <div class="hero-badge-item">
+            <span class="dot-active"></span>
+            <span>Missed-Call Text-Back &lt;30s</span>
+          </div>
+          <div class="hero-badge-item">
+            <span class="dot-active"></span>
+            <span>GoHighLevel Certified Automations</span>
+          </div>
+          <div class="hero-badge-item">
+            <span class="dot-active"></span>
+            <span>Zero Freelancer Juggling</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Dashboard Simulation Visual (No Fake Stock) -->
+      <div class="hero-mockup-card">
+        <div class="mockup-header">
+          <span class="mockup-title">⚡ Scalura Revenue & Attribution Pipeline</span>
+          <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 10px;">Live Data</span>
+        </div>
+        <div class="mockup-body">
+          <div class="metric-row">
+            <div class="metric-box">
+              <div class="metric-num">30s</div>
+              <div class="metric-label">Avg. Lead Speed-to-Response</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num">47</div>
+              <div class="metric-label">Booked Estimates / Month</div>
+            </div>
+          </div>
+          <div class="metric-row" style="margin-bottom: 16px;">
+            <div class="metric-box">
+              <div class="metric-num">$3,450</div>
+              <div class="metric-label">Avg. Value Per Job Closed</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num">98.4%</div>
+              <div class="metric-label">Follow-Up Coverage Rate</div>
+            </div>
+          </div>
+          <div class="mockup-live-event">
+            <div class="event-icon">📲</div>
+            <div class="event-details">
+              <strong>Automated 2-Way Text-Back Fired</strong>
+              Inbound missed call recovered in 18s → Booked on calendar
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PROOF & AUTHORITY BANNER -->
+  <section class="proof-banner">
+    <div class="container proof-grid">
+      <div class="proof-item">
+        <h4>&lt;30 Sec</h4>
+        <p>Lead text-back speed engine</p>
+      </div>
+      <div class="proof-item">
+        <h4>4 Countries</h4>
+        <p>Canada, US, India, Pakistan</p>
+      </div>
+      <div class="proof-item">
+        <h4>100%</h4>
+        <p>Integrated CRM & attribution</p>
+      </div>
+      <div class="proof-item">
+        <h4>5-Star</h4>
+        <p>Automated post-job review flow</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE PROBLEM — DISCONNECTED EXECUTION -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">The Root Bottleneck</span>
+        <h2>Why Most Businesses Bleed Leads Every Single Day</h2>
+        <p>You don't have a lead problem. You have a disconnected execution problem where fragmented parts fail to talk to each other.</p>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="card-num">1</div>
+          <h3>Paid Ads on a Slow Website</h3>
+          <p>You pay Google or Meta $50–$150 per click, but your landing page takes 5 seconds to load on mobile. 70% of homeowners or patients bounce before reading a single word.</p>
+        </div>
+        <div class="problem-card">
+          <div class="card-num">2</div>
+          <h3>Missed Calls on Job Sites</h3>
+          <p>When you're under an air handler, installing pipes, or treating a patient, calls go to voicemail. 80% of high-intent callers hang up and immediately book your competitor.</p>
+        </div>
+        <div class="problem-card">
+          <div class="card-num">3</div>
+          <h3>Fragmented Freelancer Chaos</h3>
+          <p>One person runs ads, another built your WordPress, and nobody manages the CRM. When revenue dips, everyone blames the other person and you pay the bill.</p>
+        </div>
+      </div>
+
+      <div class="contrast-statement-box">
+        <h3>The Single Reality of Local Client Acquisition</h3>
+        <p>"Paid ads without a fast-converting site waste money. A beautiful site without Google visibility stays invisible. And traffic without instant 30-second text-back bleeds high-ticket jobs. When these pieces operate separately, you lose. When we connect them under one roof, you dominate."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: THE PROPRIETARY MECHANISM -->
+  <section class="section" id="mechanism" style="background-color: #FFFFFF;">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Our 3-Phase Installation</span>
+        <h2>How We Install Your Growth Machine</h2>
+        <p>A proven, phased operational sprint designed to stop lead leakage first, then scale booked appointments.</p>
+      </div>
+
+      <div class="mechanism-grid">
+        <div class="mechanism-card">
+          <span class="step-badge">Phase 1 — Day 1 to 7</span>
+          <h3>Diagnose & Plug Leaks</h3>
+          <p>We audit your entire funnel, find exactly where prospects are falling out of your pipeline, and install emergency safety nets.</p>
+          <ul class="deliverable-list">
+            <li>Missed-Call Instant AI Text-Back (&lt;30s)</li>
+            <li>Google Business Profile audit & ranking check</li>
+            <li>Tracking pixels & call recording attribution</li>
+          </ul>
+        </div>
+
+        <div class="mechanism-card">
+          <span class="step-badge">Phase 2 — Day 8 to 21</span>
+          <h3>Build Conversion Engine</h3>
+          <p>We replace your slow, bloated pages with ultra-fast landing pages engineered specifically to get phone calls and booked appointments.</p>
+          <ul class="deliverable-list">
+            <li>Sub-2s mobile conversion architecture</li>
+            <li>Native calendar & intake qualification</li>
+            <li>Automated 5-star review collection flow</li>
+          </ul>
+        </div>
+
+        <div class="mechanism-card">
+          <span class="step-badge">Phase 3 — Day 22 to 30+</span>
+          <h3>Scale & Optimize</h3>
+          <p>With infrastructure sealed, we turn on high-intent Local Service Ads (LSAs) and hyper-targeted search campaigns with strict CPL caps.</p>
+          <ul class="deliverable-list">
+            <li>Google Local Service Ads (LSA) verification</li>
+            <li>Closed-loop CRM job attribution reporting</li>
+            <li>Weekly competitor map pack rank tracking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: OFFER TIERS (REVENUE-PHASE PACKAGING) -->
+  <section class="section" id="tiers">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Transparent Packaging</span>
+        <h2>Systems Built for Your Exact Revenue Phase</h2>
+        <p>We package by where your business currently operates so you only install what generates ROI at your stage.</p>
+      </div>
+
+      <div class="tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div class="tier-title">Kickstart</div>
+          <div class="tier-stage">Under $1M Annual / Under $80k/mo</div>
+          <p style="font-size: 14px; color: var(--text-muted);">For local businesses and single-doctor clinics looking to stop lead leakage and capture every local opportunity.</p>
+          <ul class="tier-features">
+            <li><strong>Ultra-Fast Mobile Website</strong> (Sub-2s load)</li>
+            <li><strong>Missed-Call 2-Way AI Text-Back</strong> (&lt;30s)</li>
+            <li><strong>Google Business Profile</strong> full overhaul</li>
+            <li><strong>Automated Review Engine</strong> (SMS post-job)</li>
+            <li><strong>GoHighLevel CRM Setup</strong> with pipeline</li>
+            <li><strong>1 High-Converting Landing Page</strong></li>
+          </ul>
+          <a href="#book" class="btn btn-secondary">Get Kickstart System →</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="tier-card featured">
+          <div class="tier-badge">Most Popular</div>
+          <div class="tier-title">Accelerate</div>
+          <div class="tier-stage">$1M – $3M Annual Revenue</div>
+          <p style="font-size: 14px; color: rgba(255,255,255,0.85);">For established contractors & practices ready to dominate Google Maps and consistently feed crews with high-ticket jobs.</p>
+          <ul class="tier-features">
+            <li><strong>Everything in Kickstart System</strong></li>
+            <li><strong>Google Local Services Ads (LSAs)</strong> setup & bid tuning</li>
+            <li><strong>Local SEO & Map Pack</strong> multi-city dominance</li>
+            <li><strong>Advanced GHL Automations</strong> & appointment reminders</li>
+            <li><strong>Call Recording & Revenue Attribution</strong> tracking</li>
+            <li><strong>Dedicated Account Manager</strong> & bi-weekly reviews</li>
+          </ul>
+          <a href="#book" class="btn btn-primary" style="background: var(--amber); color: #1A202C;">Book Strategy Call →</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div class="tier-title">Dominance</div>
+          <div class="tier-stage">$3M+ Annual / Multi-Location</div>
+          <p style="font-size: 14px; color: var(--text-muted);">For enterprise home service operators & multi-specialist medical practices scaling aggressively across regions.</p>
+          <ul class="tier-features">
+            <li><strong>Everything in Accelerate System</strong></li>
+            <li><strong>Omnichannel Ad Management</strong> (Google + Meta Ads)</li>
+            <li><strong>Multi-Location Local SEO</strong> architecture</li>
+            <li><strong>Custom CRM & ERP Integration</strong> (ServiceTitan/EHR)</li>
+            <li><strong>Weekly Performance & Leakage Audits</strong></li>
+            <li><strong>Direct Slack Access to Founder</strong></li>
+          </ul>
+          <a href="#book" class="btn btn-secondary">Apply for Enterprise →</a>
+        </div>
+      </div>
+
+      <p class="tier-boundary-note">
+        * Boundary Commitment: We do not sell unbundled a la carte tasks (e.g. "just logo design" or "just SEO"). Partial tactics without connected infrastructure do not solve lead bleeding.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 6: FOUNDER & AUTHENTIC OPERATIONAL AUTHORITY -->
+  <section class="section" id="about" style="background-color: #FFFFFF;">
+    <div class="container">
+      <div class="about-box">
+        <div class="about-founder-visual">
+          <img src="assets/zain_headshot.webp" alt="Zain — Founder, Scalura Agency" class="founder-avatar-img">
+          <div class="founder-title-block">
+            <h4>Zain</h4>
+            <p>Founder & Systems Engineer</p>
+          </div>
+          <div class="founder-socials">
+            <a href="https://www.linkedin.com/in/aizain/" target="_blank" rel="noopener">LinkedIn Profile →</a>
+          </div>
+        </div>
+
+        <div class="about-founder-text">
+          <span class="eyebrow">Real Human Authority</span>
+          <h3>Built by an Engineer Who Got Tired of Watching Good Businesses Lose Leads.</h3>
+          <p>
+            Before founding Scalura, I spent years as an automation engineer and SaaS systems developer, building complex backend pipelines, AI-driven agents, and CRM workflows for healthcare clinics in Canada, marketing agencies in India, and fast-scaling founders in Pakistan.
+          </p>
+          <p>
+            Across dozens of deployments, I uncovered the exact same pattern: business owners were spending hard-earned money on marketing, but lost the revenue because their tech was broken. Inbound calls went unanswered while technicians were on roofs, inquiries sat in email inboxes for hours, and leads vanished to the next competitor on Google.
+          </p>
+          <p>
+            At Scalura, we solve this permanently. We don't build vanity websites or deliver spreadsheets of useless metrics. We install an airtight, unified client acquisition and booking infrastructure that works quietly 24/7 so your team can focus on delivering great service.
+          </p>
+          <div class="about-stats-row">
+            <div>
+              <div class="stat-metric-num">&lt;30s</div>
+              <div class="stat-metric-desc">Automated response time</div>
+            </div>
+            <div>
+              <div class="stat-metric-num">100%</div>
+              <div class="stat-metric-desc">Systems-first execution</div>
+            </div>
+            <div>
+              <div class="stat-metric-num">No Fluff</div>
+              <div class="stat-metric-desc">Attributed revenue focus</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: REAL CLIENT TESTIMONIALS (VERIFIED) -->
+  <section class="testimonials-section" id="results">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 48px;">
+        <span class="eyebrow eyebrow-light">Proven Track Record</span>
+        <h2>What Founders & Clinic Operators Say</h2>
+        <p style="color: rgba(255,255,255,0.8);">Unfiltered feedback from real operators who rely on our systems daily.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            "Zain helped consult and build our GoHighLevel automations. He understood our agency workflows fast and delivered exactly what we needed — pipelines and integrations that just work."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-initial">A</div>
+            <div>
+              <div class="author-name">Ali Asghar</div>
+              <div class="author-role">Founder, TechNorthStar · India</div>
+              <div class="author-project">GHL Consulting & Automation</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            "Zain automated our doctor and nurse bookings and patient discussions over WhatsApp using GHL. After-hours requests are no longer missed and our staff saves hours every week."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-initial">C</div>
+            <div>
+              <div class="author-name">Clinic Operations Lead</div>
+              <div class="author-role">Healthcare Practice · Canada</div>
+              <div class="author-project">Healthcare Booking Automation</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            "Stock tracking, reports, and dashboards — all delivered cleanly. Zain communicates well and ships on time. Highly recommended for any systems or SaaS build."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-initial">Y</div>
+            <div>
+              <div class="author-name">Yousaf</div>
+              <div class="author-role">Founder, Superior · Pakistan</div>
+              <div class="author-project">Inventory & Systems Platform</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">
+            "The profit & loss calculator Zain built changed how I price products. Guessing margins is over — I finally see real numbers per product and make decisions with total confidence."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-initial">H</div>
+            <div>
+              <div class="author-name">Hasnain</div>
+              <div class="author-role">E-commerce Seller · Pakistan</div>
+              <div class="author-project">Operational Analytics Engine</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: RISK REVERSAL & COST OF INACTION -->
+  <section class="section">
+    <div class="container">
+      <div class="contrast-statement-box" style="background: #FFFFFF; color: var(--text-dark); border: 2px solid var(--card-border);">
+        <span class="eyebrow" style="color: #DC2626;">The Math of Inaction</span>
+        <h3 style="color: var(--text-dark); font-size: 30px;">The Cost of Doing Nothing Is Already Costing You Thousands</h3>
+        <p style="color: #475569; max-width: 720px; margin: 16px auto 24px;">
+          If your company misses just 5 calls this month while on jobs or after-hours, and your average customer value is $2,500, that is $12,500 in lost revenue directly deposited into your competitor's bank account. Installing the Scalura system costs a fraction of a single lost job.
+        </p>
+        <a href="#book" class="btn btn-primary">Stop The Lead Leakage Today →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: NATIVE STRATEGY CALL SCHEDULER (BAMFAM) -->
+  <section class="section" id="book" style="background-color: #FFFFFF; padding-top: 20px;">
+    <div class="container">
+      <div class="scheduler-card">
+        <div class="scheduler-grid">
+          <div class="scheduler-info">
+            <span class="eyebrow">Direct Strategy Session</span>
+            <h3>Book Your 30-Minute Growth Architecture Call</h3>
+            <p>
+              We'll review your current website speed, Google Maps profile, ad attribution, and lead response velocity live on screen. No aggressive pitch — just an actionable diagnostic blueprint.
+            </p>
+            <div class="agenda-item">
+              <span class="agenda-icon">✓</span>
+              <span><strong>Audit:</strong> Identify where your inbound calls and clicks currently leak.</span>
+            </div>
+            <div class="agenda-item">
+              <span class="agenda-icon">✓</span>
+              <span><strong>Map:</strong> Preview the exact 3-phase system customized for your trade.</span>
+            </div>
+            <div class="agenda-item">
+              <span class="agenda-icon">✓</span>
+              <span><strong>Economics:</strong> Calculate your exact cost per booked estimate target.</span>
+            </div>
+
+            <div class="phone-support-box">
+              <span style="font-size: 13px; color: var(--text-muted);">Prefer to talk right now?</span>
+              <a href="tel:18137967646" style="text-decoration: none;">
+                <strong>📞 Call: 1(813) 796-7646</strong>
+              </a>
+            </div>
+          </div>
+
+          <!-- GoHighLevel Calendar Embed / Native Booking Container -->
+          <div class="calendar-mockup" style="padding: 12px; background: #FFFFFF; min-height: 650px;">
+            <iframe 
+              src="https://api.leadconnectorhq.com/widget/booking/2tpOJzbtfUGIxaQaapEp" 
+              style="width: 100%; border:none; overflow: hidden; min-height: 620px;" 
+              scrolling="no" 
+              id="ghl_calendar_embed">
+            </iframe>
+            <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+              🔒 Direct GoHighLevel Encrypted Reservation · Instant SMS & Email Confirmation
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 10px;">
+            <img src="assets/logo_icon.png" alt="Scalura Agency Logo" style="height: 38px; border-radius: 4px;" />
+            <div class="logo-text-block">
+              <span class="logo-title" style="color: #FFFFFF;">SCALURA</span>
+              <span class="logo-sub" style="color: var(--sky);">Growth Systems</span>
+            </div>
+          </a>
+          <p>
+            Complete digital growth infrastructure and lead automation engines for HVAC, plumbing, remodeling contractors, and medical practices.
+          </p>
+          <p style="margin-top: 10px; color: #FFFFFF; font-weight: 600;">
+            📞 1(813) 796-7646
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Industries</h5>
+          <ul>
+            <li><a href="hvac-funnel.html">HVAC Contractors</a></li>
+            <li><a href="hvac-funnel.html">Plumbing Services</a></li>
+            <li><a href="hvac-funnel.html">Home Remodelers</a></li>
+            <li><a href="dental-funnel.html">Dental Practices</a></li>
+            <li><a href="dental-funnel.html">Medical Clinics</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Core Solutions</h5>
+          <ul>
+            <li><a href="#services">High-Speed Websites</a></li>
+            <li><a href="#mechanism">Missed-Call AI Text-Back</a></li>
+            <li><a href="#services">Google Business Profile (GBP)</a></li>
+            <li><a href="#services">Local Service Ads (LSAs)</a></li>
+            <li><a href="#services">GoHighLevel CRM Workflows</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#about">About Founder</a></li>
+            <li><a href="#results">Client Case Studies</a></li>
+            <li><a href="https://www.linkedin.com/in/aizain/" target="_blank" rel="noopener">Founder LinkedIn</a></li>
+            <li><a href="#book">Book Strategy Call</a></li>
+            <li><a href="tel:18137967646">Direct Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 Scalura Agency. All rights reserved.
+        </div>
+        <div>
+          Built with speed, precision, and zero wasted motion.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
