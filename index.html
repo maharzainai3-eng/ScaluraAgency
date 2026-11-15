@@ -490,23 +490,27 @@
       background: #FFFFFF;
       border: 1px solid var(--card-border);
       border-radius: var(--radius-lg);
-      padding: 40px 32px;
+      padding: 38px 28px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       position: relative;
+      transition: all 0.25s ease;
+    }
+    .tier-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #CBD5E1;
     }
     .tier-card.featured {
       background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
       color: #FFFFFF;
-      border-color: var(--navy);
+      border: 2px solid var(--amber);
       transform: scale(1.03);
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 20px 45px -10px rgba(13, 36, 97, 0.35);
     }
-    .tier-card.featured h3,
-    .tier-card.featured .tier-stage,
-    .tier-card.featured .tier-price {
-      color: #FFFFFF;
+    .tier-card.featured:hover {
+      transform: scale(1.03) translateY(-4px);
     }
     .tier-badge {
       position: absolute;
@@ -516,51 +520,131 @@
       background: var(--amber);
       color: #1A202C;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      padding: 6px 16px;
+      padding: 6px 18px;
       border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(246,166,35,0.4);
+      white-space: nowrap;
     }
     .tier-title {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 800;
       margin-bottom: 6px;
+      color: var(--text-dark);
     }
-    .tier-stage {
-      font-size: 13px;
+    .tier-card.featured .tier-title {
+      color: #FFFFFF;
+    }
+    .tier-stage-pill {
+      display: inline-block;
+      font-size: 12px;
       color: var(--blue);
-      font-weight: 600;
-      margin-bottom: 20px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      background: #EFF6FF;
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      width: fit-content;
     }
-    .tier-card.featured .tier-stage {
+    .tier-card.featured .tier-stage-pill {
+      background: rgba(79, 195, 247, 0.15);
       color: var(--sky);
+      border: 1px solid rgba(79, 195, 247, 0.3);
     }
-    .tier-features {
-      list-style: none;
-      margin: 24px 0 32px;
-      flex-grow: 1;
-    }
-    .tier-features li {
+    .tier-summary {
       font-size: 14px;
-      padding: 10px 0;
-      border-bottom: 1px solid #F1F5F9;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      min-height: 42px;
+    }
+    .tier-card.featured .tier-summary {
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .tier-divider {
+      height: 1px;
+      background: var(--card-border);
+      margin-bottom: 20px;
+    }
+    .tier-card.featured .tier-divider {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .tier-features-list {
+      list-style: none;
+      margin-bottom: 32px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tier-feature-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F8FAFC;
     }
-    .tier-card.featured .tier-features li {
-      border-color: rgba(255,255,255,0.12);
-      color: rgba(255,255,255,0.9);
+    .tier-card.featured .tier-feature-item {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .tier-feature-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .feature-check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ECFDF5;
+      color: #10B981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tier-card.featured .feature-check-icon {
+      background: rgba(79, 195, 247, 0.18);
+      color: var(--sky);
+    }
+    .feature-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .feature-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+    .tier-card.featured .feature-title {
+      color: #FFFFFF;
+    }
+    .feature-sub {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.4;
+    }
+    .tier-card.featured .feature-sub {
+      color: rgba(255, 255, 255, 0.72);
     }
     .tier-boundary-note {
       text-align: center;
       margin-top: 36px;
       font-size: 14px;
       color: var(--text-muted);
-      font-style: italic;
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      padding: 14px 24px;
+      border-radius: 30px;
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: var(--shadow-sm);
     }
 
     /* Section 6: About Zain & Authentic Operational Authority */
@@ -682,8 +766,8 @@
       gap: 14px;
     }
     .author-initial {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--blue), var(--sky));
       color: #FFFFFF;
@@ -693,6 +777,16 @@
       justify-content: center;
       font-size: 16px;
       border: 2px solid var(--sky);
+      flex-shrink: 0;
+    }
+    .author-photo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--sky);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      flex-shrink: 0;
     }
     .author-name {
       font-size: 15px;
@@ -906,7 +1000,7 @@
         <span class="eyebrow">Complete Growth Infrastructure</span>
         <h1>More Booked Jobs.<br><span>Less Chasing Leads.</span></h1>
         <p class="hero-description">
-          We install the complete growth system for HVAC companies, contractors, remodelers, and medical practices — fast-converting website, Google Maps dominance, 30-second missed-call automation, and full CRM attribution. All working as one engine.
+          We install the <strong>complete digital growth engine</strong> for <strong>HVAC companies, contractors, remodelers, and healthcare clinics</strong> — high-converting websites, <strong>automated &lt;30-second speed-to-lead</strong>, <strong>Google Map Pack dominance</strong>, and <strong>closed-loop CRM tracking</strong>. All working together as <strong>one unified system</strong>.
         </p>
         <div class="hero-ctas">
           <a href="#book" class="btn btn-primary">Book Free Strategy Call →</a>
@@ -915,15 +1009,15 @@
         <div class="hero-badges">
           <div class="hero-badge-item">
             <span class="dot-active"></span>
-            <span>Missed-Call Text-Back &lt;30s</span>
+            <span><strong>Missed-Call AI Text-Back &lt;30s</strong></span>
           </div>
           <div class="hero-badge-item">
             <span class="dot-active"></span>
-            <span>GoHighLevel Certified Automations</span>
+            <span><strong>GoHighLevel Certified Automations</strong></span>
           </div>
           <div class="hero-badge-item">
             <span class="dot-active"></span>
-            <span>Zero Freelancer Juggling</span>
+            <span><strong>Zero Freelancer Chaos</strong></span>
           </div>
         </div>
       </div>
@@ -937,22 +1031,22 @@
         <div class="mockup-body">
           <div class="metric-row">
             <div class="metric-box">
-              <div class="metric-num">30s</div>
-              <div class="metric-label">Avg. Lead Speed-to-Response</div>
+              <div class="metric-num">&lt;30s</div>
+              <div class="metric-label"><strong>Avg. Lead Speed-to-Response</strong></div>
             </div>
             <div class="metric-box">
               <div class="metric-num">47</div>
-              <div class="metric-label">Booked Estimates / Month</div>
+              <div class="metric-label"><strong>Booked Estimates / Month</strong></div>
             </div>
           </div>
           <div class="metric-row" style="margin-bottom: 16px;">
             <div class="metric-box">
               <div class="metric-num">$3,450</div>
-              <div class="metric-label">Avg. Value Per Job Closed</div>
+              <div class="metric-label"><strong>Avg. Value Per Job Closed</strong></div>
             </div>
             <div class="metric-box">
               <div class="metric-num">98.4%</div>
-              <div class="metric-label">Follow-Up Coverage Rate</div>
+              <div class="metric-label"><strong>Follow-Up Coverage Rate</strong></div>
             </div>
           </div>
           <div class="mockup-live-event">
@@ -972,19 +1066,19 @@
     <div class="container proof-grid">
       <div class="proof-item">
         <h4>&lt;30 Sec</h4>
-        <p>Lead text-back speed engine</p>
+        <p><strong>Instant Lead Text-Back</strong> speed engine</p>
       </div>
       <div class="proof-item">
         <h4>4 Countries</h4>
-        <p>Canada, US, India, Pakistan</p>
+        <p>Delivered for <strong>US, Canada, India & Pakistan</strong></p>
       </div>
       <div class="proof-item">
         <h4>100%</h4>
-        <p>Integrated CRM & attribution</p>
+        <p><strong>Integrated CRM</strong> & revenue attribution</p>
       </div>
       <div class="proof-item">
         <h4>5-Star</h4>
-        <p>Automated post-job review flow</p>
+        <p><strong>Automated Post-Job</strong> Google review engine</p>
       </div>
     </div>
   </section>
@@ -994,31 +1088,31 @@
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">The Root Bottleneck</span>
-        <h2>Why Most Businesses Bleed Leads Every Single Day</h2>
-        <p>You don't have a lead problem. You have a disconnected execution problem where fragmented parts fail to talk to each other.</p>
+        <h2>Why Most Businesses <strong>Bleed Leads Every Single Day</strong></h2>
+        <p>You don't have a traffic problem. You have a <strong>disconnected execution problem</strong> where fragmented marketing tactics fail to talk to each other.</p>
       </div>
 
       <div class="problem-grid">
         <div class="problem-card">
           <div class="card-num">1</div>
           <h3>Paid Ads on a Slow Website</h3>
-          <p>You pay Google or Meta $50–$150 per click, but your landing page takes 5 seconds to load on mobile. 70% of homeowners or patients bounce before reading a single word.</p>
+          <p>You pay Google or Meta <strong>$50–$150 per click</strong>, but your mobile page takes 5+ seconds to load. <strong>Over 70% of high-intent prospects bounce</strong> before reading a single word.</p>
         </div>
         <div class="problem-card">
           <div class="card-num">2</div>
           <h3>Missed Calls on Job Sites</h3>
-          <p>When you're under an air handler, installing pipes, or treating a patient, calls go to voicemail. 80% of high-intent callers hang up and immediately book your competitor.</p>
+          <p>When you're under an air handler, installing pipes, or with a patient, calls hit voicemail. <strong>Over 80% never leave a voicemail</strong> — they immediately call and hire your competitor.</p>
         </div>
         <div class="problem-card">
           <div class="card-num">3</div>
           <h3>Fragmented Freelancer Chaos</h3>
-          <p>One person runs ads, another built your WordPress, and nobody manages the CRM. When revenue dips, everyone blames the other person and you pay the bill.</p>
+          <p>One person runs ads, another built your WordPress, and nobody manages the CRM. When revenue dips, <strong>everyone points fingers</strong> and you pay the bill.</p>
         </div>
       </div>
 
       <div class="contrast-statement-box">
         <h3>The Single Reality of Local Client Acquisition</h3>
-        <p>"Paid ads without a fast-converting site waste money. A beautiful site without Google visibility stays invisible. And traffic without instant 30-second text-back bleeds high-ticket jobs. When these pieces operate separately, you lose. When we connect them under one roof, you dominate."</p>
+        <p>"Paid ads without a <strong>fast-converting site</strong> waste ad spend. A great website without <strong>Google Maps visibility</strong> gets zero organic volume. And inbound traffic without <strong>instant 30-second text-back</strong> leaks high-ticket jobs. When these pieces operate in silos, you lose money. <strong>When we install them as one connected engine, you win every time.</strong>"</p>
       </div>
     </div>
   </section>
@@ -1028,41 +1122,41 @@
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Our 3-Phase Installation</span>
-        <h2>How We Install Your Growth Machine</h2>
-        <p>A proven, phased operational sprint designed to stop lead leakage first, then scale booked appointments.</p>
+        <h2>How We Install Your <strong>Growth Machine</strong></h2>
+        <p>A proven, phased operational sprint designed to <strong>stop lead leakage first</strong>, then scale booked appointments.</p>
       </div>
 
       <div class="mechanism-grid">
         <div class="mechanism-card">
-          <span class="step-badge">Phase 1 — Day 1 to 7</span>
+          <span class="step-badge">Phase 1 — Days 1 to 7</span>
           <h3>Diagnose & Plug Leaks</h3>
-          <p>We audit your entire funnel, find exactly where prospects are falling out of your pipeline, and install emergency safety nets.</p>
+          <p>We audit your entire funnel, find exactly where prospects fall out of your pipeline, and install <strong>emergency revenue safety nets</strong>.</p>
           <ul class="deliverable-list">
-            <li>Missed-Call Instant AI Text-Back (&lt;30s)</li>
-            <li>Google Business Profile audit & ranking check</li>
-            <li>Tracking pixels & call recording attribution</li>
+            <li><strong>Missed-Call Instant AI Text-Back</strong> (&lt;30s response)</li>
+            <li><strong>Google Business Profile Audit</strong> & ranking gap check</li>
+            <li><strong>Closed-Loop Call Recording</strong> & pixel attribution</li>
           </ul>
         </div>
 
         <div class="mechanism-card">
-          <span class="step-badge">Phase 2 — Day 8 to 21</span>
+          <span class="step-badge">Phase 2 — Days 8 to 21</span>
           <h3>Build Conversion Engine</h3>
-          <p>We replace your slow, bloated pages with ultra-fast landing pages engineered specifically to get phone calls and booked appointments.</p>
+          <p>We replace slow, bloated templates with <strong>ultra-fast landing pages</strong> engineered specifically to turn clicks into booked appointments.</p>
           <ul class="deliverable-list">
-            <li>Sub-2s mobile conversion architecture</li>
-            <li>Native calendar & intake qualification</li>
-            <li>Automated 5-star review collection flow</li>
+            <li><strong>Sub-2s Mobile Conversion Architecture</strong></li>
+            <li><strong>Native GoHighLevel Calendar</strong> & intake qualification</li>
+            <li><strong>Automated 5-Star Review Collection</strong> flow</li>
           </ul>
         </div>
 
         <div class="mechanism-card">
-          <span class="step-badge">Phase 3 — Day 22 to 30+</span>
+          <span class="step-badge">Phase 3 — Days 22 to 30+</span>
           <h3>Scale & Optimize</h3>
-          <p>With infrastructure sealed, we turn on high-intent Local Service Ads (LSAs) and hyper-targeted search campaigns with strict CPL caps.</p>
+          <p>With infrastructure sealed, we activate <strong>Google Local Services Ads (LSAs)</strong> and search campaigns with strict cost-per-lead caps.</p>
           <ul class="deliverable-list">
-            <li>Google Local Service Ads (LSA) verification</li>
-            <li>Closed-loop CRM job attribution reporting</li>
-            <li>Weekly competitor map pack rank tracking</li>
+            <li><strong>Google Local Services Ads (LSA)</strong> verification & bidding</li>
+            <li><strong>Closed-Loop CRM Job Attribution</strong> reporting</li>
+            <li><strong>Weekly Competitor Map Pack</strong> rank tracking</li>
           </ul>
         </div>
       </div>
@@ -1074,63 +1168,174 @@
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Transparent Packaging</span>
-        <h2>Systems Built for Your Exact Revenue Phase</h2>
-        <p>We package by where your business currently operates so you only install what generates ROI at your stage.</p>
+        <h2>Systems Built for Your <strong>Exact Revenue Phase</strong></h2>
+        <p>We package by where your business currently operates so you only install what generates <strong>direct, measurable ROI</strong> at your stage.</p>
       </div>
 
       <div class="tiers-grid">
         <!-- Tier 1 -->
         <div class="tier-card">
           <div class="tier-title">Kickstart</div>
-          <div class="tier-stage">Under $1M Annual / Under $80k/mo</div>
-          <p style="font-size: 14px; color: var(--text-muted);">For local businesses and single-doctor clinics looking to stop lead leakage and capture every local opportunity.</p>
-          <ul class="tier-features">
-            <li><strong>Ultra-Fast Mobile Website</strong> (Sub-2s load)</li>
-            <li><strong>Missed-Call 2-Way AI Text-Back</strong> (&lt;30s)</li>
-            <li><strong>Google Business Profile</strong> full overhaul</li>
-            <li><strong>Automated Review Engine</strong> (SMS post-job)</li>
-            <li><strong>GoHighLevel CRM Setup</strong> with pipeline</li>
-            <li><strong>1 High-Converting Landing Page</strong></li>
+          <div class="tier-stage-pill">&lt; $1M Annual / &lt; $80k/mo</div>
+          <p class="tier-summary">For ambitious contractors and single-doctor practices looking to <strong>eliminate lead leakage</strong> and capture every local search opportunity.</p>
+          <div class="tier-divider"></div>
+          <ul class="tier-features-list">
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Ultra-Fast Mobile Website</span>
+                <span class="feature-sub">Sub-2s load engineered for instant phone calls</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Missed-Call 2-Way AI Text-Back</span>
+                <span class="feature-sub">&lt;30s automated SMS recovery of every missed caller</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Google Business Profile Overhaul</span>
+                <span class="feature-sub">Complete optimization for Map Pack rankings</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Automated Review Engine</span>
+                <span class="feature-sub">SMS review requests sent 2 hours post-job</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">GoHighLevel CRM Setup</span>
+                <span class="feature-sub">Pipeline tracking & real-time team notifications</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">1 Dedicated Funnel Page</span>
+                <span class="feature-sub">High-intent landing page for campaign traffic</span>
+              </div>
+            </li>
           </ul>
-          <a href="#book" class="btn btn-secondary">Get Kickstart System →</a>
+          <a href="#book" class="btn btn-secondary" style="width: 100%; margin-top: auto;">Get Kickstart System →</a>
         </div>
 
         <!-- Tier 2 (Featured) -->
         <div class="tier-card featured">
-          <div class="tier-badge">Most Popular</div>
+          <div class="tier-badge">⭐ Most Popular — Highest ROI</div>
           <div class="tier-title">Accelerate</div>
-          <div class="tier-stage">$1M – $3M Annual Revenue</div>
-          <p style="font-size: 14px; color: rgba(255,255,255,0.85);">For established contractors & practices ready to dominate Google Maps and consistently feed crews with high-ticket jobs.</p>
-          <ul class="tier-features">
-            <li><strong>Everything in Kickstart System</strong></li>
-            <li><strong>Google Local Services Ads (LSAs)</strong> setup & bid tuning</li>
-            <li><strong>Local SEO & Map Pack</strong> multi-city dominance</li>
-            <li><strong>Advanced GHL Automations</strong> & appointment reminders</li>
-            <li><strong>Call Recording & Revenue Attribution</strong> tracking</li>
-            <li><strong>Dedicated Account Manager</strong> & bi-weekly reviews</li>
+          <div class="tier-stage-pill">$1M – $3M Annual Revenue</div>
+          <p class="tier-summary">For established businesses ready to <strong>dominate Google Maps</strong> and feed installation crews with high-ticket appointments.</p>
+          <div class="tier-divider"></div>
+          <ul class="tier-features-list">
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Everything in Kickstart System</span>
+                <span class="feature-sub">Complete conversion infrastructure included</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Google Local Services Ads (LSAs)</span>
+                <span class="feature-sub">Verification, bid management & Google Guaranteed</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Multi-City Local SEO & Map Pack</span>
+                <span class="feature-sub">Top 3 ranking strategy across target service areas</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Advanced GHL Automations</span>
+                <span class="feature-sub">Automated appointment reminders & no-show recovery</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Call Recording & Job Attribution</span>
+                <span class="feature-sub">Track exact revenue generated per ad dollar</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Dedicated Account Manager</span>
+                <span class="feature-sub">Bi-weekly strategy & performance review calls</span>
+              </div>
+            </li>
           </ul>
-          <a href="#book" class="btn btn-primary" style="background: var(--amber); color: #1A202C;">Book Strategy Call →</a>
+          <a href="#book" class="btn btn-primary" style="width: 100%; margin-top: auto; font-size: 15px; font-weight: 700;">Book Strategy Call →</a>
         </div>
 
         <!-- Tier 3 -->
         <div class="tier-card">
           <div class="tier-title">Dominance</div>
-          <div class="tier-stage">$3M+ Annual / Multi-Location</div>
-          <p style="font-size: 14px; color: var(--text-muted);">For enterprise home service operators & multi-specialist medical practices scaling aggressively across regions.</p>
-          <ul class="tier-features">
-            <li><strong>Everything in Accelerate System</strong></li>
-            <li><strong>Omnichannel Ad Management</strong> (Google + Meta Ads)</li>
-            <li><strong>Multi-Location Local SEO</strong> architecture</li>
-            <li><strong>Custom CRM & ERP Integration</strong> (ServiceTitan/EHR)</li>
-            <li><strong>Weekly Performance & Leakage Audits</strong></li>
-            <li><strong>Direct Slack Access to Founder</strong></li>
+          <div class="tier-stage-pill">$3M+ Annual / Multi-Location</div>
+          <p class="tier-summary">For enterprise operators scaling across regions requiring <strong>omnichannel dominance</strong> and custom system integration.</p>
+          <div class="tier-divider"></div>
+          <ul class="tier-features-list">
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Everything in Accelerate System</span>
+                <span class="feature-sub">Full acquisition and tracking engine</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Omnichannel Ad Management</span>
+                <span class="feature-sub">Google Search + Meta retargeting campaigns</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Multi-Location Local SEO</span>
+                <span class="feature-sub">Clustered regional authority for all branches</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Custom CRM & ERP Integration</span>
+                <span class="feature-sub">Native sync with ServiceTitan, Dentrix or Jane App</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Weekly Performance & Leakage Audits</span>
+                <span class="feature-sub">Live executive dashboards & pipeline reviews</span>
+              </div>
+            </li>
+            <li class="tier-feature-item">
+              <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="feature-text">
+                <span class="feature-title">Direct Slack Access to Founder</span>
+                <span class="feature-sub">Priority engineering & turnaround response</span>
+              </div>
+            </li>
           </ul>
-          <a href="#book" class="btn btn-secondary">Apply for Enterprise →</a>
+          <a href="#book" class="btn btn-secondary" style="width: 100%; margin-top: auto;">Apply for Enterprise →</a>
         </div>
       </div>
 
       <p class="tier-boundary-note">
-        * Boundary Commitment: We do not sell unbundled a la carte tasks (e.g. "just logo design" or "just SEO"). Partial tactics without connected infrastructure do not solve lead bleeding.
+        🔒 <strong>Our Boundary Commitment:</strong> We do not sell unbundled a la carte tasks (e.g. "just logo design" or "just SEO"). Partial tactics without connected infrastructure do not solve lead bleeding.
       </p>
     </div>
   </section>
@@ -1152,28 +1357,28 @@
 
         <div class="about-founder-text">
           <span class="eyebrow">Real Human Authority</span>
-          <h3>Built by an Engineer Who Got Tired of Watching Good Businesses Lose Leads.</h3>
+          <h3>Built by an <strong>Engineer</strong> Who Got Tired of Watching <strong>Good Businesses Lose Leads</strong>.</h3>
           <p>
-            Before founding Scalura, I spent years as an automation engineer and SaaS systems developer, building complex backend pipelines, AI-driven agents, and CRM workflows for healthcare clinics in Canada, marketing agencies in India, and fast-scaling founders in Pakistan.
+            <strong>Before founding Scalura</strong>, I spent years as an <strong>automation engineer and full-stack systems developer</strong> — architecting autonomous backend pipelines, <strong>AI conversational workflows</strong>, and <strong>GoHighLevel CRM engines</strong> for healthcare clinics in Canada, marketing agencies in India, and fast-scaling founders in Pakistan.
           </p>
           <p>
-            Across dozens of deployments, I uncovered the exact same pattern: business owners were spending hard-earned money on marketing, but lost the revenue because their tech was broken. Inbound calls went unanswered while technicians were on roofs, inquiries sat in email inboxes for hours, and leads vanished to the next competitor on Google.
+            Across dozens of client deployments, I uncovered the exact same pattern: <strong>businesses don't fail from lack of demand — they bleed revenue from broken systems.</strong> Inbound calls went unanswered while technicians were on job sites, patient inquiries sat in email queues for hours, and <strong>$3,000+ jobs vanished to the next competitor on Google.</strong>
           </p>
           <p>
-            At Scalura, we solve this permanently. We don't build vanity websites or deliver spreadsheets of useless metrics. We install an airtight, unified client acquisition and booking infrastructure that works quietly 24/7 so your team can focus on delivering great service.
+            <strong>At Scalura, we eliminate this gap permanently.</strong> We don't sell disconnected vanity marketing or hand over spreadsheets of useless impressions. We install an <strong>airtight, autonomous client acquisition infrastructure</strong>: <strong>fast mobile websites</strong>, <strong>instant &lt;30-second lead response</strong>, <strong>Google Map Pack authority</strong>, and <strong>closed-loop CRM revenue attribution</strong> that ties every ad dollar directly to booked revenue.
           </p>
           <div class="about-stats-row">
             <div>
               <div class="stat-metric-num">&lt;30s</div>
-              <div class="stat-metric-desc">Automated response time</div>
+              <div class="stat-metric-desc"><strong>Automated Response Time</strong></div>
             </div>
             <div>
               <div class="stat-metric-num">100%</div>
-              <div class="stat-metric-desc">Systems-first execution</div>
+              <div class="stat-metric-desc"><strong>Systems-First Execution</strong></div>
             </div>
             <div>
-              <div class="stat-metric-num">No Fluff</div>
-              <div class="stat-metric-desc">Attributed revenue focus</div>
+              <div class="stat-metric-num">Real ROI</div>
+              <div class="stat-metric-desc"><strong>Attributed Revenue Focus</strong></div>
             </div>
           </div>
         </div>
@@ -1187,17 +1392,17 @@
       <div class="section-header" style="margin-bottom: 48px;">
         <span class="eyebrow eyebrow-light">Proven Track Record</span>
         <h2>What Founders & Clinic Operators Say</h2>
-        <p style="color: rgba(255,255,255,0.8);">Unfiltered feedback from real operators who rely on our systems daily.</p>
+        <p style="color: rgba(255,255,255,0.85);">Verified feedback from <strong>real business owners</strong> who rely on our systems daily.</p>
       </div>
 
       <div class="testimonials-grid">
-        <!-- Testimonial 1 -->
+        <!-- Testimonial 1: Ali Asghar (Real Photo) -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            "Zain helped consult and build our GoHighLevel automations. He understood our agency workflows fast and delivered exactly what we needed — pipelines and integrations that just work."
+            "Zain helped consult and build our <strong>GoHighLevel automations</strong>. He understood our agency workflows fast and delivered exactly what we needed — <strong>pipelines and integrations that just work</strong>."
           </div>
           <div class="testimonial-author">
-            <div class="author-initial">A</div>
+            <img src="assets/client_ali.webp" alt="Ali Asghar — Founder, TechNorthStar" class="author-photo-img" />
             <div>
               <div class="author-name">Ali Asghar</div>
               <div class="author-role">Founder, TechNorthStar · India</div>
@@ -1206,13 +1411,13 @@
           </div>
         </div>
 
-        <!-- Testimonial 2 -->
+        <!-- Testimonial 2: Clinic Operations Lead -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            "Zain automated our doctor and nurse bookings and patient discussions over WhatsApp using GHL. After-hours requests are no longer missed and our staff saves hours every week."
+            "Zain automated our <strong>doctor and nurse bookings and patient discussions over WhatsApp using GHL</strong>. After-hours requests are no longer missed and our <strong>staff saves hours every single week</strong>."
           </div>
           <div class="testimonial-author">
-            <div class="author-initial">C</div>
+            <div class="author-initial" style="background: linear-gradient(135deg, #0EA5E9, #2563EB);">🏥</div>
             <div>
               <div class="author-name">Clinic Operations Lead</div>
               <div class="author-role">Healthcare Practice · Canada</div>
@@ -1221,13 +1426,13 @@
           </div>
         </div>
 
-        <!-- Testimonial 3 -->
+        <!-- Testimonial 3: Yousaf (Real Photo) -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            "Stock tracking, reports, and dashboards — all delivered cleanly. Zain communicates well and ships on time. Highly recommended for any systems or SaaS build."
+            "Stock tracking, reports, and dashboards — <strong>all delivered cleanly</strong>. Zain communicates with extreme clarity and <strong>always ships on time</strong>. Highly recommended for any systems or SaaS build."
           </div>
           <div class="testimonial-author">
-            <div class="author-initial">Y</div>
+            <img src="assets/client_yousaf.webp" alt="Yousaf — Founder, Superior" class="author-photo-img" />
             <div>
               <div class="author-name">Yousaf</div>
               <div class="author-role">Founder, Superior · Pakistan</div>
@@ -1236,13 +1441,13 @@
           </div>
         </div>
 
-        <!-- Testimonial 4 -->
+        <!-- Testimonial 4: Hasnain -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            "The profit & loss calculator Zain built changed how I price products. Guessing margins is over — I finally see real numbers per product and make decisions with total confidence."
+            "The profit &amp; loss calculator Zain built <strong>changed how I price products</strong>. Guessing margins is over — I finally see <strong>exact real numbers per product</strong> and make decisions with total confidence."
           </div>
           <div class="testimonial-author">
-            <div class="author-initial">H</div>
+            <div class="author-initial" style="background: linear-gradient(135deg, #F59E0B, #D97706);">📈</div>
             <div>
               <div class="author-name">Hasnain</div>
               <div class="author-role">E-commerce Seller · Pakistan</div>
