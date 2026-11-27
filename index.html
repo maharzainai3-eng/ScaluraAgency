@@ -953,6 +953,11 @@
       padding-top: 18px;
       border-top: 1px solid rgba(255,255,255,0.14);
     }
+    .proof-gallery-single {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
     .proof-thumb-card {
       display: block;
       background: rgba(15, 23, 42, 0.45);
@@ -962,7 +967,7 @@
       text-decoration: none;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .proof-thumb-card:hover {
+    a.proof-thumb-card:hover {
       transform: translateY(-2px);
       border-color: var(--sky);
     }
@@ -1009,16 +1014,18 @@
       color: rgba(255,255,255,0.92);
       margin-bottom: 24px;
       position: relative;
+      padding-left: 20px;
     }
     .testimonial-quote::before {
       content: "“";
-      font-size: 44px;
+      font-size: 40px;
       color: var(--sky);
       position: absolute;
-      top: -24px;
-      left: -8px;
+      top: -10px;
+      left: -4px;
       font-family: Georgia, serif;
-      opacity: 0.8;
+      line-height: 1;
+      opacity: 0.85;
     }
     .testimonial-author {
       display: flex;
@@ -1741,7 +1748,7 @@
             <div class="about-project-item">
               <img src="assets/client_makca.png" alt="MAKCA — MAK Chartered Accountants Dubai" class="about-project-avatar">
               <div class="about-project-copy">
-                <strong>MAK Chartered Accountants (<a href="https://makca.co/" target="_blank" rel="noopener">makca.co</a>) — Technical SEO &amp; Website Audit:</strong> Delivered an end-to-end technical audit and search optimization roadmap for a Dubai corporate audit, UAE Corporate Tax, and business-setup firm — resolving crawl bottlenecks and sharpening service-page structure for competitive UAE search intent.
+                <strong>MAK Chartered Accountants (MAKCA) — Technical SEO &amp; Website Audit:</strong> Delivered an end-to-end technical audit and search optimization roadmap for a premier Dubai corporate audit, UAE Corporate Tax, and business-setup advisory firm — resolving crawl bottlenecks and sharpening service-page architecture so the firm now ranks <strong>#1 organically for branded Dubai searches</strong> with a <strong>5.0 ★ (106 reviews)</strong> Google profile.
               </div>
             </div>
           </div>
@@ -1778,7 +1785,7 @@
         <!-- Featured Wide Proof Card: Yousaf — Superior Book Store -->
         <div class="testimonial-card wide-proof">
           <div class="testimonial-quote">
-            "Stock tracking, multi-user POS, reports, and dashboards — <strong>all delivered cleanly</strong>. Zain communicates clearly and <strong>always ships on time</strong>. From our custom Inventory &amp; POS platform to our 5.0-star local presence on Google, everything was built to work reliably from day one."
+            Stock tracking, multi-user POS billing, reports, and low-stock alerts — <strong>all delivered cleanly</strong>. Zain communicates clearly and <strong>always ships on time</strong>. From our custom Inventory &amp; POS platform to our 5.0-star presence on Google, everything was built to work reliably from day one.
           </div>
           <div class="testimonial-author">
             <img src="assets/client_yousaf.webp" alt="Yousaf — Founder, Superior Book Store" class="author-photo-img" />
@@ -1789,13 +1796,13 @@
             </div>
           </div>
           <div class="proof-gallery-row">
-            <a href="https://superiorbookstore.lovable.app/" target="_blank" rel="noopener" class="proof-thumb-card">
-              <img src="assets/proof_superior_pos.png" alt="Superior Book Store Live Inventory & POS Web App">
+            <div class="proof-thumb-card">
+              <img src="assets/proof_superior_pos.png" alt="Superior Book Store Live Inventory & POS Dashboard">
               <div class="proof-thumb-caption">
-                <strong>Live Inventory &amp; POS Platform</strong>
-                <span>superiorbookstore.lovable.app ↗</span>
+                <strong>Live Inventory &amp; POS Dashboard</strong>
+                <span>Multi-User Admin &amp; Cashier</span>
               </div>
-            </a>
+            </div>
             <a href="https://share.google/61ELiS4DvobJ9QgFj" target="_blank" rel="noopener" class="proof-thumb-card">
               <img src="assets/proof_superior_gbp.png" alt="Superior Book Store 5.0 Star Google Business Profile Proof">
               <div class="proof-thumb-caption">
@@ -1809,7 +1816,7 @@
         <!-- Testimonial 2: Hasnain (Real Photo + Authentic AI/E-Commerce Story) -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            "Running Amazon product promotions alongside my own and client eBay stores meant hours of manual hunting and guessing margins. Zain showed me how to shift to <strong>AI-powered product hunting</strong> and built custom extensions — <strong>automated child-account listing tools</strong> and a <strong>real-time multi-marketplace Profit &amp; Loss calculator</strong>. Hours of tedious manual work now finish in minutes with exact margin clarity."
+            Running Amazon product promotions alongside my own and client eBay stores meant hours of manual hunting and guessing margins. Zain showed me how to shift to <strong>AI-powered product hunting</strong> and built custom extensions — <strong>automated child-account listing tools</strong> and a <strong>real-time multi-marketplace Profit &amp; Loss calculator</strong>. Hours of tedious manual work now finish in minutes with exact margin clarity.
           </div>
           <div class="testimonial-author">
             <img src="assets/client_hasnain.webp" alt="Hasnain — Amazon & eBay Store Operator" class="author-photo-img" />
@@ -1829,7 +1836,7 @@
         <!-- Testimonial 3: Ali Asghar (Real Photo) -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            "Zain stepped straight into our backend, mapped our messy agency workflows, and built <strong>GoHighLevel automations and pipelines that just work</strong>. No fluff, fast turnaround, and clean execution from day one."
+            Zain stepped straight into our backend, mapped our messy agency workflows, and built <strong>GoHighLevel automations and pipelines that just work</strong>. No fluff, fast turnaround, and clean execution from day one.
           </div>
           <div class="testimonial-author">
             <img src="assets/client_ali.webp" alt="Ali Asghar — Founder, TechNorthStar" class="author-photo-img" />
@@ -1844,7 +1851,7 @@
         <!-- Testimonial 4: Clinic Operations Lead -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            "Zain automated our <strong>doctor and nurse bookings and patient discussions over WhatsApp using GHL</strong>. After-hours patient inquiries are no longer missed, and our <strong>front desk saves hours every single week</strong>."
+            Zain automated our <strong>doctor and nurse bookings and patient discussions over WhatsApp using GHL</strong>. After-hours patient inquiries are no longer missed, and our <strong>front desk saves hours every single week</strong>.
           </div>
           <div class="testimonial-author">
             <div class="author-initial" style="background: linear-gradient(135deg, #0EA5E9, #2563EB);">
@@ -1858,17 +1865,26 @@
           </div>
         </div>
 
-        <!-- Testimonial 5: MAKCA Dubai -->
+        <!-- Testimonial 5: MAKCA Dubai (With Real Google SERP Proof Screenshot, No External Site Link) -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            "Delivered a thorough <strong>technical website audit and SEO overhaul</strong> for <a href="https://makca.co/" target="_blank" rel="noopener" style="color: var(--sky); font-weight: 700;">makca.co</a> — optimizing crawl architecture, page health, and search positioning across competitive <strong>Dubai Corporate Tax, VAT, and Audit</strong> services."
+            Conducted a complete <strong>technical website audit and SEO optimization</strong> for MAK Chartered Accountants in Dubai — fixing crawl bottlenecks, structuring Corporate Tax, VAT &amp; Audit pages, and strengthening local search visibility. Today the firm ranks <strong>#1 organically on Google</strong> with a <strong>5.0 ★ (106 reviews)</strong> Dubai profile.
           </div>
           <div class="testimonial-author">
             <img src="assets/client_makca.png" alt="MAKCA — MAK Chartered Accountants Dubai" class="author-photo-img" />
             <div>
               <div class="author-name">MAK Chartered Accountants (MAKCA)</div>
               <div class="author-role">Audit, Tax &amp; Advisory Firm · Dubai, UAE</div>
-              <div class="author-project">Technical Website Audit &amp; Dubai SEO</div>
+              <div class="author-project">Technical SEO Audit &amp; Google Search Ranking</div>
+            </div>
+          </div>
+          <div class="proof-gallery-single">
+            <div class="proof-thumb-card">
+              <img src="assets/proof_makca_seo.png" alt="Google Search Results showing MAK Chartered Accountants ranking #1 organically in Dubai with 5.0 stars and 106 reviews">
+              <div class="proof-thumb-caption">
+                <strong>Google SERP · #1 Organic &amp; 5.0 ★ (106 Reviews)</strong>
+                <span>Verified Google Search</span>
+              </div>
             </div>
           </div>
         </div>
