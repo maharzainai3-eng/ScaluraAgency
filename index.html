@@ -1086,51 +1086,52 @@
     .testimonials-section {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
       color: #FFFFFF;
-      padding: 90px 0;
+      padding: 60px 0;
     }
     .testimonials-section h2 {
       color: #FFFFFF;
     }
     .testimonials-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      align-items: stretch;
     }
     .testimonial-card {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: var(--radius-md);
-      padding: 32px;
+      padding: 22px 22px;
       backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
+      grid-column: span 2;
     }
     .testimonial-card.wide-proof {
-      grid-column: span 2;
+      grid-column: span 3;
     }
     .proof-gallery-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 20px;
-      padding-top: 18px;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .proof-gallery-row.three-up {
+      grid-template-columns: repeat(3, 1fr);
     }
     .proof-gallery-single {
-      margin-top: 20px;
-      padding-top: 18px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid rgba(255,255,255,0.14);
     }
-    .proof-gallery-single .proof-thumb-card img {
-      height: auto;
-      object-fit: contain;
-      background: #FFFFFF;
-    }
     .proof-thumb-card {
-      display: block;
+      display: flex;
+      flex-direction: column;
       background: rgba(15, 23, 42, 0.45);
       border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
       text-decoration: none;
       transition: transform 0.2s ease, border-color 0.2s ease;
@@ -1141,56 +1142,66 @@
     }
     .proof-thumb-card img {
       width: 100%;
-      height: 170px;
+      height: 112px;
       object-fit: cover;
       object-position: top center;
       display: block;
     }
+    .proof-thumb-card.contain-white img {
+      height: 112px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
+    }
     .proof-thumb-caption {
-      padding: 10px 12px;
+      padding: 7px 9px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 11px;
       font-weight: 600;
       color: #FFFFFF;
+      line-height: 1.25;
+      margin-top: auto;
     }
     .proof-thumb-caption span {
       color: var(--sky);
-      font-size: 11px;
+      font-size: 10px;
+      font-weight: 500;
     }
     .tool-chips-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-      padding-top: 16px;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid rgba(255,255,255,0.14);
     }
     .tool-chip {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #E0F2FE;
       background: rgba(79, 195, 247, 0.14);
       border: 1px solid rgba(79, 195, 247, 0.28);
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
     }
     .testimonial-quote {
-      font-size: 15px;
-      line-height: 1.7;
+      font-size: 14px;
+      line-height: 1.55;
       color: rgba(255,255,255,0.92);
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       position: relative;
-      padding-left: 20px;
+      padding-left: 18px;
+      flex-grow: 1;
     }
     .testimonial-quote::before {
       content: "“";
-      font-size: 40px;
+      font-size: 34px;
       color: var(--sky);
       position: absolute;
-      top: -10px;
-      left: -4px;
+      top: -8px;
+      left: -3px;
       font-family: Georgia, serif;
       line-height: 1;
       opacity: 0.85;
@@ -1381,8 +1392,11 @@
       .proof-grid, .problem-grid, .mechanism-grid, .services-grid, .tiers-grid, .testimonials-grid, .inaction-compare-grid {
         grid-template-columns: 1fr;
       }
-      .testimonial-card.wide-proof {
+      .testimonial-card, .testimonial-card.wide-proof {
         grid-column: span 1;
+      }
+      .proof-gallery-row.three-up {
+        grid-template-columns: 1fr;
       }
       .footer-top {
         grid-template-columns: 1fr 1fr;
@@ -2031,83 +2045,121 @@
   <!-- SECTION 7: REAL CLIENT TESTIMONIALS (VERIFIED) -->
   <section class="testimonials-section" id="results">
     <div class="container">
-      <div class="section-header" style="margin-bottom: 48px;">
+      <div class="section-header" style="margin-bottom: 32px;">
         <span class="eyebrow eyebrow-light">Proven Track Record</span>
         <h2>Real Operators. <strong>Real Systems. Verifiable Proof.</strong></h2>
-        <p style="color: rgba(255,255,255,0.85);">Live builds, verified Google listings, and unfiltered feedback from founders and clinics who use our systems every day.</p>
+        <p style="color: rgba(255,255,255,0.85);">Live builds, verified Google listings, and feedback from founders and clinics who run our systems daily.</p>
       </div>
 
       <div class="testimonials-grid">
-        <!-- Featured Wide Proof Card: Yousaf — Superior Book Store -->
+        <!-- Row 1 Left (50%): Yousaf — Superior Book Store -->
         <div class="testimonial-card wide-proof">
           <div class="testimonial-quote">
-            Stock tracking, multi-user POS billing, reports, and low-stock alerts — <strong>all delivered cleanly</strong>. Zain communicates clearly and <strong>always ships on time</strong>. From our custom Inventory &amp; POS platform to our 5.0-star presence on Google, everything was built to work reliably from day one.
+            Stock tracking, multi-user POS billing, reports, and low-stock alerts — <strong>all delivered cleanly</strong>. Zain communicates clearly and <strong>always ships on time</strong>, from our custom POS platform to our 5.0-star Google profile.
           </div>
           <div class="testimonial-author">
             <img src="assets/client_yousaf.webp" alt="Yousaf — Founder, Superior Book Store" class="author-photo-img" />
             <div>
               <div class="author-name">Yousaf</div>
               <div class="author-role">Founder, Superior Book Store · Pakistan</div>
-              <div class="author-project">Custom Inventory &amp; POS Platform + Local Google Presence (5.0 ★)</div>
+              <div class="author-project">Custom Inventory &amp; POS + 5.0 ★ Google Profile</div>
             </div>
           </div>
           <div class="proof-gallery-row">
-            <div class="proof-thumb-card">
+            <div class="proof-thumb-card contain-white">
               <img src="assets/proof_superior_pos.png" alt="Superior Book Store Live Inventory & POS Dashboard">
               <div class="proof-thumb-caption">
-                <strong>Live Inventory &amp; POS Dashboard</strong>
+                <strong>Inventory &amp; POS Dashboard</strong>
                 <span>Multi-User Admin &amp; Cashier</span>
               </div>
             </div>
             <a href="https://share.google/61ELiS4DvobJ9QgFj" target="_blank" rel="noopener" class="proof-thumb-card">
               <img src="assets/proof_superior_gbp.png" alt="Superior Book Store 5.0 Star Google Business Profile Proof">
               <div class="proof-thumb-caption">
-                <strong>5.0 ★ Verified Google Business Profile</strong>
+                <strong>5.0 ★ Google Business Profile</strong>
                 <span>View on Google ↗</span>
               </div>
             </a>
           </div>
         </div>
 
-        <!-- Testimonial 2: Hasnain (Real Photo + Authentic AI/E-Commerce Story) -->
+        <!-- Row 1 Right (50%): Dubai Audit & Tax Advisory Firm -->
+        <div class="testimonial-card wide-proof">
+          <div class="testimonial-quote">
+            Complete <strong>technical website audit &amp; SEO overhaul</strong> for a Dubai Corporate Audit &amp; Tax firm — fixing crawl bottlenecks and page structure so the firm ranks <strong>#1 organically on Google</strong> with <strong>5.0 ★ (106 reviews)</strong> and 83% Site Health.
+          </div>
+          <div class="testimonial-author">
+            <img src="assets/client_makca.png" alt="Dubai Corporate Audit & Tax Advisory Client" class="author-photo-img" />
+            <div>
+              <div class="author-name">Dubai Audit &amp; Tax Advisory Firm</div>
+              <div class="author-role">Corporate Audit, Tax &amp; Advisory · Dubai, UAE</div>
+              <div class="author-project">Technical SEO Audit &amp; #1 Google Ranking</div>
+            </div>
+          </div>
+          <div class="proof-gallery-row three-up">
+            <div class="proof-thumb-card contain-white">
+              <img src="assets/proof_makca_seo.png" alt="Verified Google Business Profile & Search Results in Dubai with 5.0 stars and 106 reviews">
+              <div class="proof-thumb-caption">
+                <strong>5.0 ★ (106) &amp; #1 SERP</strong>
+                <span>Verified Google</span>
+              </div>
+            </div>
+            <div class="proof-thumb-card contain-white">
+              <img src="assets/proof_makca_health.png" alt="Technical Audit: 83% Site Health and 82% Good AI Search Health">
+              <div class="proof-thumb-caption">
+                <strong>83% Site Health</strong>
+                <span>82% AI Search</span>
+              </div>
+            </div>
+            <div class="proof-thumb-card contain-white">
+              <img src="assets/proof_makca_thematic.png" alt="Thematic SEO Audit: HTTPS 100%, Crawlability 96%, Site Performance 92%, Markup 89%">
+              <div class="proof-thumb-caption">
+                <strong>100% HTTPS · 96% Crawl</strong>
+                <span>92% Speed · 89% Markup</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2 Card 1 (33%): Hasnain -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            Running Amazon product promotions alongside my own and client eBay stores meant hours of manual hunting and guessing margins. Zain showed me how to shift to <strong>AI-powered product hunting</strong> and built custom extensions — <strong>automated child-account listing tools</strong> and a <strong>real-time multi-marketplace Profit &amp; Loss calculator</strong>. Hours of tedious manual work now finish in minutes with exact margin clarity.
+            Managing Amazon promotions alongside my own and client eBay stores meant hours of manual work. Zain moved us to <strong>AI product hunting</strong> and built <strong>auto child-account listing tools</strong> plus a <strong>live multi-marketplace P/L calculator</strong> — cutting hours down to minutes.
           </div>
           <div class="testimonial-author">
             <img src="assets/client_hasnain.webp" alt="Hasnain — Amazon & eBay Store Operator" class="author-photo-img" />
             <div>
               <div class="author-name">Hasnain</div>
-              <div class="author-role">Amazon &amp; eBay Store Operator · Pakistan</div>
-              <div class="author-project">AI Product Hunting &amp; Custom Seller Extensions</div>
+              <div class="author-role">Amazon &amp; eBay Operator · Pakistan</div>
+              <div class="author-project">AI Hunting &amp; Seller Extensions</div>
             </div>
           </div>
           <div class="tool-chips-row">
             <span class="tool-chip">🤖 AI Product Hunting</span>
-            <span class="tool-chip">⚡ Auto Child-Account Lister</span>
-            <span class="tool-chip">📊 Live P/L Margin Calculator</span>
+            <span class="tool-chip">⚡ Auto Lister</span>
+            <span class="tool-chip">📊 P/L Calculator</span>
           </div>
         </div>
 
-        <!-- Testimonial 3: Ali Asghar (Real Photo) -->
+        <!-- Row 2 Card 2 (33%): Ali Asghar -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            Zain stepped straight into our backend, mapped our messy agency workflows, and built <strong>GoHighLevel automations and pipelines that just work</strong>. No fluff, fast turnaround, and clean execution from day one.
+            Zain stepped straight into our agency backend, mapped our messy workflows, and built <strong>GoHighLevel automations and pipelines that just work</strong>. No fluff, fast turnaround, and clean execution from day one.
           </div>
           <div class="testimonial-author">
             <img src="assets/client_ali.webp" alt="Ali Asghar — Founder, TechNorthStar" class="author-photo-img" />
             <div>
               <div class="author-name">Ali Asghar</div>
               <div class="author-role">Founder, TechNorthStar · India</div>
-              <div class="author-project">GHL Consulting &amp; Pipeline Automation</div>
+              <div class="author-project">GHL Consulting &amp; Automation</div>
             </div>
           </div>
         </div>
 
-        <!-- Testimonial 4: Clinic Operations Lead -->
+        <!-- Row 2 Card 3 (33%): Clinic Operations Lead -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            Zain automated our <strong>doctor and nurse bookings and patient discussions over WhatsApp using GHL</strong>. After-hours patient inquiries are no longer missed, and our <strong>front desk saves hours every single week</strong>.
+            Zain automated our <strong>doctor and nurse bookings and patient chats over WhatsApp using GHL</strong>. After-hours patient inquiries are never missed, and our <strong>front desk saves hours every week</strong>.
           </div>
           <div class="testimonial-author">
             <div class="author-initial" style="background: linear-gradient(135deg, #0EA5E9, #2563EB);">
@@ -2116,45 +2168,7 @@
             <div>
               <div class="author-name">Clinic Operations Lead</div>
               <div class="author-role">Healthcare Practice · Canada</div>
-              <div class="author-project">WhatsApp &amp; GHL Patient Booking Automation</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 5: Dubai Audit & Tax Advisory Firm -->
-        <div class="testimonial-card">
-          <div class="testimonial-quote">
-            Conducted a complete <strong>technical website audit and SEO optimization</strong> for a Dubai-based Corporate Audit &amp; Tax advisory firm — fixing crawl bottlenecks, structuring Corporate Tax, VAT &amp; Audit pages, and strengthening local search visibility. Today the firm ranks <strong>#1 organically on Google</strong> with a <strong>5.0 ★ (106 reviews)</strong> Dubai profile.
-          </div>
-          <div class="testimonial-author">
-            <img src="assets/client_makca.png" alt="Dubai Corporate Audit & Tax Advisory Client" class="author-photo-img" />
-            <div>
-              <div class="author-name">Dubai Audit &amp; Tax Advisory Firm</div>
-              <div class="author-role">Corporate Audit, Tax &amp; Advisory · Dubai, UAE</div>
-              <div class="author-project">Technical SEO Audit &amp; Google Search Ranking</div>
-            </div>
-          </div>
-          <div class="proof-gallery-single" style="display: flex; flex-direction: column; gap: 12px;">
-            <div class="proof-thumb-card">
-              <img src="assets/proof_makca_seo.png" alt="Verified Google Business Profile & Search Results in Dubai with 5.0 stars and 106 reviews">
-              <div class="proof-thumb-caption">
-                <strong>Google Business Profile · 5.0 ★ (106 Reviews) &amp; #1 Organic</strong>
-                <span>Verified Google Search</span>
-              </div>
-            </div>
-            <div class="proof-gallery-row" style="margin-top: 0; padding-top: 0; border-top: none;">
-              <div class="proof-thumb-card" style="display: flex; flex-direction: column;">
-                <img src="assets/proof_makca_health.png" alt="Technical Audit: 83% Site Health and 82% Good AI Search Health" style="height: auto; flex-grow: 1; object-fit: contain; padding: 8px; background: #FFFFFF;">
-                <div class="proof-thumb-caption">
-                  <strong>Site Health 83% · AI Search 82%</strong>
-                </div>
-              </div>
-              <div class="proof-thumb-card" style="display: flex; flex-direction: column;">
-                <img src="assets/proof_makca_thematic.png" alt="Thematic SEO Audit: HTTPS 100%, Crawlability 96%, Site Performance 92%, Markup 89%" style="height: auto; flex-grow: 1; object-fit: contain; padding: 8px; background: #FFFFFF;">
-                <div class="proof-thumb-caption">
-                  <strong>100% HTTPS · 96% Crawl · 92% Speed</strong>
-                </div>
-              </div>
+              <div class="author-project">WhatsApp &amp; GHL Booking Bot</div>
             </div>
           </div>
         </div>
