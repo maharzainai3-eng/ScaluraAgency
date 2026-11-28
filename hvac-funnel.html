@@ -22,45 +22,85 @@
       --border: #E2E8F0;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; max-width: 100%; }
     .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
     /* Single-Goal Minimal Header (No distraction links) */
     .funnel-header {
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 0;
       position: sticky;
       top: 0;
       z-index: 100;
     }
+    .mobile-call-topbar {
+      display: none;
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 16px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .mobile-call-topbar span { color: var(--sky); }
+    .header-main-bar { padding: 14px 0; }
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
+      flex-shrink: 0;
     }
     .brand img { height: 38px; border-radius: 4px; }
-    .brand-title { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: 1.4px; line-height: 1.05; }
+    .brand-sub { font-size: 8px; font-weight: 700; color: var(--blue); letter-spacing: 1.2px; text-transform: uppercase; margin-top: 2px; }
     .header-cta {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .phone-btn {
       color: var(--navy);
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       text-decoration: none;
       padding: 8px 14px;
       background: #EDF2F7;
-      border-radius: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
+    .header-audit-btn {
+      background: var(--amber);
+      color: #1A202C;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .header-audit-btn:hover { background: var(--amber-hover); }
 
     /* Hero */
     .hero {
@@ -110,6 +150,7 @@
       gap: 36px;
       text-align: left;
     }
+    .funnel-grid > * { min-width: 0; }
     .funnel-form h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 22px;
@@ -178,24 +219,42 @@
     /* Comparison Table */
     .comparison-sec {
       margin-bottom: 60px;
+      text-align: left;
+    }
+    .comparison-sec-header {
+      text-align: center;
+      margin-bottom: 24px;
     }
     .comparison-sec h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 30px;
-      text-align: center;
-      margin-bottom: 24px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .comparison-sec-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
     }
     .table-card {
       background: #FFFFFF;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 12px 30px -14px rgba(13, 36, 97, 0.14);
       overflow: hidden;
     }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-    th { background: var(--navy); color: #FFFFFF; padding: 16px 20px; font-weight: 700; }
-    td { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; table-layout: fixed; }
+    th { background: var(--navy); color: #FFFFFF; padding: 16px 20px; font-weight: 700; font-size: 13.5px; letter-spacing: 0.2px; }
+    th.col-area { width: 20%; background: var(--navy-dark); }
+    th.col-before { width: 40%; background: var(--navy); }
+    th.col-highlight { width: 40%; background: #065F46; color: #FFFFFF; border-left: 2px solid #10B981; }
+    td { padding: 16px 20px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; word-wrap: break-word; }
     tr:last-child td { border-bottom: none; }
-    .col-highlight { background: #F0FDF4; font-weight: 600; color: #166534; }
+    td.area-cell { font-weight: 700; color: var(--navy); background: #F8FAFC; }
+    td.before-cell { color: #475569; background: #FFFFFF; }
+    td.col-highlight { background: #F0FDF4; font-weight: 600; color: #14532D; border-left: 2px solid #BBF7D0; }
 
     /* Sticky Bottom Mobile Bar */
     .mobile-bar {
@@ -204,18 +263,125 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
-      padding: 12px 20px;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+      padding: 10px 14px;
+      box-shadow: 0 -4px 16px rgba(13, 36, 97, 0.10);
       z-index: 999;
     }
     @media (max-width: 768px) {
-      .funnel-grid { grid-template-columns: 1fr; }
+      .funnel-grid { grid-template-columns: 1fr; gap: 24px; }
       h1 { font-size: 32px; }
+      .table-card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+      thead { display: none; }
+      tbody tr {
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 20px -12px rgba(13, 36, 97, 0.12);
+      }
+      tbody tr:last-child { margin-bottom: 0; }
+      td {
+        padding: 0;
+        border-bottom: none;
+      }
+      td.area-cell {
+        background: transparent;
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--navy);
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      td.before-cell {
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        border-left: 4px solid #EF4444;
+        border-radius: 10px;
+        padding: 11px 13px;
+        margin-bottom: 10px;
+        font-size: 13.5px;
+        color: #7F1D1D;
+      }
+      td.before-cell::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #B91C1C;
+        margin-bottom: 4px;
+      }
+      td.col-highlight {
+        background: #F0FDF4;
+        border: 1px solid #86EFAC;
+        border-left: 4px solid #10B981;
+        border-radius: 10px;
+        padding: 11px 13px;
+        font-size: 13.5px;
+        color: #14532D;
+      }
+      td.col-highlight::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #15803D;
+        margin-bottom: 4px;
+      }
       .mobile-bar { display: flex; gap: 10px; }
-      .mobile-bar a { flex: 1; text-align: center; font-size: 13px; padding: 10px; }
-      body { padding-bottom: 70px; }
+      .mobile-bar a {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        font-size: 13.5px;
+        font-weight: 700;
+        padding: 10px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      body { padding-bottom: 72px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .mobile-call-topbar { display: flex; }
+      .header-main-bar { padding: 10px 0; }
+      .brand { gap: 8px; }
+      .brand img { height: 32px; }
+      .brand-title { font-size: 17px; letter-spacing: 1.2px; }
+      .brand-sub { font-size: 7px; letter-spacing: 1px; }
+      .header-cta .phone-btn { display: none; }
+      .header-audit-btn { padding: 8px 13px; font-size: 12.5px; }
+
+      .hero { padding: 28px 0 36px; }
+      .alert-pill { font-size: 11px; padding: 5px 12px; letter-spacing: 0.7px; }
+      h1 { font-size: 29px; line-height: 1.15; margin-bottom: 14px; }
+      .hero-sub { font-size: 15px; margin-bottom: 24px; }
+      .funnel-box { padding: 22px 16px; margin-bottom: 40px; border-radius: 14px; }
+      .deliverables-box { padding: 18px 16px; }
+      .comparison-sec { margin-bottom: 24px; }
+      .comparison-sec h2 { font-size: 24px; }
+      .comparison-sec-sub { font-size: 14px; }
     }
   </style>
 </head>
@@ -223,19 +389,29 @@
 
   <!-- Minimal Header -->
   <header class="funnel-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/logo_icon.png" alt="Scalura Logo">
-        <span class="brand-title">SCALURA</span>
-      </a>
-      <div class="header-cta">
-        <a href="tel:18137967646" class="phone-btn">📞 1(813) 796-7646</a>
+    <a href="tel:18137967646" class="mobile-call-topbar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Tap to Call Direct: <span>1(813) 796-7646</span>
+    </a>
+    <div class="header-main-bar">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo_icon.png" alt="Scalura Logo">
+          <div class="brand-text">
+            <span class="brand-title">SCALURA</span>
+            <span class="brand-sub">Growth Systems</span>
+          </div>
+        </a>
+        <div class="header-cta">
+          <a href="tel:18137967646" class="phone-btn">📞 1(813) 796-7646</a>
+          <a href="#audit-form" class="header-audit-btn">Free Audit</a>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="container">
       <div class="alert-pill">HVAC · Plumbing · Remodeling Growth Engine</div>
       <h1>Stop Missing $3,000 Jobs<br><span>While You’re In The Field.</span></h1>
@@ -244,7 +420,7 @@
       </p>
 
       <!-- Funnel Container -->
-      <div class="funnel-box">
+      <div class="funnel-box" id="audit-form">
         <div class="funnel-grid">
           <!-- Form -->
           <div class="funnel-form">
@@ -325,36 +501,39 @@
 
       <!-- Before / After Contrast -->
       <div class="comparison-sec">
-        <h2>The Contrast: How Scalura Changes Your Business</h2>
+        <div class="comparison-sec-header">
+          <h2>The Contrast: How Scalura Changes Your Business</h2>
+          <p class="comparison-sec-sub">Side-by-side impact when disconnected tools are replaced by one connected speed-to-lead system.</p>
+        </div>
         <div class="table-card">
           <table>
             <thead>
               <tr>
-                <th>Area</th>
-                <th>Standard Contractor Setup</th>
-                <th class="col-highlight">With Scalura System</th>
+                <th class="col-area">Area</th>
+                <th class="col-before">✕ Standard Contractor Setup</th>
+                <th class="col-highlight">✓ With Scalura System</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Missed Calls</strong></td>
-                <td>Goes to voicemail; 80% hang up and hire competitor</td>
-                <td class="col-highlight">AI texts back in &lt;30s, answers FAQ, books call</td>
+                <td class="area-cell">Missed Calls</td>
+                <td class="before-cell" data-label="✕ Standard Contractor Setup">Goes to voicemail; 80% hang up and hire competitor</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">AI texts back in &lt;30s, answers FAQ, books call</td>
               </tr>
               <tr>
-                <td><strong>Google Map Pack</strong></td>
-                <td>Stuck on page 2 or 3; losing all free high-intent traffic</td>
-                <td class="col-highlight">Top 3 Map Pack rank with automated review collection</td>
+                <td class="area-cell">Google Map Pack</td>
+                <td class="before-cell" data-label="✕ Standard Contractor Setup">Stuck on page 2 or 3; losing all free high-intent traffic</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">Top 3 Map Pack rank with automated review collection</td>
               </tr>
               <tr>
-                <td><strong>Website Speed</strong></td>
-                <td>5–8 second load with heavy sliders; 70% bounce</td>
-                <td class="col-highlight">Sub-2 second clean mobile load with click-to-call hero</td>
+                <td class="area-cell">Website Speed</td>
+                <td class="before-cell" data-label="✕ Standard Contractor Setup">5–8 second load with heavy sliders; 70% bounce</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">Sub-2 second clean mobile load with click-to-call hero</td>
               </tr>
               <tr>
-                <td><strong>Ad Tracking</strong></td>
-                <td>Agency reports "clicks" and "impressions"</td>
-                <td class="col-highlight">Reports actual booked jobs and revenue closed</td>
+                <td class="area-cell">Ad Tracking</td>
+                <td class="before-cell" data-label="✕ Standard Contractor Setup">Agency reports "clicks" and "impressions"</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">Reports actual booked jobs and revenue closed</td>
               </tr>
             </tbody>
           </table>
@@ -366,8 +545,8 @@
 
   <!-- Sticky Mobile Action Bar -->
   <div class="mobile-bar">
-    <a href="tel:18137967646" class="phone-btn" style="background: var(--navy); color: #fff;">📞 Call Now</a>
-    <a href="#top" class="btn-submit" style="margin: 0; padding: 10px; text-decoration: none;">Get Free Audit</a>
+    <a href="tel:18137967646" style="background: var(--navy); color: #FFFFFF;">📞 Call Now</a>
+    <a href="#audit-form" style="background: var(--amber); color: #1A202C;">Get Free Audit</a>
   </div>
 
 </body>
