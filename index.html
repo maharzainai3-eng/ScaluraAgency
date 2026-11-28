@@ -32,13 +32,20 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-dark);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    .hero-grid > *, .scheduler-grid > *, .about-box > *, .testimonials-grid > *,
+    .tiers-grid > *, .services-grid > *, .mechanism-grid > *, .problem-grid > *,
+    .inaction-compare-grid > *, .proof-gallery-row > * {
+      min-width: 0;
     }
 
     /* Container */
@@ -117,24 +124,46 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--card-border);
-      padding: 14px 0;
+    }
+    .mobile-call-topbar {
+      display: none;
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      letter-spacing: 0.2px;
+    }
+    .mobile-call-topbar span {
+      color: var(--sky);
+      font-weight: 700;
+    }
+    .header-main-bar {
+      padding: 13px 0;
     }
     .nav-wrapper {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
+      flex-shrink: 0;
     }
     .brand-logo img {
-      height: 42px;
+      height: 40px;
       width: auto;
       border-radius: 6px;
     }
@@ -144,7 +173,7 @@
     }
     .logo-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: 2px;
       color: var(--navy);
@@ -161,8 +190,9 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 22px;
       list-style: none;
+      white-space: nowrap;
     }
     .nav-links a {
       text-decoration: none;
@@ -177,19 +207,28 @@
     .nav-cta {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-cta .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .phone-pill {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 13px;
       font-weight: 600;
       color: var(--navy);
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 8px 14px;
       background: #EDF2F7;
+      border: 1px solid #E2E8F0;
       border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
     }
     .phone-pill:hover {
       background: #E2E8F0;
@@ -250,6 +289,7 @@
       border-radius: 50%;
       background: #10B981;
       box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
+      flex-shrink: 0;
     }
 
     /* Hero Dashboard Visual Mockup */
@@ -1384,13 +1424,20 @@
     }
 
     /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+    }
     @media (max-width: 992px) {
       .hero-grid, .scheduler-grid, .about-box {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 32px;
       }
-      .proof-grid, .problem-grid, .mechanism-grid, .services-grid, .tiers-grid, .testimonials-grid, .inaction-compare-grid {
+      .problem-grid, .mechanism-grid, .services-grid, .tiers-grid, .testimonials-grid, .inaction-compare-grid {
         grid-template-columns: 1fr;
+      }
+      .proof-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
       }
       .testimonial-card, .testimonial-card.wide-proof {
         grid-column: span 1;
@@ -1402,20 +1449,84 @@
         grid-template-columns: 1fr 1fr;
       }
       .hero-content h1 {
-        font-size: 38px;
+        font-size: 40px;
       }
       .tier-card.featured {
+        transform: none;
+        margin-top: 14px;
+      }
+      .tier-card.featured:hover {
         transform: none;
       }
     }
     @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .proof-gallery-row { grid-template-columns: 1fr; }
+      .container { padding: 0 16px; }
+      .mobile-call-topbar { display: flex; }
+      .header-main-bar { padding: 10px 0; }
+      .brand-logo { gap: 8px; }
+      .brand-logo img { height: 32px; }
+      .logo-title { font-size: 17px; letter-spacing: 1.5px; }
+      .logo-sub { font-size: 7px; letter-spacing: 1px; }
+      .nav-cta .phone-pill { display: none; }
+      .nav-cta .btn { padding: 9px 14px !important; font-size: 12.5px !important; }
+
+      .hero-section { padding: 36px 0 40px; }
+      .hero-content h1 { font-size: 33px; line-height: 1.12; margin-bottom: 14px; }
+      .hero-description { font-size: 15.5px; margin-bottom: 22px; }
+      .hero-ctas { flex-direction: column; gap: 12px; margin-bottom: 24px; }
+      .hero-ctas .btn { width: 100%; padding: 14px 20px; }
+      .hero-badges { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 16px; }
+
+      .hero-mockup-card .mockup-header { padding: 14px 16px; gap: 8px; }
+      .hero-mockup-card .mockup-body { padding: 16px; }
+      .metric-row { gap: 10px; margin-bottom: 10px; }
+      .metric-box { padding: 12px; }
+      .metric-num { font-size: 22px; }
+
+      .proof-banner { padding: 20px 0; }
+      .proof-grid { gap: 14px; }
+      .proof-item h4 { font-size: 22px; }
+      .proof-item p { font-size: 12px; }
+
+      .section { padding: 52px 0; }
+      .section-header { margin-bottom: 32px; }
+      .section-header h2 { font-size: 27px; }
+      .section-header p { font-size: 15px; }
+
+      .problem-card, .mechanism-card, .service-card { padding: 24px 20px; }
+      .contrast-statement-box { padding: 26px 20px; }
+      .contrast-statement-box h3 { font-size: 20px; }
+
+      .tier-card { padding: 30px 20px; }
+      .tier-guarantee-strip { flex-direction: column; align-items: stretch; gap: 8px; }
+      .guarantee-pill { justify-content: center; font-size: 12px; padding: 8px 12px; text-align: center; }
+      .tier-boundary-note { padding: 14px 16px; font-size: 13px; border-radius: 12px; }
+
+      .about-box { padding: 28px 18px; gap: 24px; }
+      .founder-avatar-img { width: 140px; height: 140px; }
+      .about-founder-text h3 { font-size: 24px; }
+      .about-founder-text p { font-size: 15px; }
       .about-project-item { flex-direction: column; align-items: flex-start; }
-      .footer-top { grid-template-columns: 1fr; }
+      .about-stats-row { flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+      .stat-metric-num { font-size: 24px; }
+
+      .testimonials-section { padding: 48px 0; }
+      .testimonial-card { padding: 22px 18px; }
+      .proof-gallery-row { grid-template-columns: 1fr; gap: 10px; }
+      .proof-thumb-card img, .proof-thumb-card.contain-white img { height: auto; max-height: 185px; }
+
+      .inaction-showcase { padding: 28px 18px; }
+      .inaction-header { margin-bottom: 24px; }
+      .inaction-header h3 { font-size: 23px; }
+      .compare-col { padding: 20px 16px; }
+
+      .scheduler-card { padding: 24px 14px; }
+      .scheduler-info h3 { font-size: 23px; }
+      .calendar-mockup { padding: 6px 2px !important; min-height: 580px !important; }
+
+      footer { padding: 42px 0 24px; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; }
       .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-      .about-box { padding: 32px 20px; }
-      .scheduler-card { padding: 24px 18px; }
     }
   </style>
 </head>
@@ -1423,27 +1534,33 @@
 
   <!-- Sticky Header -->
   <header>
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand-logo">
-        <img src="assets/logo_icon.png" alt="Scalura Agency Logo" />
-        <div class="logo-text-block">
-          <span class="logo-title">SCALURA</span>
-          <span class="logo-sub">Growth Systems</span>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#mechanism">How It Works</a></li>
-        <li><a href="#services">The System</a></li>
-        <li><a href="#tiers">Offer Tiers</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#results">Results</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="tel:18137967646" class="phone-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          1(813) 796-7646
+    <a href="tel:18137967646" class="mobile-call-topbar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Tap to Call Direct: <span>1(813) 796-7646</span>
+    </a>
+    <div class="header-main-bar">
+      <div class="container nav-wrapper">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/logo_icon.png" alt="Scalura Agency Logo" />
+          <div class="logo-text-block">
+            <span class="logo-title">SCALURA</span>
+            <span class="logo-sub">Growth Systems</span>
+          </div>
         </a>
-        <a href="#book" class="btn btn-primary" style="padding: 10px 18px; font-size: 13px;">Book Call</a>
+        <ul class="nav-links">
+          <li><a href="#mechanism">How It Works</a></li>
+          <li><a href="#services">The System</a></li>
+          <li><a href="#tiers">Offer Tiers</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#results">Results</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="tel:18137967646" class="phone-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            1(813) 796-7646
+          </a>
+          <a href="#book" class="btn btn-primary" style="padding: 10px 18px; font-size: 13px;">Book Call</a>
+        </div>
       </div>
     </div>
   </header>
@@ -1481,7 +1598,7 @@
       <div class="hero-mockup-card">
         <div class="mockup-header">
           <span class="mockup-title">⚡ Scalura Revenue & Attribution Pipeline</span>
-          <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 10px;">Live Data</span>
+          <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;">Live Data</span>
         </div>
         <div class="mockup-body">
           <div class="metric-row">
