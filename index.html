@@ -523,15 +523,70 @@
       border: 1px solid #DBEAFE;
     }
     .mech-icon-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 1px solid #BFDBFE;
       color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      position: relative;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mechanism-card:hover .mech-icon-circle,
+    .mechanism-card:active .mech-icon-circle {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      transform: scale(1.06);
+      box-shadow: 0 8px 18px -6px rgba(26, 60, 143, 0.35);
+    }
+    .mech-icon-circle svg {
+      transition: transform 0.28s ease;
+    }
+    @keyframes iconSearchScan {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.09) rotate(-10deg) translate(-1px, -1px); }
+      60% { transform: scale(1.09) rotate(8deg) translate(1px, 0); }
+    }
+    @keyframes iconMonitorFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.05); }
+    }
+    @keyframes monitorPulseDraw {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -24; }
+    }
+    @keyframes iconAnalyticsRise {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      45% { transform: translate(1.5px, -2px) scale(1.08); }
+    }
+    @keyframes iconRingPulse {
+      0% { box-shadow: 0 0 0 0 rgba(45, 125, 210, 0.26); }
+      70% { box-shadow: 0 0 0 8px rgba(45, 125, 210, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 125, 210, 0); }
+    }
+    .mech-icon-circle.is-search { animation: iconRingPulse 3.2s ease-out infinite; }
+    .mech-icon-circle.is-monitor { animation: iconRingPulse 3.2s ease-out 1.05s infinite; }
+    .mech-icon-circle.is-analytics { animation: iconRingPulse 3.2s ease-out 2.1s infinite; }
+    .mech-icon-circle.is-search svg { animation: iconSearchScan 3.4s ease-in-out infinite; }
+    .mech-icon-circle.is-monitor svg { animation: iconMonitorFloat 3s ease-in-out infinite; }
+    .mech-icon-circle.is-monitor .monitor-pulse {
+      stroke-dasharray: 16 8;
+      animation: monitorPulseDraw 2s linear infinite;
+    }
+    .mech-icon-circle.is-analytics svg { animation: iconAnalyticsRise 2.8s ease-in-out infinite; }
+    .mechanism-card:hover .mech-icon-circle svg {
+      animation-duration: 1.5s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mech-icon-circle, .mech-icon-circle svg, .mech-icon-circle .monitor-pulse, .mech-icon-circle .trend-line,
+      .service-icon-wrap, .service-icon-wrap svg {
+        animation: none !important;
+      }
     }
     .mechanism-card h3 {
       font-size: 22px;
@@ -743,12 +798,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.25s ease;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: iconRingPulse 3.6s ease-out infinite;
     }
-    .service-card:hover .service-icon-wrap {
+    .service-icon-wrap svg {
+      transition: transform 0.28s ease;
+    }
+    .service-card:hover .service-icon-wrap,
+    .service-card:active .service-icon-wrap {
       background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
       color: #FFFFFF;
       border-color: var(--navy);
+      transform: scale(1.06);
+      box-shadow: 0 8px 18px -6px rgba(26, 60, 143, 0.35);
+    }
+    .service-card:hover .service-icon-wrap svg {
+      transform: scale(1.08);
     }
     .service-step-num {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1709,8 +1774,8 @@
         <div class="mechanism-card phase-1">
           <div class="mech-card-top">
             <span class="step-badge">Phase 1 · Days 1–7</span>
-            <div class="mech-icon-circle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <div class="mech-icon-circle is-search">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </div>
           </div>
           <h3>Diagnose &amp; Plug Leaks</h3>
@@ -1749,8 +1814,8 @@
         <div class="mechanism-card phase-2">
           <div class="mech-card-top">
             <span class="step-badge">Phase 2 · Days 8–21</span>
-            <div class="mech-icon-circle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div class="mech-icon-circle is-monitor">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path class="monitor-pulse" d="M6.5 10h2.5l1.5-2.5 2.5 5 1.5-2.5h3"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
           </div>
           <h3>Build Conversion Engine</h3>
@@ -1789,8 +1854,8 @@
         <div class="mechanism-card phase-3">
           <div class="mech-card-top">
             <span class="step-badge">Phase 3 · Days 22–30+</span>
-            <div class="mech-icon-circle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <div class="mech-icon-circle is-analytics">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline class="trend-line" points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
             </div>
           </div>
           <h3>Scale &amp; Optimize</h3>
