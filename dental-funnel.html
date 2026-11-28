@@ -213,6 +213,46 @@
     }
     .d-check { color: #10B981; font-weight: 800; }
 
+    /* Comparison Table */
+    .comparison-sec {
+      margin-bottom: 48px;
+      text-align: left;
+    }
+    .comparison-sec-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .comparison-sec h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .comparison-sec-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .table-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 12px 30px -14px rgba(13, 36, 97, 0.14);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; table-layout: fixed; }
+    th { background: var(--navy); color: #FFFFFF; padding: 16px 20px; font-weight: 700; font-size: 13.5px; letter-spacing: 0.2px; }
+    th.col-area { width: 22%; background: var(--navy-dark); }
+    th.col-before { width: 39%; background: var(--navy); }
+    th.col-highlight { width: 39%; background: #065F46; color: #FFFFFF; border-left: 2px solid #10B981; }
+    td { padding: 16px 20px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; word-wrap: break-word; }
+    tr:last-child td { border-bottom: none; }
+    td.area-cell { font-weight: 700; color: var(--navy); background: #F8FAFC; }
+    td.before-cell { color: #475569; background: #FFFFFF; }
+    td.col-highlight { background: #F0FDF4; font-weight: 600; color: #14532D; border-left: 2px solid #BBF7D0; }
+
     /* Case Study Card */
     .proof-card-box {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
@@ -252,6 +292,78 @@
     @media (max-width: 768px) {
       .funnel-grid { grid-template-columns: 1fr; gap: 24px; }
       h1 { font-size: 32px; }
+      .table-card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+      thead { display: none; }
+      tbody tr {
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 20px -12px rgba(13, 36, 97, 0.12);
+      }
+      tbody tr:last-child { margin-bottom: 0; }
+      td {
+        padding: 0;
+        border-bottom: none;
+      }
+      td.area-cell {
+        background: transparent;
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--navy);
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      td.before-cell {
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        border-left: 4px solid #EF4444;
+        border-radius: 10px;
+        padding: 11px 13px;
+        margin-bottom: 10px;
+        font-size: 13.5px;
+        color: #7F1D1D;
+      }
+      td.before-cell::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #B91C1C;
+        margin-bottom: 4px;
+      }
+      td.col-highlight {
+        background: #F0FDF4;
+        border: 1px solid #86EFAC;
+        border-left: 4px solid #10B981;
+        border-radius: 10px;
+        padding: 11px 13px;
+        font-size: 13.5px;
+        color: #14532D;
+      }
+      td.col-highlight::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #15803D;
+        margin-bottom: 4px;
+      }
       .mobile-bar { display: flex; gap: 10px; }
       .mobile-bar a {
         flex: 1;
@@ -288,6 +400,9 @@
       .deliverables-box { padding: 18px 16px; }
       .proof-card-box { padding: 24px 18px; margin-bottom: 24px; border-radius: 14px; }
       .proof-card-box h3 { font-size: 19px; }
+      .comparison-sec { margin-bottom: 32px; }
+      .comparison-sec h2 { font-size: 24px; }
+      .comparison-sec-sub { font-size: 14px; }
     }
   </style>
 </head>
@@ -320,7 +435,7 @@
   <section class="hero" id="top">
     <div class="container">
       <div class="alert-pill">Dental · Med-Spa · Healthcare Practices</div>
-      <h1>Patients Search for Care at 10 PM.<br><span>Are You Capturing Them 24/7?</span></h1>
+      <h1>Your Patients Are Booking With a Competitor While Your Clinic Is Closed. <span>We Install a 24/7 Booking Engine That Captures Them First.</span></h1>
       <p class="hero-sub">
         High-ticket dental implants, cosmetic procedures, and patient inquiries happen outside 9-to-5 clinic hours. Scalura installs automated, compliant patient booking engines that capture, qualify, and confirm appointments without adding front-desk overhead.
       </p>
@@ -330,37 +445,53 @@
         <div class="funnel-grid">
           <!-- Form -->
           <div class="funnel-form">
-            <h3>Request Practice Growth Audit</h3>
-            <p>We’ll evaluate your online booking velocity, Google review pipeline, and local Map Pack positioning.</p>
-            <form onsubmit="event.preventDefault(); alert('Practice audit requested! Zain will reach out to schedule.');">
-              <div class="form-group">
-                <label>Clinic / Practice Name</label>
-                <input type="text" placeholder="e.g. Metro Dental Arts / Glow MedSpa" required>
+            <div id="dentalStep1">
+              <h3>Claim Your Free $500 Practice Growth Audit</h3>
+              <p>We’ll evaluate your after-hours patient capture, Google review pipeline, and local Map Pack positioning.</p>
+              <form id="dentalAuditForm">
+                <div class="form-group">
+                  <label>Clinic / Practice Name</label>
+                  <input type="text" id="dentalClinic" placeholder="e.g. Metro Dental Arts / Glow MedSpa" required>
+                </div>
+                <div class="form-group">
+                  <label>Specialty</label>
+                  <select id="dentalSpecialty" required>
+                    <option value="">Select specialty...</option>
+                    <option value="general-dentistry">General &amp; Family Dentistry</option>
+                    <option value="cosmetic-dentistry">Cosmetic Dentistry / Implants</option>
+                    <option value="medspa">Medical Spa / Aesthetics</option>
+                    <option value="specialist">Specialist Medical Clinic</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Direct Contact Phone</label>
+                  <input type="tel" id="dentalPhone" placeholder="(555) 000-0000" required>
+                </div>
+                <button type="submit" class="btn-submit">Claim Free $500 Practice Audit →</button>
+                <p style="font-size: 11px; color: var(--muted); margin-top: 8px; margin-bottom: 0;">By submitting, you agree to our <a href="privacy.html" style="color: var(--navy);">Privacy Policy</a> &amp; SMS appointment updates.</p>
+              </form>
+            </div>
+            <div id="dentalStep2" style="display: none;">
+              <div style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 14px;">
+                ✓ Details saved for <span id="dentalSavedName"></span>! Pick a time below to review your clinic's audit live.
               </div>
               <div class="form-group">
-                <label>Specialty</label>
-                <select required>
-                  <option value="">Select specialty...</option>
-                  <option value="general-dentistry">General & Family Dentistry</option>
-                  <option value="cosmetic-dentistry">Cosmetic Dentistry / Implants</option>
-                  <option value="medspa">Medical Spa / Aesthetics</option>
-                  <option value="specialist">Specialist Medical Clinic</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Direct Contact Phone</label>
-                <input type="tel" placeholder="(555) 000-0000" required>
-              </div>
-              <div class="form-group">
-                <label>Monthly Patient Volume</label>
-                <select required>
+                <label>Optional: Monthly Patient Volume</label>
+                <select id="dentalVolume">
+                  <option value="">Prefer not to say / Skip</option>
                   <option value="under100">&lt; 100 Patients / mo</option>
                   <option value="100-300">100 – 300 Patients / mo</option>
                   <option value="300+">300+ Patients / mo</option>
                 </select>
               </div>
-              <button type="submit" class="btn-submit">Claim Free Practice Audit →</button>
-            </form>
+              <iframe
+                id="dentalGhlBooking"
+                src=""
+                style="width: 100%; border: 1px solid var(--border); border-radius: 10px; min-height: 480px; background: #FFFFFF;"
+                scrolling="no">
+              </iframe>
+              <p style="font-size: 12px; color: var(--muted); margin-top: 8px; margin-bottom: 0;">Prefer to call? Reach us directly at <a href="tel:18137967646" style="color: var(--navy); font-weight: 700;">1(813) 796-7646</a>.</p>
+            </div>
           </div>
 
           <!-- Deliverables Overview -->
@@ -405,12 +536,53 @@
         </div>
       </div>
 
+      <!-- Before / After Dental Comparison Table -->
+      <div class="comparison-sec">
+        <div class="comparison-sec-header">
+          <h2>The Contrast: How Scalura Protects Every Patient Inquiry</h2>
+          <p class="comparison-sec-sub">See how automated 24/7 booking and follow-up replace missed after-hours calls and front-desk overload.</p>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-area">Area</th>
+                <th class="col-before">✕ Standard Clinic Setup</th>
+                <th class="col-highlight">✓ With Scalura System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="area-cell">After-Hours Calls</td>
+                <td class="before-cell" data-label="✕ Standard Clinic Setup">Missed; patients call another clinic</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">AI texts back &amp; books consultation 24/7</td>
+              </tr>
+              <tr>
+                <td class="area-cell">Review Volume</td>
+                <td class="before-cell" data-label="✕ Standard Clinic Setup">Stagnant; buried below competitors</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">Automated 5-star SMS invites post-visit</td>
+              </tr>
+              <tr>
+                <td class="area-cell">Appointment No-Shows</td>
+                <td class="before-cell" data-label="✕ Standard Clinic Setup">Empty chairs; zero automated recovery</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">Multi-step SMS &amp; email reminders</td>
+              </tr>
+              <tr>
+                <td class="area-cell">Front-Desk Workload</td>
+                <td class="before-cell" data-label="✕ Standard Clinic Setup">Manual phone tag &amp; sticky notes</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">Automated intake &amp; calendar routing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Real Healthcare Case Study -->
       <div class="proof-card-box">
         <span style="font-size: 11px; font-weight: 700; color: var(--sky); letter-spacing: 2px; text-transform: uppercase;">Real Clinic Result</span>
-        <h3>"After-hours patient requests are no longer missed and our staff saves hours every week."</h3>
+        <h3>After-hours patient requests are no longer missed and our staff saves hours every week.</h3>
         <p>
-          "Zain automated our doctor and nurse bookings and patient discussions over WhatsApp using GoHighLevel. Our front desk used to drown in follow-ups and after-hours emergency calls were constantly falling through the cracks. Now the system books inquiries autonomously and routes verified appointments straight to our calendar."
+          Zain automated our doctor and nurse bookings and patient discussions over WhatsApp using GoHighLevel. Our front desk used to drown in follow-ups and after-hours emergency calls were constantly falling through the cracks. Now the system books inquiries autonomously and routes verified appointments straight to our calendar.
         </p>
         <div style="font-size: 13px; font-weight: 600; color: var(--sky);">
           — Clinic Operations Lead · Healthcare Practice · Canada
@@ -420,11 +592,44 @@
     </div>
   </section>
 
+  <!-- Footer -->
+  <footer style="background: #0F172A; color: #94A3B8; padding: 28px 0; font-size: 13px; text-align: center;">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+      <div>© 2026 Scalura Agency · <a href="index.html" style="color: #CBD5E1; text-decoration: none;">Back to Main Overview</a></div>
+      <div style="display: flex; gap: 18px;">
+        <a href="privacy.html" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a>
+        <a href="terms.html" style="color: #94A3B8; text-decoration: none;">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
   <!-- Sticky Mobile Action Bar -->
   <div class="mobile-bar">
     <a href="tel:18137967646" style="background: var(--navy); color: #FFFFFF;">📞 Call Now</a>
     <a href="#audit-form" style="background: var(--amber); color: #1A202C;">Get Free Audit</a>
   </div>
+
+  <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('dentalAuditForm');
+      if (!form) return;
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var clinic = document.getElementById('dentalClinic').value.trim();
+        var specialty = document.getElementById('dentalSpecialty').value;
+        var phone = document.getElementById('dentalPhone').value.trim();
+        document.getElementById('dentalSavedName').textContent = clinic || 'your practice';
+        document.getElementById('dentalStep1').style.display = 'none';
+        document.getElementById('dentalStep2').style.display = 'block';
+        var iframe = document.getElementById('dentalGhlBooking');
+        if (iframe && !iframe.getAttribute('src')) {
+          var q = '?company=' + encodeURIComponent(clinic) + '&phone=' + encodeURIComponent(phone) + '&specialty=' + encodeURIComponent(specialty);
+          iframe.setAttribute('src', 'https://api.leadconnectorhq.com/widget/booking/2tpOJzbtfUGIxaQaapEp' + q);
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>

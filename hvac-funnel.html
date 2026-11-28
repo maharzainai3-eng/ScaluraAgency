@@ -424,37 +424,63 @@
         <div class="funnel-grid">
           <!-- Form -->
           <div class="funnel-form">
-            <h3>Get Your Free Lead Leakage Audit</h3>
-            <p>We'll analyze your current Google ranking, missed call recovery, and cost per booked estimate.</p>
-            <form onsubmit="event.preventDefault(); alert('Request submitted! Zain will contact you within 15 minutes.');">
-              <div class="form-group">
-                <label>Company Name</label>
-                <input type="text" placeholder="e.g. Apex Comfort Heating & Air" required>
+            <div id="hvacStep1">
+              <h3>Claim Your Free $500 Lead Audit — We'll Show You Exactly Where You're Losing Jobs</h3>
+              <p>Enter your details below to unlock your custom Google Map Pack &amp; missed-call leakage review.</p>
+              <form id="hvacAuditForm">
+                <div class="form-group">
+                  <label>Company Name</label>
+                  <input type="text" id="hvacCompany" placeholder="e.g. Apex Comfort Heating & Air" required>
+                </div>
+                <div class="form-group">
+                  <label>Trade / Niche</label>
+                  <select id="hvacTrade" required>
+                    <option value="">Select your trade...</option>
+                    <option value="hvac">HVAC / Heating &amp; Cooling</option>
+                    <option value="plumbing">Plumbing</option>
+                    <option value="remodeling">Kitchen &amp; Bath Remodeling</option>
+                    <option value="roofing">Roofing &amp; General Contracting</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Direct Mobile Phone (for audit delivery)</label>
+                  <input type="tel" id="hvacPhone" placeholder="(555) 000-0000" required>
+                </div>
+                <button type="submit" class="btn-submit">Claim Free $500 Contractor Audit →</button>
+                <p style="font-size: 11px; color: var(--muted); margin-top: 8px; margin-bottom: 0;">By submitting, you agree to our <a href="privacy.html" style="color: var(--navy);">Privacy Policy</a> &amp; SMS audit updates.</p>
+              </form>
+            </div>
+            <div id="hvacStep2" style="display: none;">
+              <div style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 14px;">
+                ✓ Details saved for <span id="hvacSavedName"></span>! Pick a time below to review your audit live with Zain.
               </div>
               <div class="form-group">
-                <label>Trade / Niche</label>
-                <select required>
-                  <option value="">Select your trade...</option>
-                  <option value="hvac">HVAC / Heating & Cooling</option>
-                  <option value="plumbing">Plumbing</option>
-                  <option value="remodeling">Kitchen & Bath Remodeling</option>
-                  <option value="roofing">Roofing & General Contracting</option>
+                <label>Optional: What's your biggest bottleneck right now?</label>
+                <select id="hvacChallenge">
+                  <option value="">Select biggest challenge...</option>
+                  <option value="missed-calls">Missing calls while crews are on job sites</option>
+                  <option value="google-maps">Not ranking Top 3 in Google Maps</option>
+                  <option value="slow-site">Website &amp; ad clicks aren't converting</option>
+                  <option value="follow-up">Quotes &amp; estimates not followed up</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Direct Mobile Phone (for audit delivery)</label>
-                <input type="tel" placeholder="(555) 000-0000" required>
-              </div>
-              <div class="form-group">
-                <label>Current Monthly Revenue</label>
-                <select required>
+                <label>Optional: Monthly Revenue Range</label>
+                <select id="hvacRevenue">
+                  <option value="">Prefer not to say / Skip</option>
                   <option value="under50k">&lt; $50k / month</option>
                   <option value="50k-150k">$50k – $150k / month</option>
                   <option value="150k+">$150k+ / month</option>
                 </select>
               </div>
-              <button type="submit" class="btn-submit">Claim Free Contractor Audit →</button>
-            </form>
+              <iframe
+                id="hvacGhlBooking"
+                src=""
+                style="width: 100%; border: 1px solid var(--border); border-radius: 10px; min-height: 480px; background: #FFFFFF;"
+                scrolling="no">
+              </iframe>
+              <p style="font-size: 12px; color: var(--muted); margin-top: 8px; margin-bottom: 0;">Need an immediate response? Call <a href="tel:18137967646" style="color: var(--navy); font-weight: 700;">1(813) 796-7646</a>.</p>
+            </div>
           </div>
 
           <!-- Deliverables Overview -->
@@ -543,11 +569,44 @@
     </div>
   </section>
 
+  <!-- Footer -->
+  <footer style="background: #0F172A; color: #94A3B8; padding: 28px 0; font-size: 13px; text-align: center;">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+      <div>© 2026 Scalura Agency · <a href="index.html" style="color: #CBD5E1; text-decoration: none;">Back to Main Overview</a></div>
+      <div style="display: flex; gap: 18px;">
+        <a href="privacy.html" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a>
+        <a href="terms.html" style="color: #94A3B8; text-decoration: none;">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
   <!-- Sticky Mobile Action Bar -->
   <div class="mobile-bar">
     <a href="tel:18137967646" style="background: var(--navy); color: #FFFFFF;">📞 Call Now</a>
     <a href="#audit-form" style="background: var(--amber); color: #1A202C;">Get Free Audit</a>
   </div>
+
+  <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('hvacAuditForm');
+      if (!form) return;
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var company = document.getElementById('hvacCompany').value.trim();
+        var trade = document.getElementById('hvacTrade').value;
+        var phone = document.getElementById('hvacPhone').value.trim();
+        document.getElementById('hvacSavedName').textContent = company || 'your business';
+        document.getElementById('hvacStep1').style.display = 'none';
+        document.getElementById('hvacStep2').style.display = 'block';
+        var iframe = document.getElementById('hvacGhlBooking');
+        if (iframe && !iframe.getAttribute('src')) {
+          var q = '?company=' + encodeURIComponent(company) + '&phone=' + encodeURIComponent(phone) + '&trade=' + encodeURIComponent(trade);
+          iframe.setAttribute('src', 'https://api.leadconnectorhq.com/widget/booking/2tpOJzbtfUGIxaQaapEp' + q);
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>

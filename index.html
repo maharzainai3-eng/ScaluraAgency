@@ -899,7 +899,7 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--amber);
-      color: #1A202C;
+      color: #0D2461;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 1.5px;
@@ -908,6 +908,35 @@
       border-radius: 20px;
       box-shadow: 0 4px 12px rgba(246,166,35,0.4);
       white-space: nowrap;
+    }
+    .tier-price-tag {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+    .tier-card.featured .tier-price-tag {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(79, 195, 247, 0.35);
+      color: var(--sky);
+    }
+    .tier-sub-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .tier-card.featured .tier-sub-label {
+      color: rgba(255, 255, 255, 0.78);
     }
     .tier-title {
       font-size: 26px;
@@ -1420,6 +1449,38 @@
       flex-direction: column;
       justify-content: center;
       min-height: 380px;
+      position: relative;
+    }
+    .calendar-loader {
+      position: absolute;
+      inset: 12px 12px 36px 12px;
+      background: #F8FAFF;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
+    .calendar-loader.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .calendar-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #DBEAFE;
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: calSpin 0.8s linear infinite;
+    }
+    @keyframes calSpin {
+      to { transform: rotate(360deg); }
     }
     .calendar-slot-grid {
       display: grid;
@@ -1492,9 +1553,104 @@
       font-size: 13px;
     }
 
+    /* Mobile Hamburger & Drawer + Sticky Action Bar */
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: #FFFFFF;
+      color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mobile-nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 36, 97, 0.98);
+      z-index: 9999;
+      flex-direction: column;
+      padding: 24px 20px 32px;
+      overflow-y: auto;
+    }
+    .mobile-nav-drawer.is-open { display: flex; }
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .drawer-close-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+    .drawer-links a {
+      display: block;
+      padding: 13px 14px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+    }
+    .drawer-links a:hover { background: rgba(79, 195, 247, 0.16); color: var(--sky); }
+    .drawer-ctas {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--card-border);
+      padding: 10px 14px;
+      box-shadow: 0 -4px 16px rgba(13, 36, 97, 0.10);
+      z-index: 999;
+      gap: 10px;
+    }
+    .mobile-sticky-bar a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
     /* Responsive */
     @media (max-width: 1024px) {
       .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
     }
     @media (max-width: 992px) {
       .hero-grid, .scheduler-grid, .about-box {
@@ -1540,11 +1696,14 @@
       .nav-cta .btn { padding: 9px 14px !important; font-size: 12.5px !important; }
 
       .hero-section { padding: 36px 0 40px; }
-      .hero-content h1 { font-size: 33px; line-height: 1.12; margin-bottom: 14px; }
+      .hero-content h1 { font-size: 31px; line-height: 1.13; margin-bottom: 14px; }
       .hero-description { font-size: 15.5px; margin-bottom: 22px; }
       .hero-ctas { flex-direction: column; gap: 12px; margin-bottom: 24px; }
       .hero-ctas .btn { width: 100%; padding: 14px 20px; }
       .hero-badges { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 16px; }
+      .hero-mockup-card { display: none; }
+      .mobile-sticky-bar { display: flex; }
+      body { padding-bottom: 72px; }
 
       .hero-mockup-card .mockup-header { padding: 14px 16px; gap: 8px; }
       .hero-mockup-card .mockup-body { padding: 16px; }
@@ -1631,32 +1790,62 @@
             1(813) 796-7646
           </a>
           <a href="#book" class="btn btn-primary" style="padding: 10px 18px; font-size: 13px;">Book Call</a>
+          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo_icon.png" alt="Scalura Agency Logo" style="height: 34px; border-radius: 4px;" />
+        <div class="logo-text-block">
+          <span class="logo-title" style="color: #FFFFFF;">SCALURA</span>
+          <span class="logo-sub" style="color: var(--sky);">Growth Systems</span>
+        </div>
+      </a>
+      <button type="button" class="drawer-close-btn" id="closeNavDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="#mechanism">How It Works</a></li>
+      <li><a href="#services">The System</a></li>
+      <li><a href="#tiers">Offer Tiers &amp; Pricing</a></li>
+      <li><a href="#about">About the Founder</a></li>
+      <li><a href="#results">Client Results</a></li>
+      <li><a href="hvac-funnel.html">HVAC &amp; Contractors</a></li>
+      <li><a href="dental-funnel.html">Dental &amp; Medical Clinics</a></li>
+    </ul>
+    <div class="drawer-ctas">
+      <a href="#book" class="btn btn-primary" style="width: 100%;">Get My Free Lead Audit →</a>
+      <a href="tel:18137967646" class="btn btn-secondary" style="width: 100%; background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.25);">📞 Call 1(813) 796-7646</a>
+    </div>
+  </div>
+
   <!-- SECTION 1: HERO -->
   <section class="hero-section">
     <div class="container hero-grid">
       <div class="hero-content">
-        <span class="eyebrow">Complete Growth Infrastructure</span>
-        <h1>More Booked Jobs.<br><span>Less Chasing Leads.</span></h1>
+        <span class="eyebrow">HVAC · Contractors · Medical Practices</span>
+        <h1>Stop Losing $3,000 Jobs to Voicemail. <span>Automated Response in 30 Seconds.</span></h1>
         <p class="hero-description">
-          We install the <strong>complete digital growth engine</strong> for <strong>HVAC companies, contractors, remodelers, and healthcare clinics</strong> — high-converting websites, <strong>automated &lt;30-second speed-to-lead</strong>, <strong>Google Map Pack dominance</strong>, and <strong>closed-loop CRM tracking</strong>. All working together as <strong>one unified system</strong>.
+          We set up the full lead-capture and follow-up system for <strong>HVAC, contractors, and medical practices</strong> — a fast website, <strong>instant missed-call text-back</strong>, <strong>top Google Maps ranking</strong>, and automated review collection. <strong>Everything connected. Nothing falling through the cracks.</strong>
         </p>
         <div class="hero-ctas">
-          <a href="#book" class="btn btn-primary">Book Free Strategy Call →</a>
-          <a href="#problem" class="btn btn-secondary">See Why Leads Leak</a>
+          <a href="#book" class="btn btn-primary">Get My Free Lead Audit →</a>
+          <a href="#mechanism" class="btn btn-secondary">See How It Works</a>
         </div>
         <div class="hero-badges">
           <div class="hero-badge-item">
             <span class="dot-active"></span>
-            <span><strong>Missed-Call AI Text-Back &lt;30s</strong></span>
+            <span><strong>Missed-Call Text-Back &lt;30s</strong></span>
           </div>
           <div class="hero-badge-item">
             <span class="dot-active"></span>
-            <span><strong>GoHighLevel Certified Automations</strong></span>
+            <span><strong>Top 3 Google Map Pack Setup</strong></span>
           </div>
           <div class="hero-badge-item">
             <span class="dot-active"></span>
@@ -1665,38 +1854,38 @@
         </div>
       </div>
 
-      <!-- Live Dashboard Simulation Visual (No Fake Stock) -->
+      <!-- Example Pipeline Visual -->
       <div class="hero-mockup-card">
         <div class="mockup-header">
           <span class="mockup-title">⚡ Scalura Revenue & Attribution Pipeline</span>
-          <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;">Live Data</span>
+          <span style="font-size: 11px; background: rgba(255,255,255,0.16); padding: 3px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;">Example Pipeline</span>
         </div>
         <div class="mockup-body">
           <div class="metric-row">
             <div class="metric-box">
               <div class="metric-num">&lt;30s</div>
-              <div class="metric-label"><strong>Avg. Lead Speed-to-Response</strong></div>
+              <div class="metric-label"><strong>Avg. Text-Back Response</strong></div>
             </div>
             <div class="metric-box">
-              <div class="metric-num">47</div>
-              <div class="metric-label"><strong>Booked Estimates / Month</strong></div>
+              <div class="metric-num">14 Days</div>
+              <div class="metric-label"><strong>System Launch Timeline</strong></div>
             </div>
           </div>
           <div class="metric-row" style="margin-bottom: 16px;">
             <div class="metric-box">
-              <div class="metric-num">$3,450</div>
-              <div class="metric-label"><strong>Avg. Value Per Job Closed</strong></div>
+              <div class="metric-num">$2,500+</div>
+              <div class="metric-label"><strong>Target Recovered Job Value</strong></div>
             </div>
             <div class="metric-box">
-              <div class="metric-num">98.4%</div>
-              <div class="metric-label"><strong>Follow-Up Coverage Rate</strong></div>
+              <div class="metric-num">100%</div>
+              <div class="metric-label"><strong>Calls Tracked to Revenue</strong></div>
             </div>
           </div>
           <div class="mockup-live-event">
             <div class="event-icon">📲</div>
             <div class="event-details">
-              <strong>Automated 2-Way Text-Back Fired</strong>
-              Inbound missed call recovered in 18s → Booked on calendar
+              <strong>Automated 2-Way Text-Back Workflow</strong>
+              Missed call receives instant SMS in &lt;30s → Books estimate on your calendar
             </div>
           </div>
         </div>
@@ -1708,20 +1897,20 @@
   <section class="proof-banner">
     <div class="container proof-grid">
       <div class="proof-item">
-        <h4>&lt;30 Sec</h4>
-        <p><strong>Instant Lead Text-Back</strong> speed engine</p>
+        <h4>&lt;30s</h4>
+        <p><strong>Missed Call</strong> Response Speed</p>
       </div>
       <div class="proof-item">
-        <h4>4 Countries</h4>
-        <p>Delivered for <strong>US, Canada, India & Pakistan</strong></p>
+        <h4>14 Days</h4>
+        <p><strong>Average System</strong> Live Date</p>
       </div>
       <div class="proof-item">
         <h4>100%</h4>
-        <p><strong>Integrated CRM</strong> & revenue attribution</p>
+        <p><strong>Calls Tracked</strong> to Booked Revenue</p>
       </div>
       <div class="proof-item">
         <h4>5-Star</h4>
-        <p><strong>Automated Post-Job</strong> Google review engine</p>
+        <p><strong>Automated Google</strong> Review Collection</p>
       </div>
     </div>
   </section>
@@ -1755,7 +1944,7 @@
 
       <div class="contrast-statement-box">
         <h3>The Single Reality of Local Client Acquisition</h3>
-        <p>"Paid ads without a <strong>fast-converting site</strong> waste ad spend. A great website without <strong>Google Maps visibility</strong> gets zero organic volume. And inbound traffic without <strong>instant 30-second text-back</strong> leaks high-ticket jobs. When these pieces operate in silos, you lose money. <strong>When we install them as one connected engine, you win every time.</strong>"</p>
+        <p>Here's the uncomfortable truth: most businesses don't have a lead problem. They have a <strong>system-gap problem</strong>. Ads landing on a slow site burn money. A great site with no Google visibility gets zero traffic. And even perfect traffic without instant follow-up hands the job to whoever answers first. <strong>We close all three gaps at the same time</strong> — because patching one while ignoring the others still costs you jobs every week.</p>
       </div>
     </div>
   </section>
@@ -1988,16 +2177,17 @@
   <section class="section" id="tiers">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Revenue-Stage Packaging</span>
+        <span class="eyebrow">Transparent System Packaging</span>
         <h2>Built for Where You Are. <strong>Engineered to Scale You Next.</strong></h2>
-        <p>Pick the growth system matched to your current revenue stage — <strong>clear deliverables, fast rollout, and zero long-term lock-in.</strong></p>
+        <p>Systems install from <strong>$1,497 setup</strong> — less than the value of one recovered job, with <strong>clear deliverables and zero long-term lock-in.</strong></p>
       </div>
 
       <div class="tiers-grid">
         <!-- Tier 1 -->
         <div class="tier-card">
-          <div class="tier-outcome-label">Stop Bleeding Calls &amp; Get Found</div>
-          <div class="tier-title">Kickstart</div>
+          <div class="tier-outcome-label">Foundation System</div>
+          <div class="tier-title">Plug the Leaks</div>
+          <div class="tier-price-tag">From $1,497 setup <span style="font-size: 11.5px; font-weight: 600; color: var(--muted);">+ optional support</span></div>
           <div class="tier-stage-pill">&lt; $1M Annual / &lt; $80k/mo</div>
           <div class="tier-timeline-pill">⚡ Live in 14 Days</div>
           <p class="tier-summary">Best for solo operators, growing contractors, and single-doctor practices tired of <strong>losing calls to voicemail</strong>.</p>
@@ -2046,14 +2236,15 @@
               </div>
             </li>
           </ul>
-          <a href="#book" class="btn btn-secondary" style="width: 100%; margin-top: auto;">Start With Kickstart →</a>
+          <a href="#book" class="btn btn-secondary" style="width: 100%; margin-top: auto;">Start Plugging Leaks →</a>
         </div>
 
         <!-- Tier 2 (Featured) -->
         <div class="tier-card featured">
-          <div class="tier-badge">⭐ Most Popular — Best ROI</div>
-          <div class="tier-outcome-label">Own Maps &amp; Keep Crews Booked</div>
-          <div class="tier-title">Accelerate</div>
+          <div class="tier-badge">★ Most Popular — Best ROI</div>
+          <div class="tier-outcome-label">Growth Engine</div>
+          <div class="tier-title">Fill the Calendar</div>
+          <div class="tier-price-tag">From $2,497/mo <span style="font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.78);">· No long-term lock-in</span></div>
           <div class="tier-stage-pill">$1M – $3M Annual Revenue</div>
           <div class="tier-timeline-pill">🚀 Full Rollout in 21–30 Days</div>
           <p class="tier-summary">Best for established contractors &amp; clinics ready to <strong>rank Top 3 on Google Maps</strong> and fill calendars every week.</p>
@@ -2062,7 +2253,7 @@
             <li class="tier-feature-item">
               <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <div class="feature-text">
-                <span class="feature-title">Everything in Kickstart</span>
+                <span class="feature-title">Everything in Plug the Leaks</span>
                 <span class="feature-sub">Fast website, CRM &amp; 30s text-back included</span>
               </div>
             </li>
@@ -2102,13 +2293,14 @@
               </div>
             </li>
           </ul>
-          <a href="#book" class="btn btn-primary" style="width: 100%; margin-top: auto; font-size: 15px; font-weight: 700;">Book Strategy Call →</a>
+          <a href="#book" class="btn btn-primary" style="width: 100%; margin-top: auto; font-size: 15px; font-weight: 700;">Fill My Calendar →</a>
         </div>
 
         <!-- Tier 3 -->
         <div class="tier-card">
-          <div class="tier-outcome-label">Multi-Location Control &amp; Sync</div>
-          <div class="tier-title">Dominance</div>
+          <div class="tier-outcome-label">Market Leader</div>
+          <div class="tier-title">Own the Market</div>
+          <div class="tier-price-tag">Custom Quote <span style="font-size: 11.5px; font-weight: 600; color: var(--muted);">· Multi-Location Scope</span></div>
           <div class="tier-stage-pill">$3M+ Annual / Multi-Location</div>
           <div class="tier-timeline-pill">🛡️ Custom Priority Rollout</div>
           <p class="tier-summary">Best for multi-truck fleets and multi-doctor groups scaling across cities with <strong>custom software sync</strong>.</p>
@@ -2117,7 +2309,7 @@
             <li class="tier-feature-item">
               <span class="feature-check-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <div class="feature-text">
-                <span class="feature-title">Everything in Accelerate</span>
+                <span class="feature-title">Everything in Fill the Calendar</span>
                 <span class="feature-sub">Full local acquisition &amp; attribution engine</span>
               </div>
             </li>
@@ -2157,7 +2349,7 @@
               </div>
             </li>
           </ul>
-          <a href="#book" class="btn btn-secondary" style="width: 100%; margin-top: auto;">Apply for Dominance →</a>
+          <a href="#book" class="btn btn-secondary" style="width: 100%; margin-top: auto;">Apply for Market Leader →</a>
         </div>
       </div>
 
@@ -2189,16 +2381,16 @@
         </div>
 
         <div class="about-founder-text">
-          <span class="eyebrow">Real Human Authority</span>
-          <h3>Built by an <strong>Engineer</strong> Who Got Tired of Watching <strong>Good Businesses Lose Leads</strong>.</h3>
+          <span class="eyebrow">About the Founder</span>
+          <h3>Every System I Build, <strong>I'd Bet My Own Revenue On</strong>.</h3>
           <p>
-            <strong>Before founding Scalura</strong>, I worked as an <strong>automation engineer and technical SEO specialist</strong> — delivering site audits, <strong>AI workflows</strong>, and <strong>GoHighLevel CRM systems</strong> for corporate advisory firms in <strong>Dubai</strong>, healthcare clinics in <strong>Canada</strong>, digital agencies in <strong>India</strong>, and fast-growing businesses in <strong>Pakistan</strong>.
+            Before founding Scalura, I spent years as an <strong>automation engineer and technical SEO specialist</strong> — building GoHighLevel systems for healthcare clinics in Canada, SEO infrastructure for advisory firms in Dubai, and CRM pipelines for digital agencies across 4 countries.
           </p>
           <p>
-            Across every engagement, the bottleneck was identical: <strong>businesses don't fail from lack of demand — they lose revenue to broken systems.</strong> Calls went unanswered while teams were with clients, technical site issues choked Google rankings, and <strong>high-ticket leads walked straight to competitors.</strong>
+            One pattern appeared in every project: <strong>the businesses losing the most leads weren't bad at their trade.</strong> They had broken handoffs — slow sites, unanswered calls, no review collection, and nobody connecting the dots between traffic and revenue.
           </p>
           <p>
-            <strong>At Scalura, we fix that permanently.</strong> We don't sell disconnected vanity marketing. We install a <strong>complete client acquisition system</strong>: <strong>fast mobile websites</strong>, <strong>&lt;30-second missed-call text-back</strong>, <strong>Google Map Pack visibility</strong>, and <strong>CRM revenue tracking</strong> so every click turns into a booked job.
+            <strong>That's the exact system Scalura installs.</strong> I build it. I maintain it. And I report to you on <strong>booked jobs</strong> — not clicks, impressions, or "engagement."
           </p>
 
           <div class="about-projects-strip">
@@ -2234,9 +2426,9 @@
   <section class="testimonials-section" id="results">
     <div class="container">
       <div class="section-header" style="margin-bottom: 32px;">
-        <span class="eyebrow eyebrow-light">Proven Track Record</span>
-        <h2>Real Operators. <strong>Real Systems. Verifiable Proof.</strong></h2>
-        <p style="color: rgba(255,255,255,0.85);">Live builds, verified Google listings, and feedback from founders and clinics who run our systems daily.</p>
+        <span class="eyebrow eyebrow-light">Verified Client Proof</span>
+        <h2>What Clients Say <strong>After We Installed Their System</strong></h2>
+        <p style="color: rgba(255,255,255,0.85);">Live builds, verified Google listings, and feedback from 5 business owners &amp; operators who run our systems daily.</p>
       </div>
 
       <div class="testimonials-grid">
@@ -2374,6 +2566,9 @@
           <p>
             If your team misses just <strong>5 calls this month</strong> while on a job site or after hours — at an average job value of $2,500 — that is <strong>$12,500 in lost revenue</strong> handed straight to your competitor.
           </p>
+          <p style="margin-top: 12px; font-weight: 700; color: var(--navy);">
+            Our entire Plug the Leaks system installs for less than the value of two recovered jobs. One month of fixed lead capture pays for the full year.
+          </p>
         </div>
 
         <div class="inaction-compare-grid">
@@ -2399,7 +2594,7 @@
         </div>
 
         <div style="text-align: center;">
-          <a href="#book" class="btn btn-primary inaction-cta-btn">Stop the Lead Leakage Today&nbsp;→</a>
+          <a href="#book" class="btn btn-primary inaction-cta-btn">Install the System Before Next Month&nbsp;→</a>
         </div>
       </div>
     </div>
@@ -2411,8 +2606,8 @@
       <div class="scheduler-card">
         <div class="scheduler-grid">
           <div class="scheduler-info">
-            <span class="eyebrow">Direct Strategy Session</span>
-            <h3>Book Your 30-Minute Growth Architecture Call</h3>
+            <span class="eyebrow">Pick a Time — 30 Min, No Pitch</span>
+            <h3>Book a Free 30-Minute Call — We'll Audit Your Lead System Live.</h3>
             <p>
               We'll review your current website speed, Google Maps profile, ad attribution, and lead response velocity live on screen. No aggressive pitch — just an actionable diagnostic blueprint.
             </p>
@@ -2439,14 +2634,19 @@
 
           <!-- GoHighLevel Calendar Embed / Native Booking Container -->
           <div class="calendar-mockup" style="padding: 12px; background: #FFFFFF; min-height: 650px;">
+            <div class="calendar-loader" id="calendarLoader">
+              <div class="calendar-spinner"></div>
+              <span>Loading your booking calendar…</span>
+            </div>
             <iframe 
               src="https://api.leadconnectorhq.com/widget/booking/2tpOJzbtfUGIxaQaapEp" 
-              style="width: 100%; border:none; overflow: hidden; min-height: 620px;" 
+              style="width: 100%; border:none; overflow: hidden; min-height: 620px; position: relative; z-index: 1;" 
               scrolling="no" 
-              id="ghl_calendar_embed">
+              id="ghl_calendar_embed"
+              onload="var el=document.getElementById('calendarLoader'); if(el) el.classList.add('is-hidden');">
             </iframe>
             <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px; position: relative; z-index: 3;">
               🔒 Direct GoHighLevel Encrypted Reservation · Instant SMS & Email Confirmation
             </div>
           </div>
@@ -2513,12 +2713,46 @@
         <div>
           © 2026 Scalura Agency. All rights reserved.
         </div>
-        <div>
-          Built with speed, precision, and zero wasted motion.
+        <div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;">
+          <a href="privacy.html" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a>
+          <a href="terms.html" style="color: #94A3B8; text-decoration: none;">Terms of Service</a>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- Mobile Sticky Action Bar -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:18137967646" style="background: var(--navy); color: #FFFFFF;">📞 Call Now</a>
+    <a href="#book" style="background: var(--amber); color: #0D2461;">Get Free Lead Audit</a>
+  </div>
+
+  <script>
+    (function() {
+      var openBtn = document.getElementById('openNavDrawer');
+      var closeBtn = document.getElementById('closeNavDrawer');
+      var drawer = document.getElementById('mobileNavDrawer');
+      if (openBtn && closeBtn && drawer) {
+        openBtn.addEventListener('click', function() {
+          drawer.classList.add('is-open');
+          drawer.setAttribute('aria-hidden', 'false');
+        });
+        function closeDrawer() {
+          drawer.classList.remove('is-open');
+          drawer.setAttribute('aria-hidden', 'true');
+        }
+        closeBtn.addEventListener('click', closeDrawer);
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+      }
+      // Fallback: hide calendar loader after 4s even if cross-origin onload is delayed
+      setTimeout(function() {
+        var loader = document.getElementById('calendarLoader');
+        if (loader) loader.classList.add('is-hidden');
+      }, 4000);
+    })();
+  </script>
 
 </body>
 </html>
