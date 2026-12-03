@@ -1,11 +1,36 @@
 {
-  "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
-  "routes": [
-    { "src": "/hvac", "dest": "/hvac-funnel.html" },
-    { "src": "/dental", "dest": "/dental-funnel.html" },
-    { "src": "/book", "dest": "/index.html#book" },
-    { "handle": "filesystem" }
+  "redirects": [
+    {
+      "source": "/hvac",
+      "destination": "/hvac-funnel",
+      "permanent": true
+    },
+    {
+      "source": "/hvac/",
+      "destination": "/hvac-funnel",
+      "permanent": true
+    },
+    {
+      "source": "/dental",
+      "destination": "/dental-funnel",
+      "permanent": true
+    },
+    {
+      "source": "/dental/",
+      "destination": "/dental-funnel",
+      "permanent": true
+    },
+    {
+      "source": "/book",
+      "destination": "/#book",
+      "permanent": false
+    },
+    {
+      "source": "/book/",
+      "destination": "/#book",
+      "permanent": false
+    }
   ]
 }

@@ -3,17 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dental & Medical Patient Acquisition System — Scalura Agency</title>
-  <meta name="description" content="24/7 patient booking engines, automated review generation, and Google Maps dominance for dental and medical practices. HIPAA-compliant workflows that capture after-hours patients.">
+  <title>Growth Systems for Hospitals, Clinics, and Pharmacies — Scalura Agency</title>
+  <meta name="description" content="After-hours appointment capture, review generation, and Google Maps visibility for hospitals, clinics, and pharmacies. Built to capture after-hours patient inquiries.">
+  <link rel="canonical" href="https://scalura.com/dental-funnel">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Scalura Agency">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Growth Systems for Hospitals, Clinics, and Pharmacies — Scalura Agency">
+  <meta property="og:description" content="After-hours appointment capture, review generation, and Google Maps visibility for hospitals, clinics, and pharmacies. Built to capture after-hours patient inquiries.">
+  <meta property="og:url" content="https://scalura.com/dental-funnel">
+  <meta property="og:image" content="https://scalura.com/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Scalura Agency">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Growth Systems for Hospitals, Clinics, and Pharmacies — Scalura Agency">
+  <meta name="twitter:description" content="After-hours appointment capture, review generation, and Google Maps visibility for hospitals, clinics, and pharmacies. Built to capture after-hours patient inquiries.">
+  <meta name="twitter:image" content="https://scalura.com/icon-512.png">
   <!-- Favicon -->
-  <link rel="shortcut icon" href="/favicon.ico?v=2">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=2">
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1A3C8F">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -435,7 +453,7 @@
     </a>
     <div class="header-main-bar">
       <div class="container header-inner">
-        <a href="index.html" class="brand">
+        <a href="/" class="brand">
           <img src="assets/logo_icon.png" alt="Scalura Logo">
           <div class="brand-text">
             <span class="brand-title">SCALURA</span>
@@ -453,10 +471,10 @@
   <!-- Hero Section -->
   <section class="hero" id="top">
     <div class="container">
-      <div class="alert-pill">Dental · Med-Spa · Healthcare Practices</div>
-      <h1>Your Patients Are Booking With a Competitor While Your Clinic Is Closed. <span>We Install a 24/7 Booking Engine That Captures Them First.</span></h1>
+      <div class="alert-pill">Hospitals · Clinics · Pharmacies</div>
+      <h1>Hospitals, Clinics, and Pharmacies Lose After-Hours Inquiries to Competitors. <span>We Install a 24/7 Booking Engine That Captures Them First.</span></h1>
       <p class="hero-sub">
-        High-ticket dental implants, cosmetic procedures, and patient inquiries happen outside 9-to-5 clinic hours. Scalura installs automated, compliant patient booking engines that capture, qualify, and confirm appointments without adding front-desk overhead.
+        Hospital, clinic, and pharmacy teams lose inquiries outside 9-to-5 hours. Scalura installs automated patient booking that captures, qualifies, and confirms appointment requests without adding front-desk overhead.
       </p>
 
       <!-- Funnel Container -->
@@ -465,17 +483,20 @@
           <!-- Form -->
           <div class="funnel-form">
             <div id="dentalStep1">
-              <h3>Claim Your Free $500 Practice Growth Audit</h3>
-              <p>We’ll evaluate your after-hours patient capture, Google review pipeline, and local Map Pack positioning.</p>
+              <h3>Claim Your Free $500 Growth Audit</h3>
+              <p>We’ll evaluate your after-hours inquiry capture, Google review pipeline, and local Map Pack positioning.</p>
               <form id="dentalAuditForm">
                 <div class="form-group">
-                  <label>Clinic / Practice Name</label>
-                  <input type="text" id="dentalClinic" placeholder="e.g. Metro Dental Arts / Glow MedSpa" required>
+                  <label>Organization / Practice Name</label>
+                  <input type="text" id="dentalClinic" placeholder="e.g. Riverside Community Hospital / Northside Pharmacy" required>
                 </div>
                 <div class="form-group">
                   <label>Specialty</label>
                   <select id="dentalSpecialty" required>
                     <option value="">Select specialty...</option>
+                    <option value="hospital">Hospital / Health System</option>
+                    <option value="clinic">Medical Clinic</option>
+                    <option value="pharmacy">Pharmacy / Retail Clinic</option>
                     <option value="general-dentistry">General &amp; Family Dentistry</option>
                     <option value="cosmetic-dentistry">Cosmetic Dentistry / Implants</option>
                     <option value="medspa">Medical Spa / Aesthetics</option>
@@ -486,21 +507,21 @@
                   <label>Direct Contact Phone</label>
                   <input type="tel" id="dentalPhone" placeholder="(555) 000-0000" required>
                 </div>
-                <button type="submit" class="btn-submit">Claim Free $500 Practice Audit →</button>
-                <p style="font-size: 11px; color: var(--muted); margin-top: 8px; margin-bottom: 0;">By submitting, you agree to our <a href="privacy.html" style="color: var(--navy);">Privacy Policy</a> &amp; SMS appointment updates.</p>
+                <button type="submit" class="btn-submit">Claim Free $500 Growth Audit →</button>
+                <p style="font-size: 11px; color: var(--muted); margin-top: 8px; margin-bottom: 0;">By submitting, you agree to our <a href="/privacy" style="color: var(--navy);">Privacy Policy</a> &amp; SMS appointment updates.</p>
               </form>
             </div>
             <div id="dentalStep2" style="display: none;">
               <div style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 14px;">
-                ✓ Details saved for <span id="dentalSavedName"></span>! Pick a time below to review your clinic's audit live.
+                ✓ Details saved for <span id="dentalSavedName"></span>! Pick a time below to review your organization's audit live.
               </div>
               <div class="form-group">
-                <label>Optional: Monthly Patient Volume</label>
+                <label>Optional: Monthly Inquiry Volume</label>
                 <select id="dentalVolume">
                   <option value="">Prefer not to say / Skip</option>
-                  <option value="under100">&lt; 100 Patients / mo</option>
-                  <option value="100-300">100 – 300 Patients / mo</option>
-                  <option value="300+">300+ Patients / mo</option>
+                  <option value="under100">&lt; 100 inquiries / mo</option>
+                  <option value="100-300">100 – 300 inquiries / mo</option>
+                  <option value="300+">300+ inquiries / mo</option>
                 </select>
               </div>
               <iframe
@@ -515,12 +536,12 @@
 
           <!-- Deliverables Overview -->
           <div class="deliverables-box">
-            <h4>What Scalura Installs For Your Clinic:</h4>
+            <h4>What Scalura Installs For Your Team:</h4>
             <div class="d-item">
               <span class="d-check">✓</span>
               <div>
-                <strong>24/7 Automated Patient Booking Bot:</strong>
-                <span style="color: var(--muted); display:block;">Captures after-hours website & WhatsApp inquiries and schedules consultations.</span>
+                <strong>24/7 Automated Appointment Booking:</strong>
+                <span style="color: var(--muted); display:block;">Captures after-hours website and message inquiries and schedules consultations.</span>
               </div>
             </div>
             <div class="d-item">
@@ -533,8 +554,8 @@
             <div class="d-item">
               <span class="d-check">✓</span>
               <div>
-                <strong>Compliant Intake Routing:</strong>
-                <span style="color: var(--muted); display:block;">Captures appointment intent without exposing PHI; integrates cleanly with your EHR/PMS.</span>
+                <strong>Appointment Request Routing:</strong>
+                <span style="color: var(--muted); display:block;">Captures the appointment request and passes it to your team so they can follow up.</span>
               </div>
             </div>
             <div class="d-item">
@@ -558,7 +579,7 @@
       <!-- Before / After Dental Comparison Table -->
       <div class="comparison-sec">
         <div class="comparison-sec-header">
-          <h2>The Contrast: How Scalura Protects Every Patient Inquiry</h2>
+          <h2>The Contrast: How Scalura Captures Every After-Hours Inquiry</h2>
           <p class="comparison-sec-sub">See how automated 24/7 booking and follow-up replace missed after-hours calls and front-desk overload.</p>
         </div>
         <div class="table-card">
@@ -573,7 +594,7 @@
             <tbody>
               <tr>
                 <td class="area-cell">After-Hours Calls</td>
-                <td class="before-cell" data-label="✕ Standard Clinic Setup">Missed; patients call another clinic</td>
+                <td class="before-cell" data-label="✕ Standard Clinic Setup">Missed; callers book with a competitor</td>
                 <td class="col-highlight" data-label="✓ With Scalura System">AI texts back &amp; books consultation 24/7</td>
               </tr>
               <tr>
@@ -589,7 +610,7 @@
               <tr>
                 <td class="area-cell">Front-Desk Workload</td>
                 <td class="before-cell" data-label="✕ Standard Clinic Setup">Manual phone tag &amp; sticky notes</td>
-                <td class="col-highlight" data-label="✓ With Scalura System">Automated intake &amp; calendar routing</td>
+                <td class="col-highlight" data-label="✓ With Scalura System">Automated request routing to your team</td>
               </tr>
             </tbody>
           </table>
@@ -598,10 +619,10 @@
 
       <!-- Real Healthcare Case Study -->
       <div class="proof-card-box">
-        <span style="font-size: 11px; font-weight: 700; color: var(--sky); letter-spacing: 2px; text-transform: uppercase;">Real Clinic Result</span>
-        <h3>After-hours patient requests are no longer missed and our staff saves hours every week.</h3>
+        <span style="font-size: 11px; font-weight: 700; color: var(--sky); letter-spacing: 2px; text-transform: uppercase;">Real Team Result</span>
+        <h3>After-hours inquiries are no longer missed, and our front desk spends far less time chasing follow-ups.</h3>
         <p>
-          Zain automated our doctor and nurse bookings and patient discussions over WhatsApp using GoHighLevel. Our front desk used to drown in follow-ups and after-hours emergency calls were constantly falling through the cracks. Now the system books inquiries autonomously and routes verified appointments straight to our calendar.
+          Zain set up our after-hours booking and follow-up system in GoHighLevel. Inquiries that used to fall through the cracks now reach our team the same night, and our front desk spends far less time chasing follow-ups.
         </p>
         <div style="font-size: 13px; font-weight: 600; color: var(--sky);">
           — Clinic Operations Lead · Healthcare Practice · Canada
@@ -614,10 +635,10 @@
   <!-- Footer -->
   <footer style="background: #0F172A; color: #94A3B8; padding: 28px 0; font-size: 13px; text-align: center;">
     <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-      <div>© 2026 Scalura Agency · <a href="index.html" style="color: #CBD5E1; text-decoration: none;">Back to Main Overview</a></div>
+      <div>© 2026 Scalura Agency · <a href="/" style="color: #CBD5E1; text-decoration: none;">Back to Main Overview</a></div>
       <div style="display: flex; gap: 18px;">
-        <a href="privacy.html" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a>
-        <a href="terms.html" style="color: #94A3B8; text-decoration: none;">Terms of Service</a>
+        <a href="/privacy" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a>
+        <a href="/terms" style="color: #94A3B8; text-decoration: none;">Terms of Service</a>
       </div>
     </div>
   </footer>
@@ -638,7 +659,7 @@
         var clinic = document.getElementById('dentalClinic').value.trim();
         var specialty = document.getElementById('dentalSpecialty').value;
         var phone = document.getElementById('dentalPhone').value.trim();
-        document.getElementById('dentalSavedName').textContent = clinic || 'your practice';
+        document.getElementById('dentalSavedName').textContent = clinic || 'your organization';
         document.getElementById('dentalStep1').style.display = 'none';
         document.getElementById('dentalStep2').style.display = 'block';
         var iframe = document.getElementById('dentalGhlBooking');

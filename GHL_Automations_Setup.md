@@ -1,5 +1,5 @@
 # Scalura Agency — GoHighLevel (GHL) Production Setup Guide
-*Complete Snapshot Blueprint: Automations, Pipelines, Triggers, SMS Scripts & Canada/Medical Compliance*
+*Complete Snapshot Blueprint: Automations, Pipelines, Triggers, SMS Scripts & Scheduling Intake*
 
 ---
 
@@ -81,15 +81,11 @@ For Scalura and all client sub-accounts, configure the following core settings:
 
 ---
 
-### Workflow 5: Canadian & Medical BAA Compliance Protocol
-* **Jurisdiction Guidelines:**
-  * **Canada:** PIPEDA / provincial health privacy regulations (PHIPA in Ontario, PIPA in BC/Alberta).
-  * **United States:** HIPAA BAA requirement.
+### Workflow 5: Healthcare Scheduling Intake
 * **Operational Rule:**
-  1. Do NOT collect patient symptoms, diagnoses, or OHIP/insurance details via GHL intake forms.
-  2. Intake forms strictly collect: **Full Name**, **Callback Number**, **Preferred Consultation Window**, and **General Department** (e.g., Dental Hygiene vs Cosmetic vs General Inquiry).
-  3. All clinical medical records remain stored strictly within the clinic’s certified EMR/PMS (e.g., Dentrix, Tracker, Jane App, Oscar).
-  4. WhatsApp Business API integration (via Twilio/GHL) uses end-to-end encryption for conversational scheduling only.
+  1. Intake forms collect scheduling details only: **Full Name**, **Callback Number**, **Preferred Consultation Window**, and **General Department** (e.g., Dental Hygiene vs Cosmetic vs General Inquiry).
+  2. Do not collect symptoms, diagnoses, or insurance details in GoHighLevel forms.
+  3. Follow-up messages stay limited to appointment requests, confirmations, and reminders.
 
 ---
 
