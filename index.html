@@ -1261,7 +1261,8 @@
     }
 
     /* Selected work templates. Unfilled cards stay visible on preview.
-       On scalura.com they are hidden until data-placeholder="unfilled" is removed. */
+       On scalura.com the template block is hidden until data-placeholder="unfilled" is removed.
+       The Google results block below it is real content and stays visible. */
     .selected-results {
       background: var(--bg-page);
       padding: 72px 0 36px;
@@ -1366,11 +1367,52 @@
       margin-bottom: 8px;
     }
     .result-copy p:last-child { margin-bottom: 0; }
-    html[data-host="production"] .selected-results:not(:has(.result-card:not([data-placeholder="unfilled"]))) {
+    html[data-host="production"] .results-templates:not(:has(.result-card:not([data-placeholder="unfilled"]))) {
       display: none;
     }
     html[data-host="production"] .result-card[data-placeholder="unfilled"] {
       display: none;
+    }
+    .serp-block {
+      margin-top: 48px;
+    }
+    .serp-block h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .serp-intro {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+    .serp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .serp-card {
+      margin: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .serp-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .serp-card figcaption {
+      padding: 12px 14px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #334155;
     }
     .other-projects h2 { font-size: 28px; }
 
@@ -1894,7 +1936,9 @@
       .stat-metric-num { font-size: 24px; }
 
       .selected-results { padding: 48px 0 20px; }
-      .result-grid { grid-template-columns: 1fr; }
+      .result-grid, .serp-grid { grid-template-columns: 1fr; }
+      .serp-block { margin-top: 36px; }
+      .serp-block h3 { font-size: 22px; }
       .result-stat strong { font-size: 15px; }
       .testimonials-section { padding: 48px 0; }
       .testimonial-card { padding: 22px 18px; }
@@ -2597,10 +2641,12 @@
     2. Point the img at the real screenshot and rewrite the alt text so it describes that image.
     3. Remove data-placeholder="unfilled" from that card.
     Unfilled cards stay visible on the Vercel preview so the layout can be reviewed.
-    On scalura.com and www.scalura.com they are hidden, and the whole section stays hidden until at least one card is filled.
+    On scalura.com and www.scalura.com the template block is hidden until at least one card is filled.
+    The "What your customers see on Google" screenshots are real search pages, not client results, and stay visible.
   -->
   <section class="selected-results" id="results" aria-label="Selected work and results">
     <div class="container">
+      <div class="results-templates">
       <div class="section-header">
         <span class="eyebrow">Example layout</span>
         <h2>Selected work and results</h2>
@@ -2687,6 +2733,30 @@
             <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
           </div>
         </article>
+      </div>
+      </div>
+
+      <div class="serp-block">
+        <h3>What your customers see on Google</h3>
+        <p class="serp-intro">Real Google results for searches your customers make. Business names are blurred.</p>
+        <div class="serp-grid">
+          <figure class="serp-card">
+            <img src="assets/serp/serp-hvac-repair-near-me-top.webp" alt="Google search results page for hvac repair near me with AI Overview and local business listings, names blurred" width="1200" height="670" loading="lazy">
+            <figcaption>Real Google results for 'hvac repair near me' (captured Dec 7, 2026; business names blurred)</figcaption>
+          </figure>
+          <figure class="serp-card">
+            <img src="assets/serp/serp-plumbing-seo-services-top.webp" alt="Google search results for plumbing seo services with organic listings and a business panel, names blurred" width="1200" height="670" loading="lazy">
+            <figcaption>Real Google results for 'plumbing seo services' (captured Dec 7, 2026; business names blurred)</figcaption>
+          </figure>
+          <figure class="serp-card">
+            <img src="assets/serp/serp-dentist-near-me-top.webp" alt="Google search results for dentist near me with map pack and AI Overview, names blurred" width="1200" height="670" loading="lazy">
+            <figcaption>Real Google results for 'dentist near me' (captured Dec 7, 2026; business names blurred)</figcaption>
+          </figure>
+          <figure class="serp-card">
+            <img src="assets/serp/serp-pharmacy-near-me-top.webp" alt="Google search results for pharmacy near me with map pack listings, names blurred" width="1200" height="670" loading="lazy">
+            <figcaption>Real Google results for 'pharmacy near me' (captured Dec 7, 2026; business names blurred)</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -3018,13 +3088,6 @@
       var host = location.hostname;
       if (host === 'scalura.com' || host === 'www.scalura.com') {
         document.documentElement.setAttribute('data-host', 'production');
-        var results = document.getElementById('results');
-        var hasFilledCard = results && results.querySelector('.result-card:not([data-placeholder="unfilled"])');
-        if (results && !hasFilledCard) {
-          document.querySelectorAll('a[href="#results"]').forEach(function(link) {
-            link.setAttribute('href', '#other-projects');
-          });
-        }
       }
       // Fallback: hide calendar loader after 4s even if cross-origin onload is delayed
       setTimeout(function() {
