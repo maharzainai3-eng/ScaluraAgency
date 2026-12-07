@@ -3018,6 +3018,13 @@
       var host = location.hostname;
       if (host === 'scalura.com' || host === 'www.scalura.com') {
         document.documentElement.setAttribute('data-host', 'production');
+        var results = document.getElementById('results');
+        var hasFilledCard = results && results.querySelector('.result-card:not([data-placeholder="unfilled"])');
+        if (results && !hasFilledCard) {
+          document.querySelectorAll('a[href="#results"]').forEach(function(link) {
+            link.setAttribute('href', '#other-projects');
+          });
+        }
       }
       // Fallback: hide calendar loader after 4s even if cross-origin onload is delayed
       setTimeout(function() {
