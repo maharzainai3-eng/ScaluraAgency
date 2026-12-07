@@ -1260,6 +1260,120 @@
       text-decoration: underline;
     }
 
+    /* Selected work templates. Unfilled cards stay visible on preview.
+       On scalura.com they are hidden until data-placeholder="unfilled" is removed. */
+    .selected-results {
+      background: var(--bg-page);
+      padding: 72px 0 36px;
+    }
+    .selected-results h2 {
+      color: var(--text-dark);
+    }
+    .results-note {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .result-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .result-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .result-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .example-badge {
+      flex-shrink: 0;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .result-shot {
+      background: #F8FAFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .result-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .result-shot figcaption {
+      padding: 8px 12px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+    .result-stat {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .result-stat span {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .result-stat strong {
+      display: block;
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .result-client {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .result-copy p {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .result-copy p:last-child { margin-bottom: 0; }
+    html[data-host="production"] .selected-results:not(:has(.result-card:not([data-placeholder="unfilled"]))) {
+      display: none;
+    }
+    html[data-host="production"] .result-card[data-placeholder="unfilled"] {
+      display: none;
+    }
+    .other-projects h2 { font-size: 28px; }
+
     /* Section 7: Real Testimonials */
     .testimonials-section {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
@@ -1779,6 +1893,9 @@
       .about-stats-row { flex-wrap: wrap; gap: 18px; justify-content: space-between; }
       .stat-metric-num { font-size: 24px; }
 
+      .selected-results { padding: 48px 0 20px; }
+      .result-grid { grid-template-columns: 1fr; }
+      .result-stat strong { font-size: 15px; }
       .testimonials-section { padding: 48px 0; }
       .testimonial-card { padding: 22px 18px; }
       .proof-gallery-row { grid-template-columns: 1fr; gap: 10px; }
@@ -2472,13 +2589,115 @@
     </div>
   </section>
 
-  <!-- SECTION 7: REAL CLIENT TESTIMONIALS (VERIFIED) -->
-  <section class="testimonials-section" id="results">
+  <!--
+    Selected work and results — fill-in template.
+    These four cards are not client results. Do not publish numbers, names, or quotes here until they are real.
+    To publish one card on scalura.com:
+    1. Replace every [bracketed placeholder] with the verified client, city, screenshot, and result.
+    2. Point the img at the real screenshot and rewrite the alt text so it describes that image.
+    3. Remove data-placeholder="unfilled" from that card.
+    Unfilled cards stay visible on the Vercel preview so the layout can be reviewed.
+    On scalura.com and www.scalura.com they are hidden, and the whole section stays hidden until at least one card is filled.
+  -->
+  <section class="selected-results" id="results" aria-label="Selected work and results">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Example layout</span>
+        <h2>Selected work and results</h2>
+        <p class="results-note">These cards are templates. Names, numbers, and screenshots are placeholders until a real result is added. Nothing in this section is a client claim.</p>
+      </div>
+      <div class="result-grid">
+        <article class="result-card" data-placeholder="unfilled">
+          <div class="result-card-top">
+            <span class="result-kicker">HVAC</span>
+            <span class="example-badge">Example layout</span>
+          </div>
+          <figure class="result-shot">
+            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: GBP insights before/after for [Client name, City]." loading="lazy" width="640" height="360">
+            <figcaption>[screenshot: GBP insights before/after]</figcaption>
+          </figure>
+          <div class="result-stat">
+            <span>Stat to add</span>
+            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
+          </div>
+          <div class="result-copy">
+            <p class="result-client">[Client name, City]</p>
+            <p><strong>Problem.</strong> [What was going wrong for this HVAC company before the system, in one sentence.]</p>
+            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
+            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
+          </div>
+        </article>
+        <article class="result-card" data-placeholder="unfilled">
+          <div class="result-card-top">
+            <span class="result-kicker">Plumbing</span>
+            <span class="example-badge">Example layout</span>
+          </div>
+          <figure class="result-shot">
+            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: missed-call log before/after for [Client name, City]." loading="lazy" width="640" height="360">
+            <figcaption>[screenshot: missed-call log before/after]</figcaption>
+          </figure>
+          <div class="result-stat">
+            <span>Stat to add</span>
+            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
+          </div>
+          <div class="result-copy">
+            <p class="result-client">[Client name, City]</p>
+            <p><strong>Problem.</strong> [What was going wrong for this plumbing company before the system, in one sentence.]</p>
+            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
+            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
+          </div>
+        </article>
+        <article class="result-card" data-placeholder="unfilled">
+          <div class="result-card-top">
+            <span class="result-kicker">Dental / Medical clinics</span>
+            <span class="example-badge">Example layout</span>
+          </div>
+          <figure class="result-shot">
+            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: appointment-request report before/after for [Client name, City]." loading="lazy" width="640" height="360">
+            <figcaption>[screenshot: appointment-request report before/after]</figcaption>
+          </figure>
+          <div class="result-stat">
+            <span>Stat to add</span>
+            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
+          </div>
+          <div class="result-copy">
+            <p class="result-client">[Client name, City]</p>
+            <p><strong>Problem.</strong> [What was going wrong for this clinic before the system, in one sentence.]</p>
+            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
+            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
+          </div>
+        </article>
+        <article class="result-card" data-placeholder="unfilled">
+          <div class="result-card-top">
+            <span class="result-kicker">Pharmacies</span>
+            <span class="example-badge">Example layout</span>
+          </div>
+          <figure class="result-shot">
+            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: after-hours inquiry report before/after for [Client name, City]." loading="lazy" width="640" height="360">
+            <figcaption>[screenshot: after-hours inquiry report before/after]</figcaption>
+          </figure>
+          <div class="result-stat">
+            <span>Stat to add</span>
+            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
+          </div>
+          <div class="result-copy">
+            <p class="result-client">[Client name, City]</p>
+            <p><strong>Problem.</strong> [What was going wrong for this pharmacy before the system, in one sentence.]</p>
+            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
+            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7b: OTHER REAL PROJECTS -->
+  <section class="testimonials-section other-projects" id="other-projects">
     <div class="container">
       <div class="section-header" style="margin-bottom: 32px;">
-        <span class="eyebrow eyebrow-light">Verified Client Proof</span>
-        <h2>What Clients Say <strong>After We Installed Their System</strong></h2>
-        <p style="color: rgba(255,255,255,0.85);">Live builds, verified Google listings, and feedback from 5 business owners &amp; operators who run our systems daily.</p>
+        <span class="eyebrow eyebrow-light">Other projects</span>
+        <h2>Other projects</h2>
+        <p style="color: rgba(255,255,255,0.85);">Work already on this site: a bookstore POS and Google profile, a Dubai technical SEO audit, marketplace seller tools, and GoHighLevel builds.</p>
       </div>
 
       <div class="testimonials-grid">
@@ -2795,6 +3014,10 @@
         drawer.querySelectorAll('a').forEach(function(link) {
           link.addEventListener('click', closeDrawer);
         });
+      }
+      var host = location.hostname;
+      if (host === 'scalura.com' || host === 'www.scalura.com') {
+        document.documentElement.setAttribute('data-host', 'production');
       }
       // Fallback: hide calendar loader after 4s even if cross-origin onload is delayed
       setTimeout(function() {

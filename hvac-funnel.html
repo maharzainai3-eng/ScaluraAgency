@@ -221,6 +221,22 @@
       transition: background 0.2s;
     }
     .btn-submit:hover { background: var(--amber-hover); }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 2px 0 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .consent-row input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--navy);
+    }
 
     .deliverables-box {
       background: var(--bg);
@@ -481,15 +497,23 @@
                 </div>
                 <div class="form-group">
                   <label>Direct Mobile Phone (for audit delivery)</label>
-                  <input type="tel" id="hvacPhone" placeholder="(555) 000-0000" required>
+                  <input type="tel" id="hvacPhone" placeholder="(555) 000-0000" autocomplete="tel" required>
                 </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="hvacEmail" placeholder="you@company.com" autocomplete="email" required>
+                </div>
+                <label class="consent-row">
+                  <input type="checkbox" id="hvacSmsConsent" value="yes">
+                  <span>You may text me about this audit. Optional, and not required to book.</span>
+                </label>
                 <button type="submit" class="btn-submit">Claim Free $500 Contractor Audit →</button>
-                <p style="font-size: 11px; color: var(--muted); margin-top: 8px; margin-bottom: 0;">By submitting, you agree to our <a href="/privacy" style="color: var(--navy);">Privacy Policy</a> &amp; SMS audit updates.</p>
+                <p style="font-size: 11px; color: var(--muted); margin-top: 8px; margin-bottom: 0;">By submitting, you agree to our <a href="/privacy" style="color: var(--navy);">Privacy Policy</a>.</p>
               </form>
             </div>
             <div id="hvacStep2" style="display: none;">
               <div style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 14px;">
-                ✓ Details saved for <span id="hvacSavedName"></span>! Pick a time below to review your audit live with Zain.
+                ✓ Thanks, we've got your details. Pick a time below.
               </div>
               <div class="form-group">
                 <label>Optional: What's your biggest bottleneck right now?</label>
@@ -625,22 +649,126 @@
 
   <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
   <script>
+    const LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
     (function() {
       var form = document.getElementById('hvacAuditForm');
       if (!form) return;
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var company = document.getElementById('hvacCompany').value.trim();
-        var trade = document.getElementById('hvacTrade').value;
-        var phone = document.getElementById('hvacPhone').value.trim();
-        document.getElementById('hvacSavedName').textContent = company || 'your business';
+      var STORAGE_KEY = 'scalura-lead-hvac';
+      var lastSent = '';
+
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
+      }
+      function digits(value) {
+        return String(value || '').replace(/\D/g, '');
+      }
+      function phoneValid(value) {
+        return digits(value).length >= 10;
+      }
+      function emailValid(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+      function webhookReady() {
+        return /^https:\/\//i.test(LEAD_WEBHOOK_URL) && LEAD_WEBHOOK_URL.indexOf('PASTE_GHL_INBOUND_WEBHOOK_URL') === -1;
+      }
+      function payload() {
+        return {
+          source: 'hvac-funnel',
+          page: location.pathname,
+          organization: val('hvacCompany'),
+          trade: val('hvacTrade'),
+          phone: val('hvacPhone'),
+          email: val('hvacEmail'),
+          challenge: val('hvacChallenge'),
+          monthlyRevenue: val('hvacRevenue'),
+          smsConsent: !!(document.getElementById('hvacSmsConsent') && document.getElementById('hvacSmsConsent').checked),
+          savedAt: new Date().toISOString()
+        };
+      }
+      function persist(data) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (err) {}
+      }
+      function beacon(body) {
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(LEAD_WEBHOOK_URL, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+          }
+        } catch (err) {}
+      }
+      function saveLead() {
+        var data = payload();
+        persist(data);
+        if (!phoneValid(data.phone) && !emailValid(data.email)) return;
+        var body = JSON.stringify(data);
+        var fingerprint = body.replace(/,"savedAt":"[^"]*"/, '');
+        if (fingerprint === lastSent) return;
+        lastSent = fingerprint;
+        if (!webhookReady()) return;
+        try {
+          if (typeof fetch === 'function') {
+            fetch(LEAD_WEBHOOK_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              keepalive: true,
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+              body: body
+            }).catch(function() { beacon(body); });
+            return;
+          }
+        } catch (err) {}
+        beacon(body);
+      }
+      function restore() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (!saved) return;
+          if (saved.organization) document.getElementById('hvacCompany').value = saved.organization;
+          if (saved.trade) document.getElementById('hvacTrade').value = saved.trade;
+          if (saved.phone) document.getElementById('hvacPhone').value = saved.phone;
+          if (saved.email) document.getElementById('hvacEmail').value = saved.email;
+          if (saved.challenge) document.getElementById('hvacChallenge').value = saved.challenge;
+          if (saved.monthlyRevenue) document.getElementById('hvacRevenue').value = saved.monthlyRevenue;
+          var consent = document.getElementById('hvacSmsConsent');
+          if (consent) consent.checked = !!saved.smsConsent;
+        } catch (err) {}
+      }
+      function openBooking() {
+        var data = payload();
+        persist(data);
         document.getElementById('hvacStep1').style.display = 'none';
         document.getElementById('hvacStep2').style.display = 'block';
         var iframe = document.getElementById('hvacGhlBooking');
         if (iframe && !iframe.getAttribute('src')) {
-          var q = '?company=' + encodeURIComponent(company) + '&phone=' + encodeURIComponent(phone) + '&trade=' + encodeURIComponent(trade);
+          var q = '?company=' + encodeURIComponent(data.organization)
+            + '&phone=' + encodeURIComponent(data.phone)
+            + '&email=' + encodeURIComponent(data.email)
+            + '&trade=' + encodeURIComponent(data.trade);
           iframe.setAttribute('src', 'https://api.leadconnectorhq.com/widget/booking/2tpOJzbtfUGIxaQaapEp' + q);
         }
+      }
+
+      restore();
+      ['hvacPhone', 'hvacEmail'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('blur', function() {
+          if (phoneValid(val('hvacPhone')) || emailValid(val('hvacEmail'))) saveLead();
+        });
+      });
+      var consent = document.getElementById('hvacSmsConsent');
+      if (consent) consent.addEventListener('change', function() {
+        if (phoneValid(val('hvacPhone')) || emailValid(val('hvacEmail'))) saveLead();
+      });
+      ['hvacChallenge', 'hvacRevenue'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('change', saveLead);
+      });
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        try { saveLead(); } catch (err) {}
+        openBooking();
       });
     })();
   </script>

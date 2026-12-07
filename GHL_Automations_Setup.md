@@ -89,7 +89,51 @@ For Scalura and all client sub-accounts, configure the following core settings:
 
 ---
 
-## 4. Custom Values to Define in GHL
+## 4. Website lead webhook (dental and HVAC funnels)
+
+The audit forms on `dental-funnel.html` and `hvac-funnel.html` save the lead before the booking calendar opens. Each page has one constant at the top of its script:
+
+```js
+const LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
+```
+
+Until that placeholder is replaced with a real `https://` webhook URL, the page stores the lead in the browser only and does not make a network call.
+
+### Create the inbound webhook in GoHighLevel
+
+1. Open the Scalura sub-account (or the client sub-account that should receive these audits).
+2. Go to **Automation → Workflows → Create Workflow → Start from Scratch**.
+3. Set the trigger to **Inbound Webhook**.
+4. Copy the webhook URL GoHighLevel generates.
+5. Paste that same URL over `PASTE_GHL_INBOUND_WEBHOOK_URL` in **both** `dental-funnel.html` and `hvac-funnel.html`.
+6. Save and publish the workflow. Map the incoming fields, then add the actions you want (create or update the contact, add a tag, notify the team).
+
+### Fields the site sends
+
+JSON body, posted as `text/plain` so the browser can send it without a CORS preflight:
+
+| Field | Dental funnel | HVAC funnel |
+|---|---|---|
+| `source` | `dental-funnel` | `hvac-funnel` |
+| `page` | path of the page | path of the page |
+| `organization` | Organization / practice name | Company name |
+| `specialty` | Specialty | — |
+| `trade` | — | Trade / niche |
+| `phone` | Phone | Phone |
+| `email` | Email | Email |
+| `smsConsent` | `true` only if the optional SMS box is checked | same |
+| `monthlyInquiryVolume` | Step 2, if chosen | — |
+| `challenge` | — | Step 2, if chosen |
+| `monthlyRevenue` | — | Step 2, if chosen |
+| `savedAt` | ISO timestamp | ISO timestamp |
+
+`smsConsent` is optional. The checkbox starts unchecked, and the visitor can book without ticking it.
+
+The homepage booking calendar does not collect these fields first. It embeds the calendar directly, so it does not use this webhook.
+
+---
+
+## 5. Custom Values to Define in GHL
 Navigate to `Settings` -> `Custom Values` and populate:
 - `{{custom_values.agency_name}}`: Scalura
 - `{{custom_values.agency_phone}}`: 1(813) 796-7646
