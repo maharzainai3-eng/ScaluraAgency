@@ -2697,34 +2697,33 @@
 
 <section class="pageone" id="real-results" aria-labelledby="real-results-title">
 <style>
-.pageone{background:#F4F7FB;padding:64px 24px 36px;color:#1A202C;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+.pageone{background:#F4F7FB;padding:72px 24px 56px;color:#1A202C;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
 .pageone__title{margin:0 0 10px;text-align:center;font-family:'Plus Jakarta Sans',Montserrat,sans-serif;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.12;color:#1A3C8F}
 .selected-results .pageone__title{color:#1A3C8F}
 .pageone__lead{margin:0 auto 42px;max-width:640px;text-align:center;font-size:17px;line-height:1.5;color:#64748B}
-.pageone__row{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
-.pageone__item{margin:0;min-width:0;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.pageone__row{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:start;justify-items:center}
+.pageone__item{margin:0;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;min-width:0;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .pageone__item.is-in{opacity:1;transform:none}
 .pageone__item:nth-child(2){margin-top:48px}
-.pageone__pill{display:table;margin:0 auto 16px;padding:11px 18px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;line-height:1.3;text-align:center}
+.pageone__pill{display:inline-block;max-width:100%;margin:0 0 16px;padding:11px 18px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;line-height:1.3;text-align:center}
 .pageone__pill--navy{background:#1A3C8F}
 .pageone__pill--amber{background:#C47D0E}
-.pageone__phone{width:min(280px,100%);margin:0 auto;padding:11px 11px 0;border-radius:38px 38px 26px 26px;background:#0b0d12;box-shadow:0 28px 40px -24px rgba(13,36,97,.45);-webkit-mask-image:linear-gradient(#000 0%,#000 58%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 58%,transparent 100%)}
-.pageone__screen{position:relative;height:236px;overflow:hidden;border-radius:28px 28px 0 0;background:#fff}
-.pageone__screen img{display:block;width:100%;height:auto}
-.pageone__screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to bottom,rgba(244,247,251,0),#F4F7FB 92%);backdrop-filter:blur(1.5px);pointer-events:none}
-.pageone__cap{margin:14px auto 0;max-width:260px;text-align:center;font-size:13px;line-height:1.45;color:#64748B}
+.pageone__phone{width:min(340px,100%);margin:0 auto;padding:12px 12px 0;border-radius:40px 40px 28px 28px;background:#0b0d12;box-shadow:0 28px 40px -24px rgba(13,36,97,.45);-webkit-mask-image:linear-gradient(#000 0%,#000 64%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 64%,transparent 100%)}
+.pageone__screen{position:relative;overflow:hidden;border-radius:30px 30px 0 0;background:#fff}
+.pageone__screen img{display:block;width:100%;max-width:100%;height:auto}
+.pageone__screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(to bottom,rgba(244,247,251,0),#F4F7FB 90%);pointer-events:none}
+.pageone__cap{margin:14px 0 0;width:100%;max-width:340px;text-align:center;font-size:13px;line-height:1.45;color:#64748B}
 .pageone__note{margin:36px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.5;color:#64748B}
 @media (hover:hover){
   .pageone__item.is-in:hover{transform:translateY(-8px)}
 }
-@media (min-width:1081px){
-  .pageone{padding-left:24px;padding-right:188px}
-}
 @media (max-width:800px){
-  .pageone{padding:48px 16px 128px 16px;padding-right:156px}
-  .pageone__row{grid-template-columns:1fr;gap:42px}
-  .pageone__item:nth-child(2){margin-top:0}
-  .pageone__lead{font-size:15px;margin-bottom:32px}
+  .pageone{padding:48px 0 120px}
+  .pageone__row{grid-template-columns:1fr;gap:44px;justify-items:center}
+  .pageone__item,.pageone__item:nth-child(2){width:100%;max-width:none;margin-top:0}
+  .pageone__phone{width:min(84vw,340px)}
+  .pageone__pill,.pageone__cap{max-width:min(84vw,340px)}
+  .pageone__lead{font-size:15px;margin-bottom:32px;padding:0 20px}
 }
 @media (prefers-reduced-motion:reduce){
   .pageone__item,.pageone__item.is-in,.pageone__item.is-in:hover{opacity:1;transform:none;transition:none}
@@ -2738,21 +2737,21 @@
   <figure class="pageone__item">
     <span class="pageone__pill pageone__pill--navy">#1 on Google: HVAC Marketing Agency</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/google-hvac-page-one.webp" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" width="900" height="1689" loading="lazy" decoding="async">
+      <img src="assets/proof/google-hvac-page-one.webp" srcset="assets/proof/google-hvac-page-one-1x.webp 540w, assets/proof/google-hvac-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" width="1080" height="936" loading="lazy" decoding="async">
     </div></div>
     <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
   </figure>
   <figure class="pageone__item">
     <span class="pageone__pill pageone__pill--amber">#1 on Google: Dental Marketing Agency</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/google-dental-page-one.webp" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" width="900" height="1924" loading="lazy" decoding="async">
+      <img src="assets/proof/google-dental-page-one.webp" srcset="assets/proof/google-dental-page-one-1x.webp 540w, assets/proof/google-dental-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" width="1080" height="912" loading="lazy" decoding="async">
     </div></div>
     <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
   </figure>
   <figure class="pageone__item">
     <span class="pageone__pill pageone__pill--navy">Featured in ChatGPT</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/chatgpt-scalura-services.webp" alt="Phone screenshot of a ChatGPT reply describing Scalura from its website" width="900" height="1200" loading="lazy" decoding="async">
+      <img src="assets/proof/chatgpt-scalura-services.png" srcset="assets/proof/chatgpt-scalura-services-1x.png 540w, assets/proof/chatgpt-scalura-services.png 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of a ChatGPT reply describing Scalura from its website" width="1080" height="1024" loading="lazy" decoding="async">
     </div></div>
     <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
   </figure>
