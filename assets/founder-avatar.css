@@ -363,23 +363,47 @@
   color: #475569;
 }
 .founder-hurry a { color: #1A3C8F; font-weight: 800; }
+.founder-dialog--calendar {
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(92vh, 820px);
+}
 .founder-success {
-  margin: 8px 0 12px;
-  padding: 28px 12px;
+  margin: 4px 0 8px;
+  padding: 4px 2px 8px;
   text-align: center;
   color: #065F46;
+  outline: none;
+}
+.founder-success-title {
+  margin: 0 0 8px;
   font-size: 16px;
   font-weight: 700;
-  outline: none;
+}
+.founder-success-phone,
+.founder-success-book {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+.founder-success-phone a { color: #1A3C8F; font-weight: 800; }
+.founder-booking {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #FFFFFF;
 }
 .founder-success:focus-visible { outline: 3px solid #1A3C8F; outline-offset: 3px; }
 @media (max-width: 640px) {
-  .founder-dialog {
+  .founder-dialog,
+  .founder-dialog.founder-dialog--calendar {
     left: 0;
     right: 0;
     bottom: 0;
     width: 100%;
-    max-height: min(88vh, 720px);
+    max-height: min(92vh, 820px);
     border-radius: 20px 20px 0 0;
     transform: translateY(104%);
   }

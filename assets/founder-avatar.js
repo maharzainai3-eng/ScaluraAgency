@@ -139,7 +139,12 @@ var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
           '<button type="submit" class="founder-submit">GET STARTED \u00BB</button>' +
           '<p class="founder-hurry">In a hurry? Call us now at <a href="tel:18137967646">1 (813) 796-7646</a></p>' +
         '</form>' +
-        '<p class="founder-success" hidden role="status" tabindex="-1">Thanks! Zain will reach out shortly.</p>' +
+        '<div class="founder-success" hidden role="status" tabindex="-1">' +
+          '<p class="founder-success-title">Thanks! Zain will reach out shortly.</p>' +
+          '<p class="founder-success-phone">Call <a href="tel:18137967646">1 (813) 796-7646</a></p>' +
+          '<p class="founder-success-book">Pick a time below.</p>' +
+          '<iframe class="founder-booking" title="Book a time with Scalura"></iframe>' +
+        '</div>' +
       '</div>' +
     '</div>';
 
@@ -306,6 +311,14 @@ var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
       savedAt: new Date().toISOString()
     });
     leadForm.hidden = true;
+    var frame = successNote.querySelector('.founder-booking');
+    if (frame && !frame.getAttribute('src')) {
+      var phone = fieldValue('founder-phone');
+      var q = '?name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email);
+      if (phone) q += '&phone=' + encodeURIComponent(phone);
+      frame.setAttribute('src', 'https://api.leadconnectorhq.com/widget/booking/' + CHAT_WIDGET_ID + q);
+    }
+    dialog.classList.add('founder-dialog--calendar');
     successNote.hidden = false;
     successNote.focus();
   }
