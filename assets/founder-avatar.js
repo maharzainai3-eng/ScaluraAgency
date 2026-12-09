@@ -1,18 +1,28 @@
-/* Swap this path for Zain's headshot when it is ready: /assets/founder/zain.jpg */
-var FOUNDER_AVATAR_SRC = '/assets/logo_icon.png';
+/* Floating button uses the animated headshot. Popup circles use the larger still. */
+var FOUNDER_AVATAR_SRC = {
+  button: '/assets/founder/zain-avatar-anim-192.webp',
+  still: '/assets/founder/zain-avatar-192.webp',
+  fallback: '/assets/founder/zain-avatar-192.png',
+  popup: '/assets/founder/zain-avatar-320.webp',
+  popupFallback: '/assets/founder/zain-avatar-320.png'
+};
 /* Same placeholder as dental-funnel.html and hvac-funnel.html. Replace all three together. */
 var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
 
 (function () {
   if (document.getElementById('founder-dock')) return;
 
-  var PHOTO = /\/zain\.jpg(?:$|\?)/.test(FOUNDER_AVATAR_SRC);
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function popupPicture(size) {
+    return '<picture><source srcset="' + FOUNDER_AVATAR_SRC.popup + '" type="image/webp">' +
+      '<img src="' + FOUNDER_AVATAR_SRC.popupFallback + '" alt="" width="' + size + '" height="' + size + '" decoding="async" loading="lazy"></picture>';
+  }
   var CHAT_WIDGET_ID = '2tpOJzbtfUGIxaQaapEp';
 
   var dock = document.createElement('div');
   dock.id = 'founder-dock';
-  dock.className = 'founder-dock' + (PHOTO ? ' founder-uses-photo' : '');
+  dock.className = 'founder-dock founder-uses-photo';
 
   var tip = document.createElement('div');
   tip.className = 'founder-tip';
@@ -33,7 +43,11 @@ var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
   launcher.setAttribute('aria-expanded', 'false');
   launcher.setAttribute('aria-controls', 'founder-dialog');
   launcher.setAttribute('aria-label', 'Open a note from Zain, founder of Scalura');
-  launcher.innerHTML = '<span class="founder-face"><img alt="" width="64" height="64"><span class="founder-dot" aria-hidden="true"></span></span>';
+  launcher.innerHTML = '<span class="founder-face"><picture>' +
+    '<source media="(prefers-reduced-motion: reduce)" srcset="' + FOUNDER_AVATAR_SRC.still + '" type="image/webp">' +
+    '<source srcset="' + FOUNDER_AVATAR_SRC.button + '" type="image/webp">' +
+    '<img src="' + FOUNDER_AVATAR_SRC.fallback + '" alt="" width="64" height="64" decoding="async" loading="eager">' +
+    '</picture><span class="founder-dot" aria-hidden="true"></span></span>';
 
   dock.appendChild(tip);
   dock.appendChild(launcher);
@@ -44,17 +58,17 @@ var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
 
   var dialog = document.createElement('div');
   dialog.id = 'founder-dialog';
-  dialog.className = 'founder-dialog' + (PHOTO ? ' founder-uses-photo' : '');
+  dialog.className = 'founder-dialog founder-uses-photo';
   dialog.setAttribute('role', 'dialog');
   dialog.setAttribute('aria-modal', 'true');
   dialog.setAttribute('aria-labelledby', 'founder-dialog-title');
   dialog.hidden = true;
   dialog.innerHTML =
     '<div class="founder-pane" data-pane="intro">' +
-      '<div class="founder-hero"><img alt="" width="72" height="72"></div>' +
+      '<div class="founder-hero">' + popupPicture(88) + '</div>' +
       '<div class="founder-dialog-body">' +
         '<div class="founder-dialog-top">' +
-          '<span class="founder-dialog-avatar"><img alt="" width="48" height="48"></span>' +
+          '<span class="founder-dialog-avatar">' + popupPicture(48) + '</span>' +
           '<h2 id="founder-dialog-title">Zain, Founder of Scalura</h2>' +
           '<button type="button" class="founder-close" aria-label="Close">\u00D7</button>' +
         '</div>' +
@@ -76,7 +90,7 @@ var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
     '<div class="founder-pane" data-pane="form" hidden>' +
       '<div class="founder-form-head">' +
         '<button type="button" class="founder-back" aria-label="Back to introduction">\u2190</button>' +
-        '<span class="founder-dialog-avatar"><img alt="" width="40" height="40"></span>' +
+        '<span class="founder-dialog-avatar">' + popupPicture(40) + '</span>' +
         '<div class="founder-form-heading">' +
           '<h2 id="founder-form-title">Let\'s grow your business.</h2>' +
           '<p>Tell Zain a little about your business and we\'ll get back to you.</p>' +
@@ -132,12 +146,6 @@ var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
   document.body.appendChild(backdrop);
   document.body.appendChild(dialog);
   document.body.appendChild(dock);
-
-  var images = dock.querySelectorAll('img');
-  var dialogImages = dialog.querySelectorAll('img');
-  Array.prototype.forEach.call(images, setSrc);
-  Array.prototype.forEach.call(dialogImages, setSrc);
-  function setSrc(img) { img.src = FOUNDER_AVATAR_SRC; }
 
   var audit = dialog.querySelector('[data-founder-audit]');
   if (document.getElementById('book')) audit.setAttribute('href', '#book');

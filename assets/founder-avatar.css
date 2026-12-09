@@ -69,30 +69,30 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #F8FAFF;
-  border: 3px solid #F6A623;
+  background: transparent;
+  border: 0;
   box-shadow: 0 8px 22px rgba(13, 36, 97, 0.22);
   overflow: hidden;
+}
+.founder-face picture,
+.founder-hero picture,
+.founder-dialog-avatar picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .founder-face img,
 .founder-hero img,
 .founder-dialog-avatar img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: #F8FAFF;
+  object-fit: cover;
+  background: transparent;
+  display: block;
 }
 .founder-face img,
 .founder-face::after,
 .founder-dot { pointer-events: none; }
-.founder-uses-photo .founder-face img,
-.founder-uses-photo .founder-hero img,
-.founder-uses-photo .founder-dialog-avatar img {
-  object-fit: cover;
-  background: #0D2461;
-}
-.founder-face img { padding: 8px; }
-.founder-uses-photo .founder-face img { padding: 0; }
 .founder-dot {
   position: absolute;
   right: 2px;
@@ -103,20 +103,7 @@
   background: #22C55E;
   border: 2px solid #FFFFFF;
 }
-.founder-face::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid rgba(246, 166, 35, 0.55);
-  animation: founder-pulse 2.2s ease-out infinite;
-  pointer-events: none;
-}
-@keyframes founder-pulse {
-  0% { transform: scale(0.92); opacity: 0.8; }
-  70% { transform: scale(1.12); opacity: 0; }
-  100% { opacity: 0; }
-}
+.founder-face::after { content: none; }
 .founder-backdrop {
   position: fixed;
   inset: 0;
@@ -165,13 +152,16 @@
   padding: 8px;
 }
 .founder-uses-photo .founder-hero {
-  height: 140px;
-  padding: 0;
-  background: #0D2461;
+  height: auto;
+  padding: 18px 0 6px;
+  background: linear-gradient(180deg, #F8FAFF 0%, #E8EEF9 100%);
 }
+.founder-uses-photo .founder-hero picture,
 .founder-uses-photo .founder-hero img {
-  width: 100%;
-  height: 140px;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto;
+  border-radius: 50%;
   padding: 0;
 }
 .founder-dialog-body { padding: 18px 20px 20px; }
@@ -189,8 +179,7 @@
   background: #F8FAFF;
   flex-shrink: 0;
 }
-.founder-dialog-avatar img { padding: 6px; }
-.founder-uses-photo .founder-dialog-avatar img { padding: 0; }
+.founder-dialog-avatar img { padding: 0; }
 .founder-dialog h2 {
   margin: 0;
   font-family: "Plus Jakarta Sans", Inter, sans-serif;
@@ -397,7 +386,6 @@
   .founder-dialog.is-open { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .founder-face::after { animation: none; }
   .founder-tip,
   .founder-dialog,
   .founder-backdrop { transition: none; }
