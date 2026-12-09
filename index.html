@@ -2599,7 +2599,7 @@
     3. Remove data-placeholder="unfilled" from that card.
     Unfilled cards stay visible on the Vercel preview so the layout can be reviewed.
     On scalura.com and www.scalura.com the template block is hidden until at least one card is filled.
-    The placement-examples block is an illustration with sample names. It stays visible. The files in assets/serp/ are unused.
+    Real phone screenshots sit above the sample placement illustrations. The files in assets/serp/ are unused.
   -->
   <section class="selected-results" id="results" aria-label="Selected work and results">
     <div class="container">
@@ -2694,6 +2694,77 @@
       </div>
 
     </div>
+
+<section class="ep ep--real" id="real-results" aria-labelledby="real-results-title">
+<style>
+.ep--real .ep__grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px}
+.ep--real .ep__item:nth-child(even){margin-top:0}
+.ep--real .rp__view{position:absolute;inset:0;overflow:hidden}
+.ep--real .rp__reel{position:absolute;left:0;right:0;top:0;animation:rp-pan 18s ease-in-out infinite}
+.ep--real .rp__reel img{display:block;width:100%;height:auto}
+.ep--real .rp__ring{position:absolute;left:5%;right:5%;border:2.5px solid #F6A623;border-radius:16px;box-shadow:0 0 0 1px rgba(246,166,35,.25),0 0 18px rgba(246,166,35,.45);pointer-events:none}
+.ep.ep--js .rp__reel{animation-play-state:paused}
+.ep.ep--js .is-live .rp__reel{animation-play-state:running}
+@keyframes rp-pan{0%,20%{transform:translateY(0)}58%,76%{transform:translateY(-12%)}100%{transform:translateY(0)}}
+@media (max-width:900px){
+  .ep--real .ep__grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 20px 28px;scrollbar-width:none}
+  .ep--real .ep__grid::-webkit-scrollbar{display:none}
+  .ep--real .ep__item{flex:0 0 min(272px,74vw);scroll-snap-align:center}
+}
+</style>
+<div class="ep__head">
+  <h2 class="ep__title" id="real-results-title">Scalura on page one</h2>
+  <p class="ep__lead">Real screenshots from a phone, Dec 9, 2026.</p>
+</div>
+<div class="ep__grid">
+  <figure class="ep__item">
+    <span class="ep__chip"><i></i>HVAC &middot; Google search</span>
+    <div class="ep__float"><div class="ep__phone"><span class="ep__badge">Real screenshot</span><div class="ep__screen">
+      <div class="ep__bar"><span class="ep__island"></span></div>
+      <div class="ep__view"><div class="rp__view"><div class="rp__reel">
+        <img src="assets/proof/google-hvac-page-one.webp" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" width="900" height="1689" loading="lazy" decoding="async">
+        <span class="rp__ring" style="top:11%;height:27%"></span>
+      </div></div></div>
+      <div class="ep__home"></div><span class="ep__glare"></span>
+    </div></div></div>
+    <figcaption class="ep__cap">Google search: 'hvac marketing agency', scalura.com ranks #1 (phone screenshot, Dec 9, 2026)</figcaption>
+  </figure>
+  <figure class="ep__item">
+    <span class="ep__chip"><i></i>Dental &middot; Google search</span>
+    <div class="ep__float" style="--d:-2s"><div class="ep__phone"><span class="ep__badge">Real screenshot</span><div class="ep__screen">
+      <div class="ep__bar"><span class="ep__island"></span></div>
+      <div class="ep__view"><div class="rp__view"><div class="rp__reel" style="animation-delay:-4s">
+        <img src="assets/proof/google-dental-page-one.webp" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" width="900" height="1924" loading="lazy" decoding="async">
+        <span class="rp__ring" style="top:10%;height:24%"></span>
+      </div></div></div>
+      <div class="ep__home"></div><span class="ep__glare"></span>
+    </div></div></div>
+    <figcaption class="ep__cap">Google search: 'dental marketing agency', scalura.com ranks #1 (phone screenshot, Dec 9, 2026)</figcaption>
+  </figure>
+  <figure class="ep__item">
+    <span class="ep__chip"><i></i>HVAC &middot; ChatGPT</span>
+    <div class="ep__float" style="--d:-4s"><div class="ep__phone"><span class="ep__badge">Real screenshot</span><div class="ep__screen">
+      <div class="ep__bar"><span class="ep__island"></span></div>
+      <div class="ep__view"><div class="rp__view"><div class="rp__reel" style="animation-delay:-8s">
+        <img src="assets/proof/chatgpt-scalura-services.webp" alt="Phone screenshot of a ChatGPT reply describing Scalura from its website" width="900" height="1200" loading="lazy" decoding="async">
+        <span class="rp__ring" style="top:24%;height:62%"></span>
+      </div></div></div>
+      <div class="ep__home"></div><span class="ep__glare"></span>
+    </div></div></div>
+    <figcaption class="ep__cap">ChatGPT describing Scalura's services from its website (Dec 9, 2026)</figcaption>
+  </figure>
+</div>
+<p class="ep__note">Search results can vary by location and device.</p>
+<script>
+(function(){var s=document.getElementById('real-results');if(!s)return;
+ s.classList.add('ep--js');
+ var items=s.querySelectorAll('.ep__item');
+ if(!('IntersectionObserver' in window)){items.forEach(function(i){i.classList.add('is-live')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})},{threshold:.2});
+ items.forEach(function(i){io.observe(i)});
+})();
+</script>
+</section>
 
 <!-- Scalura: "Example placements" - illustrative HTML/CSS phone screens (Google search, Google Maps, AI answers).
      ILLUSTRATIONS ONLY: sample business names, no ratings/counts, no real numbers. Not real results, not Scalura client results.
