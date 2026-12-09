@@ -2695,358 +2695,82 @@
 
     </div>
 
-<section class="ep ep--real" id="real-results" aria-labelledby="real-results-title">
+<section class="pageone" id="real-results" aria-labelledby="real-results-title">
 <style>
-.ep--real .ep__grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px}
-.ep--real .ep__item:nth-child(even){margin-top:0}
-.ep--real .rp__view{position:absolute;inset:0;overflow:hidden}
-.ep--real .rp__reel{position:absolute;left:0;right:0;top:0;animation:rp-pan 18s ease-in-out infinite}
-.ep--real .rp__reel img{display:block;width:100%;height:auto}
-.ep--real .rp__ring{position:absolute;left:5%;right:5%;border:2.5px solid #F6A623;border-radius:16px;box-shadow:0 0 0 1px rgba(246,166,35,.25),0 0 18px rgba(246,166,35,.45);pointer-events:none}
-.ep.ep--js .rp__reel{animation-play-state:paused}
-.ep.ep--js .is-live .rp__reel{animation-play-state:running}
-@keyframes rp-pan{0%,20%{transform:translateY(0)}58%,76%{transform:translateY(-12%)}100%{transform:translateY(0)}}
-@media (max-width:900px){
-  .ep--real .ep__grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 20px 28px;scrollbar-width:none}
-  .ep--real .ep__grid::-webkit-scrollbar{display:none}
-  .ep--real .ep__item{flex:0 0 min(272px,74vw);scroll-snap-align:center}
+.pageone{background:#F4F7FB;padding:64px 24px 36px;color:#1A202C;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+.pageone__title{margin:0 0 10px;text-align:center;font-family:'Plus Jakarta Sans',Montserrat,sans-serif;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.12;color:#1A3C8F}
+.selected-results .pageone__title{color:#1A3C8F}
+.pageone__lead{margin:0 auto 42px;max-width:640px;text-align:center;font-size:17px;line-height:1.5;color:#64748B}
+.pageone__row{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.pageone__item{margin:0;min-width:0;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.pageone__item.is-in{opacity:1;transform:none}
+.pageone__item:nth-child(2){margin-top:48px}
+.pageone__pill{display:table;margin:0 auto 16px;padding:11px 18px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;line-height:1.3;text-align:center}
+.pageone__pill--navy{background:#1A3C8F}
+.pageone__pill--amber{background:#C47D0E}
+.pageone__phone{width:min(280px,100%);margin:0 auto;padding:11px 11px 0;border-radius:38px 38px 26px 26px;background:#0b0d12;box-shadow:0 28px 40px -24px rgba(13,36,97,.45);-webkit-mask-image:linear-gradient(#000 0%,#000 58%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 58%,transparent 100%)}
+.pageone__screen{position:relative;height:236px;overflow:hidden;border-radius:28px 28px 0 0;background:#fff}
+.pageone__screen img{display:block;width:100%;height:auto}
+.pageone__screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to bottom,rgba(244,247,251,0),#F4F7FB 92%);backdrop-filter:blur(1.5px);pointer-events:none}
+.pageone__cap{margin:14px auto 0;max-width:260px;text-align:center;font-size:13px;line-height:1.45;color:#64748B}
+.pageone__note{margin:36px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.5;color:#64748B}
+@media (hover:hover){
+  .pageone__item.is-in:hover{transform:translateY(-8px)}
 }
-</style>
-<div class="ep__head">
-  <h2 class="ep__title" id="real-results-title">Scalura on page one</h2>
-  <p class="ep__lead">Real screenshots from a phone, Dec 9, 2026.</p>
-</div>
-<div class="ep__grid">
-  <figure class="ep__item">
-    <span class="ep__chip"><i></i>HVAC &middot; Google search</span>
-    <div class="ep__float"><div class="ep__phone"><span class="ep__badge">Real screenshot</span><div class="ep__screen">
-      <div class="ep__bar"><span class="ep__island"></span></div>
-      <div class="ep__view"><div class="rp__view"><div class="rp__reel">
-        <img src="assets/proof/google-hvac-page-one.webp" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" width="900" height="1689" loading="lazy" decoding="async">
-        <span class="rp__ring" style="top:11%;height:27%"></span>
-      </div></div></div>
-      <div class="ep__home"></div><span class="ep__glare"></span>
-    </div></div></div>
-    <figcaption class="ep__cap">Google search: 'hvac marketing agency', scalura.com ranks #1 (phone screenshot, Dec 9, 2026)</figcaption>
-  </figure>
-  <figure class="ep__item">
-    <span class="ep__chip"><i></i>Dental &middot; Google search</span>
-    <div class="ep__float" style="--d:-2s"><div class="ep__phone"><span class="ep__badge">Real screenshot</span><div class="ep__screen">
-      <div class="ep__bar"><span class="ep__island"></span></div>
-      <div class="ep__view"><div class="rp__view"><div class="rp__reel" style="animation-delay:-4s">
-        <img src="assets/proof/google-dental-page-one.webp" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" width="900" height="1924" loading="lazy" decoding="async">
-        <span class="rp__ring" style="top:10%;height:24%"></span>
-      </div></div></div>
-      <div class="ep__home"></div><span class="ep__glare"></span>
-    </div></div></div>
-    <figcaption class="ep__cap">Google search: 'dental marketing agency', scalura.com ranks #1 (phone screenshot, Dec 9, 2026)</figcaption>
-  </figure>
-  <figure class="ep__item">
-    <span class="ep__chip"><i></i>HVAC &middot; ChatGPT</span>
-    <div class="ep__float" style="--d:-4s"><div class="ep__phone"><span class="ep__badge">Real screenshot</span><div class="ep__screen">
-      <div class="ep__bar"><span class="ep__island"></span></div>
-      <div class="ep__view"><div class="rp__view"><div class="rp__reel" style="animation-delay:-8s">
-        <img src="assets/proof/chatgpt-scalura-services.webp" alt="Phone screenshot of a ChatGPT reply describing Scalura from its website" width="900" height="1200" loading="lazy" decoding="async">
-        <span class="rp__ring" style="top:24%;height:62%"></span>
-      </div></div></div>
-      <div class="ep__home"></div><span class="ep__glare"></span>
-    </div></div></div>
-    <figcaption class="ep__cap">ChatGPT describing Scalura's services from its website (Dec 9, 2026)</figcaption>
-  </figure>
-</div>
-<p class="ep__note">Search results can vary by location and device.</p>
-<script>
-(function(){var s=document.getElementById('real-results');if(!s)return;
- s.classList.add('ep--js');
- var items=s.querySelectorAll('.ep__item');
- if(!('IntersectionObserver' in window)){items.forEach(function(i){i.classList.add('is-live')});return}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})},{threshold:.2});
- items.forEach(function(i){io.observe(i)});
-})();
-</script>
-</section>
-
-<!-- Scalura: "Example placements" - illustrative HTML/CSS phone screens (Google search, Google Maps, AI answers).
-     ILLUSTRATIONS ONLY: sample business names, no ratings/counts, no real numbers. Not real results, not Scalura client results.
-     Self-contained: CSS + JS inline. No image files, no logos (wordmarks are plain styled text). -->
-<section class="ep" id="placement-examples" aria-labelledby="ep-title">
-<style>
-.ep{--ep-navy:#0D2461;--ep-amber:#F6A623;--ep-sky:#4FC3F7;position:relative;overflow:hidden;color:#F1F5F9;padding:clamp(56px,8vw,104px) 20px clamp(56px,7vw,88px);
-  background:radial-gradient(900px 420px at 15% 0%,rgba(79,195,247,.16),transparent 60%),radial-gradient(800px 420px at 90% 100%,rgba(246,166,35,.12),transparent 60%),linear-gradient(180deg,#0D2461 0%,#0a1b4a 100%);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
-.ep *,.ep *::before,.ep *::after{box-sizing:border-box}
-.ep__head{max-width:760px;margin:0 auto clamp(36px,5vw,64px);text-align:center}
-.ep__eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ep-amber);background:rgba(246,166,35,.1);border:1px solid rgba(246,166,35,.32);margin-bottom:18px}
-.ep__title{font-family:'Montserrat','Inter',sans-serif;font-weight:800;font-size:clamp(28px,4.2vw,46px);line-height:1.12;margin:0 0 14px;color:#fff;letter-spacing:-.01em;text-wrap:balance}
-.ep__title span{background:linear-gradient(90deg,var(--ep-amber),#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ep__lead{margin:0 auto;max-width:660px;font-size:clamp(15px,1.5vw,17px);line-height:1.6;color:#C7D2EA}
-.ep__grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
-.ep__item{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;min-width:0}
-.ep__item:nth-child(even){margin-top:36px}
-.ep__chip{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
-.ep__chip i{width:8px;height:8px;border-radius:50%;background:var(--ep-amber);animation:ep-dot 2.4s ease-out infinite}
-.ep__cap{margin:20px 0 0;max-width:290px;font-size:13px;line-height:1.5;color:#B4C2E0}
-.ep__cap b{display:block;color:#fff;font-weight:600;margin-bottom:4px;font-size:13.5px}
-.ep__note{max-width:720px;margin:clamp(36px,5vw,56px) auto 0;text-align:center;font-size:13px;line-height:1.6;color:#9FB0D6}
-.ep__hint{display:none;text-align:center;font-size:12px;color:#8FA2CC;margin-top:-6px}
-
-.ep /* phone frame */
-.ep__float{width:100%;max-width:290px;container-type:inline-size;position:relative;animation:ep-float 7s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
-.ep__float::after{content:"";position:absolute;left:12%;right:12%;bottom:-26px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(4px);z-index:-1;animation:ep-shadow 7s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
-.ep__phone{position:relative;width:100%;aspect-ratio:300/610;padding:3.2cqw;border-radius:15cqw;background:linear-gradient(145deg,#4a5368 0%,#1b2030 30%,#0b0e17 60%,#3a4256 100%);
-  box-shadow:0 0 0 .4cqw #6b758d inset,0 0 0 .9cqw #0a0d15 inset,0 30px 60px -18px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
-.ep__phone::before,.ep__phone::after{content:"";position:absolute;width:1.2cqw;border-radius:1cqw;background:linear-gradient(90deg,#2a3042,#555f78)}
-.ep__phone::before{left:-.9cqw;top:22%;height:7%;box-shadow:0 11cqw 0 #3a4256,0 20cqw 0 #3a4256}
-.ep__phone::after{right:-.9cqw;top:30%;height:12%}
-.ep__badge{position:absolute;z-index:6;top:-11px;right:-6px;padding:4px 11px;border-radius:999px;font:700 11px/1 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1a1200;background:var(--ep-amber);box-shadow:0 6px 16px -4px rgba(246,166,35,.6)}
-.ep__screen{position:relative;width:100%;height:100%;border-radius:12.2cqw;overflow:hidden;background:#fff;display:flex;flex-direction:column;isolation:isolate}
-.ep__bar{flex:0 0 9cqw;position:relative;background:var(--bar,#fff)}
-.ep__island{position:absolute;left:50%;top:2.4cqw;width:27cqw;height:7.4cqw;margin-left:-13.5cqw;border-radius:99px;background:#05070c;z-index:3}
-.ep__bar::before{content:"";position:absolute;left:9cqw;top:3.6cqw;width:9cqw;height:3cqw;border-radius:3px;background:var(--ink,#1b2030);opacity:.85}
-.ep__bar::after{content:"";position:absolute;right:9cqw;top:3.4cqw;width:6.5cqw;height:3.2cqw;border-radius:1.2cqw;background:var(--ink,#1b2030);opacity:.85}
-.ep__view{flex:1 1 auto;position:relative;overflow:hidden}
-.ep__home{flex:0 0 5.4cqw;position:relative;background:var(--bar,#fff)}
-.ep__home::after{content:"";position:absolute;left:50%;top:1.6cqw;width:30cqw;height:1.2cqw;margin-left:-15cqw;border-radius:2cqw;background:var(--ink,#0b0e17);opacity:.8}
-.ep__glare{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06) 100%)}
-
-.ep /* ---- shared mini-UI (everything in em; 1em = 3.4cqw) ---- */
-.ui{font-size:3.95cqw;line-height:1.35;color:#202124;font-family:Roboto,'Helvetica Neue',Arial,sans-serif;height:100%;text-align:left;position:relative}
-.ep .wm-google{font-family:'Product Sans','Montserrat','Inter',sans-serif;font-weight:600;letter-spacing:-.02em}
-.ep .wm-google b:nth-child(1),.ep .wm-google b:nth-child(4){color:#4285F4}.ep .wm-google b:nth-child(2),.ep .wm-google b:nth-child(6){color:#EA4335}.ep .wm-google b:nth-child(3){color:#FBBC05}.ep .wm-google b:nth-child(5){color:#34A853}
-.ep .wm-google b{font-weight:inherit}
-.ep .sk{display:block;height:.9em;border-radius:.5em;background:#e8eaed;margin:.55em 0}
-.ep .sk.s{width:55%}.ep .sk.m{width:78%}
-.ep .pill{display:flex;align-items:center;gap:.8em;height:3.1em;padding:0 1.1em;border-radius:99px;background:#fff;border:1px solid #dfe1e5;box-shadow:0 1px 3px rgba(60,64,67,.18);font-size:1.04em;white-space:nowrap}
-.ep .pill .mag{width:1em;height:1em;border:.18em solid #5f6368;border-radius:50%;position:relative;flex:none}
-.ep .pill .mag::after{content:"";position:absolute;left:.62em;top:.7em;width:.5em;height:.18em;background:#5f6368;transform:rotate(45deg);border-radius:1px}
-.ep .q{position:relative;overflow:hidden;flex:1;min-width:0;height:1.4em}
-.ep .q span{display:inline-block;animation:ep-type var(--loop,10s) steps(24,end) infinite;animation-delay:var(--d,0s)}
-.ep .q::after{content:"";display:inline-block;width:.12em;height:1.05em;background:#4285F4;vertical-align:middle;margin-left:1px;animation:ep-caret 1s steps(1) infinite}
-.ep .tabs{display:flex;gap:1.7em;padding:0 1.2em;border-bottom:1px solid #e3e5e8;font-size:.95em;color:#5f6368;white-space:nowrap;overflow:hidden}
-.ep .tabs span{padding:.75em 0}.ep .tabs .on{color:#202124;box-shadow:inset 0 -.22em #202124;font-weight:500}
-.ep .reveal{animation:ep-reveal var(--loop,10s) ease-out infinite;animation-delay:var(--d,0s)}
-.ep .hit{position:relative;border-radius:1.1em}
-.ep .hit::after{content:"";position:absolute;inset:-.5em -.55em;border-radius:1.3em;border:.22em solid var(--ep-amber);box-shadow:0 0 .9em rgba(246,166,35,.45);pointer-events:none;animation:ep-ring 2.6s ease-out infinite}
-
-.ep /* 1. Google search */
-.g1{background:#fff}
-.ep .g1 .top{padding:.9em 1.1em .5em;display:flex;flex-direction:column;gap:.7em}
-.ep .g1 .logo{font-size:1.9em;line-height:1}
-.ep .res{padding:.9em 1.15em;margin:.2em .2em}
-.ep .res .site{display:flex;gap:.7em;align-items:center;margin-bottom:.4em}
-.ep .fav{width:2.1em;height:2.1em;border-radius:50%;background:#e8f0fe;color:#1a73e8;display:grid;place-items:center;font-weight:700;font-size:.95em;flex:none;border:1px solid #dfe1e5}
-.ep .site b{display:block;font-weight:500;font-size:.98em;color:#202124}.ep .site small{display:block;font-size:.82em;color:#4d5156}
-.ep .res h4{margin:0 0 .35em;font:400 1.32em/1.25 Arial,sans-serif;color:#1a0dab}
-.ep .res p{margin:0;font-size:.98em;color:#4d5156;line-height:1.45}
-.ep .links{display:flex;gap:.7em;margin-top:.8em;flex-wrap:wrap}.ep .links span{padding:.5em .9em;border:1px solid #dadce0;border-radius:99px;font-size:.88em;color:#1a0dab}
-.ep .paa{margin:.6em 1.15em 0;border:1px solid #e3e5e8;border-radius:1em;overflow:hidden}
-.ep .paa div{padding:.85em 1em;font-size:.98em;border-bottom:1px solid #e3e5e8;display:flex;justify-content:space-between;gap:.6em}
-.ep .paa div:last-child{border:0}.ep .paa div::after{content:"";width:.5em;height:.5em;border:solid #5f6368;border-width:0 .15em .15em 0;transform:rotate(45deg);margin-top:.2em;flex:none}
-
-.ep .skr{display:flex;gap:.8em;padding:.9em 1.2em 0}.ep .skr .dot{flex:none;width:2em;height:2em;border-radius:50%;background:#e8eaed;margin-top:.3em}.ep .skr>div{flex:1}
-.ep .m1 .sheet{padding-bottom:1.9em!important}
-.ep /* 2. Maps */
-.m1{background:#e9eef2}
-.ep .map{position:absolute;inset:0;background:
-  radial-gradient(ellipse 30% 14% at 80% 18%,#aadaff 0 70%,transparent 72%),
-  linear-gradient(#c9e7cc,#c9e7cc) 6% 36%/22% 10% no-repeat,
-  linear-gradient(#c9e7cc,#c9e7cc) 70% 52%/26% 12% no-repeat,
-  repeating-linear-gradient(0deg,transparent 0 17%,#fff 17% 19%,transparent 19% 40%),
-  repeating-linear-gradient(90deg,transparent 0 26%,#fff 26% 28.5%,transparent 28.5% 55%),
-  #eef1ea}
-.ep .map::before{content:"";position:absolute;left:-10%;right:-10%;top:42%;height:2.2em;background:#fde293;transform:rotate(-24deg);border:.15em solid #f6c453;opacity:.95}
-.ep .map::after{content:"";position:absolute;left:-10%;right:-10%;top:60%;height:1.1em;background:#fff;transform:rotate(18deg)}
-.ep .m1 .search{position:absolute;z-index:3;left:.9em;right:.9em;top:.8em}
-.ep .m1 .chips{position:absolute;z-index:3;left:.9em;right:0;top:4.9em;display:flex;gap:.6em;white-space:nowrap;overflow:hidden}
-.ep .m1 .chips span{padding:.5em .95em;border-radius:99px;background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.3);font-size:.92em}
-.ep .m1 .chips .on{background:#e8f0fe;color:#1967d2}
-.ep .pin{position:absolute;z-index:2;width:2.1em;height:2.1em;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#EA4335;box-shadow:0 .3em .5em rgba(0,0,0,.25)}
-.ep .pin::after{content:"";position:absolute;inset:.62em;border-radius:50%;background:#a52714}
-.ep .pin.o{background:#9aa0a6;width:1.5em;height:1.5em}.ep .pin.o::after{inset:.45em;background:#6f7479}
-.ep .pin.me{width:2.7em;height:2.7em;animation:ep-bounce 2.6s ease-in-out infinite}
-.ep .m1 .sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;background:#fff;border-radius:1.6em 1.6em 0 0;box-shadow:0 -.4em 1.4em rgba(0,0,0,.22);padding:.7em 1.2em 1.2em;animation:ep-sheet var(--loop,10s) cubic-bezier(.2,.8,.2,1) infinite;animation-delay:var(--d,0s)}
-.ep .grab{width:3em;height:.32em;border-radius:9px;background:#dadce0;margin:0 auto .8em}
-.ep .sheet h4{margin:0;font:500 1.5em/1.2 Roboto,Arial,sans-serif}
-.ep .meta{display:flex;align-items:center;gap:.5em;margin:.35em 0;font-size:.98em;color:#5f6368;flex-wrap:wrap}
-.ep .stars{color:#fbbc04;letter-spacing:.05em;font-size:1.05em}
-.ep .open{color:#188038;font-weight:500}
-.ep .btns{display:flex;gap:.7em;margin:.9em 0 .8em}
-.ep .btn{display:flex;align-items:center;justify-content:center;gap:.4em;flex:1;height:2.8em;border-radius:99px;border:1px solid #dadce0;color:#1a73e8;font-weight:500;font-size:.98em}
-.ep .btn.f{background:#1a73e8;color:#fff;border-color:#1a73e8}
-.ep .snip{padding:.8em 1em;border-radius:1em;background:#f1f3f4;font-size:.92em;color:#3c4043;font-style:italic;line-height:1.45}
-.ep .mapword{position:absolute;z-index:3;left:1em;bottom:calc(100% + 0em);display:none}
-
-.ep /* 3. ChatGPT */
-.c1{background:#fff;color:#0d0d0d;font-family:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column}
-.ep .c1 .hd{display:flex;align-items:center;justify-content:space-between;padding:.9em 1.2em;border-bottom:1px solid #ececec;font-weight:600;font-size:1.12em}
-.ep .menu,.ep .edit{width:1.4em;height:1em;position:relative}.ep .menu::before,.ep .menu::after{content:"";position:absolute;left:0;height:.16em;background:#0d0d0d;border-radius:2px}.ep .menu::before{top:.1em;width:1.3em}.ep .menu::after{top:.62em;width:.85em}
-.ep .edit{border:.16em solid #0d0d0d;border-radius:.3em;width:1.15em;height:1.15em}
-.ep .c1 .msgs{flex:1;padding:1em 1.1em;overflow:hidden}
-.ep .me{margin-left:auto;max-width:82%;width:max-content;background:#f4f4f4;padding:.75em 1.1em;border-radius:1.4em;font-size:1.02em}
-.ep .ai{margin-top:1.1em;font-size:.98em;line-height:1.5}
-.ep .ai .say{margin:0 0 .7em;color:#2f2f2f}
-.ep .li{display:flex;gap:.7em;margin:.2em 0 .7em;padding:.65em .5em}
-.ep .li>em{flex:none;font-style:normal;font-weight:600;width:1.4em}
-.ep .li b{font-weight:600}.ep .li ul{margin:.35em 0 0;padding-left:1.15em;color:#3d3d3d}.ep .li li{margin:.18em 0}
-.ep .li.dim{opacity:.55}
-.ep .c1 .input{margin:.4em 1em 0;padding:.9em 1.1em;border-radius:99px;background:#f4f4f4;color:#8e8e8e;font-size:1em;display:flex;justify-content:space-between;align-items:center}
-.ep .send{width:1.9em;height:1.9em;border-radius:50%;background:#0d0d0d;position:relative}.ep .send::after{content:"";position:absolute;left:.62em;top:.55em;width:.5em;height:.5em;border:solid #fff;border-width:.15em 0 0 .15em;transform:rotate(45deg)}
-.ep .dots{display:inline-flex;gap:.25em;margin-right:.4em}.ep .dots i{width:.5em;height:.5em;border-radius:50%;background:#9a9a9a;animation:ep-dots 1.2s infinite}.ep .dots i:nth-child(2){animation-delay:.15s}.ep .dots i:nth-child(3){animation-delay:.3s}
-
-.ep /* 4. AI overview */
-.a1{background:#fff}
-.ep .aio{margin:.9em 1em 0;padding:1.05em 1.1em 1.2em;border-radius:1.4em;background:linear-gradient(180deg,#eef3fd,#f8fafe);border:1px solid #d8e3fb}
-.ep .aio .lab{display:flex;align-items:center;gap:.5em;font-weight:500;color:#1a73e8;font-size:1.02em;margin-bottom:.7em}
-.ep .spark{width:1.25em;height:1.25em;background:linear-gradient(135deg,#4285F4,#9b72cb,#d96570);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-.ep .aio p{margin:0 0 .7em;font-size:1.02em;line-height:1.5;color:#202124}
-.ep .aio ul{margin:0 0 .8em;padding-left:1.2em;font-size:.98em;color:#3c4043}.ep .aio li{margin:.2em 0}
-.ep .src{display:flex;gap:.6em}.ep .src span{flex:1;padding:.65em .8em;border-radius:1em;background:#fff;border:1px solid #dfe1e5;font-size:.85em;color:#5f6368;line-height:1.3}.ep .src b{display:block;color:#202124;font-weight:500;font-size:1.02em}
-
-.ep /* ---- animation (runs only while on screen) ---- */
-.ep.ep--js .ep__float,.ep.ep--js .ep__float::after,.ep.ep--js .q span,.ep.ep--js .q::after,.ep.ep--js .reveal,.ep.ep--js .hit::after,.ep.ep--js .pin.me,.ep.ep--js .sheet,.ep.ep--js .dots i,.ep.ep--js .ep__chip i{animation-play-state:paused}
-.ep.ep--js .is-live *,.ep.ep--js .is-live.ep__item *{animation-play-state:running}
-@keyframes ep-type{0%{clip-path:inset(0 100% 0 0)}20%,92%{clip-path:inset(0 0 0 0)}93%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes ep-reveal{0%,18%{opacity:0;transform:translateY(1.2em)}28%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(.4em)}}
-@keyframes ep-sheet{0%,16%{transform:translateY(60%)}30%,92%{transform:none}96%,100%{transform:translateY(60%)}}
-@keyframes ep-caret{50%{opacity:0}}
-@keyframes ep-ring{0%{box-shadow:0 0 .9em rgba(246,166,35,.45),0 0 0 0 rgba(246,166,35,.5)}70%,100%{box-shadow:0 0 .9em rgba(246,166,35,.45),0 0 0 1.6em rgba(246,166,35,0)}}
-@keyframes ep-bounce{0%,100%{transform:rotate(-45deg) translate(0,0)}50%{transform:rotate(-45deg) translate(.5em,-.5em)}}
-@keyframes ep-dots{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-.3em);opacity:1}}
-@keyframes ep-float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
-@keyframes ep-shadow{from{transform:scale(1);opacity:.9}to{transform:scale(.88);opacity:.6}}
-@keyframes ep-dot{0%{box-shadow:0 0 0 0 rgba(246,166,35,.6)}70%,100%{box-shadow:0 0 0 8px rgba(246,166,35,0)}}
-@media (max-width:1080px){.ep__grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}.ep__item:nth-child(even){margin-top:0}}
-@media (max-width:640px){
-  .ep{padding-left:0;padding-right:0}.ep__head,.ep__note{padding:0 20px}
-  .ep__grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 20px 28px;scrollbar-width:none}.ep__grid::-webkit-scrollbar{display:none}
-  .ep__item{flex:0 0 min(272px,74vw);scroll-snap-align:center}.ep__item:nth-child(even){margin-top:0}.ep__hint{display:block}
+@media (min-width:1081px){
+  .pageone{padding-left:24px;padding-right:188px}
+}
+@media (max-width:800px){
+  .pageone{padding:48px 16px 128px 16px;padding-right:156px}
+  .pageone__row{grid-template-columns:1fr;gap:42px}
+  .pageone__item:nth-child(2){margin-top:0}
+  .pageone__lead{font-size:15px;margin-bottom:32px}
 }
 @media (prefers-reduced-motion:reduce){
-  .ep *,.ep *::before,.ep *::after{animation:none!important}
-  .ep .reveal,.ep .sheet{opacity:1;transform:none}
+  .pageone__item,.pageone__item.is-in,.pageone__item.is-in:hover{opacity:1;transform:none;transition:none}
 }
-
-.ep .ep__title{color:#fff}
-.selected-results .ep__title{color:#fff;font-family:'Montserrat','Inter',sans-serif}
-@media (min-width:1081px){.ep__grid{padding-right:96px}}
 </style>
-
-<div class="ep__head">
-  <span class="ep__eyebrow">Illustrative examples</span>
-  <h2 class="ep__title" id="ep-title">Where we aim to put <span>your&nbsp;business</span></h2>
-  <p class="ep__lead">Illustrations of the placements we build for clients: Google search, the Google Maps pack and AI answers. Sample business names; not real results.</p>
+<div class="pageone__head">
+  <h2 class="pageone__title" id="real-results-title">Scalura on page one</h2>
+  <p class="pageone__lead">Real screenshots from a phone, Dec 9, 2026.</p>
 </div>
-
-<div class="ep__grid">
-  <!-- 1 Google search: HVAC -->
-  <figure class="ep__item" style="--d:0s">
-    <span class="ep__chip"><i></i>HVAC &middot; Google search</span>
-    <div class="ep__float" style="--d:0s"><div class="ep__phone"><span class="ep__badge">Example</span><div class="ep__screen">
-      <div class="ep__bar"><span class="ep__island"></span></div>
-      <div class="ep__view"><div class="ui g1">
-        <div class="top"><div class="logo wm-google" aria-label="Google"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div>
-          <div class="pill"><span class="mag"></span><span class="q"><span>hvac repair near me</span></span></div></div>
-        <div class="tabs"><span class="on">All</span><span>Maps</span><span>Images</span><span>Shopping</span><span>News</span></div>
-        <div class="reveal">
-          <div class="res hit" style="margin:1em 1.1em .4em">
-            <div class="site"><span class="fav">Y</span><div><b>Your HVAC Company</b><small>yourhvaccompany.com &rsaquo; hvac-repair</small></div></div>
-            <h4>24/7 HVAC Repair Near Me | Your HVAC Company</h4>
-            <p>24/7 AC and furnace repair with same-day service. Licensed technicians and upfront pricing. Call or book online.</p>
-            <div class="links"><span>AC Repair</span><span>Furnace Repair</span><span>Book Online</span></div>
-          </div>
-          <div class="paa"><div>How much does HVAC repair cost?</div><div>Why is my AC not cooling?</div></div>
-          <div class="skr"><i class="dot"></i><div><i class="sk s"></i><i class="sk" style="width:90%;height:1.1em"></i><i class="sk m"></i><i class="sk"></i></div></div><div class="skr"><i class="dot"></i><div><i class="sk s"></i><i class="sk" style="width:90%;height:1.1em"></i><i class="sk m"></i><i class="sk"></i></div></div>
-        </div>
-      </div></div>
-      <div class="ep__home"></div><span class="ep__glare"></span>
-    </div></div></div>
-    <figcaption class="ep__cap"><b>Organic search result</b>Example for 'hvac repair near me'. Sample business name; not a real result.</figcaption>
+<div class="pageone__row">
+  <figure class="pageone__item">
+    <span class="pageone__pill pageone__pill--navy">#1 on Google: HVAC Marketing Agency</span>
+    <div class="pageone__phone"><div class="pageone__screen">
+      <img src="assets/proof/google-hvac-page-one.webp" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" width="900" height="1689" loading="lazy" decoding="async">
+    </div></div>
+    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
   </figure>
-
-  <!-- 2 Google Maps: plumbing -->
-  <figure class="ep__item" style="--d:-2s">
-    <span class="ep__chip"><i></i>Plumbing &middot; Google Maps</span>
-    <div class="ep__float" style="--d:-2.3s"><div class="ep__phone"><span class="ep__badge">Example</span><div class="ep__screen">
-      <div class="ep__bar" style="--bar:#e9eef2"><span class="ep__island"></span></div>
-      <div class="ep__view" style="background:#e9eef2"><div class="ui m1" style="--d:-3.4s">
-        <div class="map"></div>
-        <span class="pin o" style="left:14%;top:24%"></span><span class="pin o" style="left:72%;top:34%"></span><span class="pin o" style="left:30%;top:50%"></span>
-        <span class="pin me" style="left:52%;top:42%"></span>
-        <div class="search"><div class="pill"><span class="mag"></span><span class="q"><span>emergency plumber near me</span></span></div></div>
-        <div class="chips"><span class="on">Open now</span><span>Top rated</span><span>24 hours</span></div>
-        <div class="sheet"><div class="grab"></div>
-          <div class="hit" style="padding:.1em 0">
-            <h4>Your Plumbing Co.</h4>
-            <div class="meta"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Reviews</span></div>
-            <div class="meta">Plumber &middot; <span class="open">Open 24 hours</span></div>
-            <div class="btns"><span class="btn f">Call</span><span class="btn">Directions</span><span class="btn">Website</span></div>
-          </div>
-          <div class="snip">&ldquo;Fast response, fixed the leak the same night.&rdquo;</div>
-        </div>
-      </div></div>
-      <div class="ep__home" style="--bar:#fff"></div><span class="ep__glare"></span>
-    </div></div></div>
-    <figcaption class="ep__cap"><b>Google Maps listing</b>Example for 'emergency plumber near me'. Sample business name; not a real result.</figcaption>
+  <figure class="pageone__item">
+    <span class="pageone__pill pageone__pill--amber">#1 on Google: Dental Marketing Agency</span>
+    <div class="pageone__phone"><div class="pageone__screen">
+      <img src="assets/proof/google-dental-page-one.webp" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" width="900" height="1924" loading="lazy" decoding="async">
+    </div></div>
+    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
   </figure>
-
-  <!-- 3 ChatGPT: dental -->
-  <figure class="ep__item" style="--d:-4s">
-    <span class="ep__chip"><i></i>Dental &middot; AI answer</span>
-    <div class="ep__float" style="--d:-4.6s"><div class="ep__phone"><span class="ep__badge">Example</span><div class="ep__screen">
-      <div class="ep__bar"><span class="ep__island"></span></div>
-      <div class="ep__view"><div class="ui c1" style="--d:-6.8s">
-        <div class="hd"><span class="menu"></span><span>ChatGPT</span><span class="edit"></span></div>
-        <div class="msgs">
-          <div class="me">Best dentist near me for implants</div>
-          <div class="ai reveal">
-            <p class="say">Here are some well-regarded options for dental implants near you:</p>
-            <div class="li hit"><em>1.</em><div><b>Your Dental Practice</b><ul><li>Dental implants, bridges and full-arch restorations</li><li>Free implant consultations</li><li>Flexible payment plans</li></ul></div></div>
-            <div class="li dim"><em>2.</em><div><b>Local Practice B</b><ul><li>General and restorative dentistry</li></ul></div></div>
-            <div class="li dim"><em>3.</em><div><b>Local Practice C</b><ul><li>Family dentistry</li></ul></div></div>
-          </div>
-        </div>
-        <div class="input"><span>Ask anything</span><span class="send"></span></div>
-      </div></div>
-      <div class="ep__home"></div><span class="ep__glare"></span>
-    </div></div></div>
-    <figcaption class="ep__cap"><b>AI answer</b>Example for 'Best dentist near me for implants'. Sample business names; not a real result.</figcaption>
-  </figure>
-
-  <!-- 4 AI Overview: roofing -->
-  <figure class="ep__item" style="--d:-6s">
-    <span class="ep__chip"><i></i>Roofing &middot; AI Overview</span>
-    <div class="ep__float" style="--d:-6.9s"><div class="ep__phone"><span class="ep__badge">Example</span><div class="ep__screen">
-      <div class="ep__bar"><span class="ep__island"></span></div>
-      <div class="ep__view"><div class="ui a1" style="--d:-10.2s">
-        <div class="top" style="padding:.9em 1.1em .5em;display:flex;flex-direction:column;gap:.7em"><div class="wm-google" style="font-size:1.9em;line-height:1" aria-label="Google"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div>
-          <div class="pill"><span class="mag"></span><span class="q"><span>roofing company near me</span></span></div></div>
-        <div class="tabs"><span>AI Mode</span><span class="on">All</span><span>Maps</span><span>Images</span><span>News</span></div>
-        <div class="reveal">
-          <div class="aio hit" style="margin-top:1.1em">
-            <div class="lab"><span class="spark"></span>AI Overview</div>
-            <p><b>Your Roofing Company</b> is a local roofer offering roof repair, replacement and storm damage inspections.</p>
-            <ul><li>Roof repair and replacement</li><li>Inspections after storms</li></ul>
-            <div class="src"><span><b>yourroofingco.com</b>Roof repair &amp; replacement</span><span><b>example.com</b>Roofing guide</span></div>
-          </div>
-          <div class="skr"><i class="dot"></i><div><i class="sk s"></i><i class="sk" style="width:90%;height:1.1em"></i><i class="sk m"></i><i class="sk"></i></div></div><div class="skr"><i class="dot"></i><div><i class="sk s"></i><i class="sk" style="width:90%;height:1.1em"></i><i class="sk m"></i><i class="sk"></i></div></div>
-        </div>
-      </div></div>
-      <div class="ep__home"></div><span class="ep__glare"></span>
-    </div></div></div>
-    <figcaption class="ep__cap"><b>AI Overview</b>Example for 'roofing company near me'. Sample business name; not a real result.</figcaption>
+  <figure class="pageone__item">
+    <span class="pageone__pill pageone__pill--navy">Featured in ChatGPT</span>
+    <div class="pageone__phone"><div class="pageone__screen">
+      <img src="assets/proof/chatgpt-scalura-services.webp" alt="Phone screenshot of a ChatGPT reply describing Scalura from its website" width="900" height="1200" loading="lazy" decoding="async">
+    </div></div>
+    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
   </figure>
 </div>
-<p class="ep__hint">Swipe to see more &rarr;</p>
-
-<p class="ep__note">Illustrations of the placements we build for clients. Business names, websites and text are samples; they are not real results and not Scalura client results. Google, Google Maps and ChatGPT are trademarks of their owners and are used here only as text labels.</p>
-
+<p class="pageone__note">Search results can vary by location and device.</p>
 <script>
-(function(){var s=document.getElementById('placement-examples');if(!s)return;
- s.classList.add('ep--js');
- var items=s.querySelectorAll('.ep__item');
- if(!('IntersectionObserver' in window)){items.forEach(function(i){i.classList.add('is-live')});return}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting)})},{threshold:.15});
- items.forEach(function(i){io.observe(i)});
+(function(){
+  var items=document.querySelectorAll('#real-results .pageone__item');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)){
+    items.forEach(function(item){item.classList.add('is-in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('is-in');io.unobserve(entry.target)}
+    });
+  },{threshold:.25});
+  items.forEach(function(item){io.observe(item)});
 })();
 </script>
 </section>
