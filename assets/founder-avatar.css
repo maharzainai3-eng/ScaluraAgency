@@ -1,0 +1,287 @@
+/* Founder launcher. The image path lives in founder-avatar.js. */
+.founder-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10020;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.founder-tip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 180px;
+  margin: 0 0 10px;
+  padding: 10px 10px 10px 14px;
+  background: #FFFFFF;
+  color: #1A202C;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px 16px 4px 16px;
+  box-shadow: 0 10px 28px rgba(13, 36, 97, 0.16);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.founder-tip.is-in {
+  opacity: 1;
+  transform: none;
+}
+.founder-tip[hidden] { display: none; }
+.founder-tip p { margin: 0; }
+.founder-tip-close {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #334155;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.founder-launcher {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.founder-launcher:focus-visible,
+.founder-dialog :focus-visible {
+  outline: 3px solid #1A3C8F;
+  outline-offset: 3px;
+}
+.founder-face {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #F8FAFF;
+  border: 3px solid #F6A623;
+  box-shadow: 0 8px 22px rgba(13, 36, 97, 0.22);
+  overflow: hidden;
+}
+.founder-face img,
+.founder-hero img,
+.founder-dialog-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #F8FAFF;
+}
+.founder-uses-photo .founder-face img,
+.founder-uses-photo .founder-hero img,
+.founder-uses-photo .founder-dialog-avatar img {
+  object-fit: cover;
+  background: #0D2461;
+}
+.founder-face img { padding: 8px; }
+.founder-uses-photo .founder-face img { padding: 0; }
+.founder-dot {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22C55E;
+  border: 2px solid #FFFFFF;
+}
+.founder-face::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(246, 166, 35, 0.55);
+  animation: founder-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes founder-pulse {
+  0% { transform: scale(0.92); opacity: 0.8; }
+  70% { transform: scale(1.12); opacity: 0; }
+  100% { opacity: 0; }
+}
+.founder-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10025;
+  background: rgba(13, 36, 97, 0.28);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.founder-backdrop[hidden] { display: none; }
+.founder-backdrop.is-open { opacity: 1; }
+.founder-dialog {
+  position: fixed;
+  z-index: 10030;
+  right: 20px;
+  bottom: 100px;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(78vh, 640px);
+  overflow: auto;
+  background: #FFFFFF;
+  color: #1A202C;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(13, 36, 97, 0.28);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.founder-dialog[hidden] { display: none; }
+.founder-dialog.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.founder-hero {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #F8FAFF 0%, #E8EEF9 100%);
+  border-bottom: 1px solid #E2E8F0;
+}
+.founder-hero img {
+  width: 72px;
+  height: 72px;
+  padding: 8px;
+}
+.founder-uses-photo .founder-hero {
+  height: 140px;
+  padding: 0;
+  background: #0D2461;
+}
+.founder-uses-photo .founder-hero img {
+  width: 100%;
+  height: 140px;
+  padding: 0;
+}
+.founder-dialog-body { padding: 18px 20px 20px; }
+.founder-dialog-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.founder-dialog-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #F6A623;
+  background: #F8FAFF;
+  flex-shrink: 0;
+}
+.founder-dialog-avatar img { padding: 6px; }
+.founder-uses-photo .founder-dialog-avatar img { padding: 0; }
+.founder-dialog h2 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #1A3C8F;
+}
+.founder-close {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #1A202C;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.founder-copy {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+.founder-copy p { margin: 0 0 8px; }
+.founder-copy p:last-child { margin-bottom: 0; }
+.founder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.founder-chips li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #EFF6FF;
+  color: #1A3C8F;
+  border: 1px solid #BFDBFE;
+  font-size: 12px;
+  font-weight: 700;
+}
+.founder-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.founder-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+}
+.founder-cta-primary { background: #F6A623; color: #1A202C; }
+.founder-cta-primary:hover { background: #E09217; }
+.founder-cta-secondary {
+  background: #FFFFFF;
+  color: #1A3C8F;
+  border: 1px solid #CBD5E1;
+}
+.founder-linkedin {
+  display: inline-flex;
+  margin-top: 12px;
+  color: #1A3C8F;
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .founder-dialog {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: min(88vh, 720px);
+    border-radius: 20px 20px 0 0;
+    transform: translateY(104%);
+  }
+  .founder-dialog.is-open { transform: none; }
+  .founder-dock { flex-direction: column; align-items: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .founder-face::after { animation: none; }
+  .founder-tip,
+  .founder-dialog,
+  .founder-backdrop { transition: none; }
+  .founder-dialog { transform: none; }
+}
