@@ -81,6 +81,9 @@
   object-fit: contain;
   background: #F8FAFF;
 }
+.founder-face img,
+.founder-face::after,
+.founder-dot { pointer-events: none; }
 .founder-uses-photo .founder-face img,
 .founder-uses-photo .founder-hero img,
 .founder-uses-photo .founder-dialog-avatar img {
@@ -265,6 +268,121 @@
   font-size: 14px;
   font-weight: 700;
 }
+.founder-form-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 14px 18px;
+  background: #1A3C8F;
+  color: #FFFFFF;
+}
+.founder-form-head .founder-dialog-avatar {
+  width: 40px;
+  height: 40px;
+  border-color: #F6A623;
+  background: #F8FAFF;
+}
+.founder-form-heading { min-width: 0; flex: 1; }
+.founder-form-head h2 {
+  color: #FFFFFF;
+  font-size: 20px;
+}
+.founder-form-head p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+.founder-back,
+.founder-close-light {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.founder-form-body { padding: 16px 18px 18px; }
+.founder-field { margin-bottom: 12px; }
+.founder-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+.founder-optional { font-weight: 600; color: #64748B; }
+.founder-field input,
+.founder-field select,
+.founder-field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #1A202C;
+  font: inherit;
+  font-size: 14px;
+}
+.founder-field textarea { min-height: 88px; resize: vertical; }
+.founder-field.is-invalid input { border-color: #DC2626; }
+.founder-field-error {
+  margin: 4px 0 0;
+  color: #B91C1C;
+  font-size: 12px;
+  font-weight: 600;
+}
+.founder-sms {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #475569;
+}
+.founder-sms input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #1A3C8F;
+}
+.founder-submit {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: #F6A623;
+  color: #1A202C;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+.founder-submit:hover { background: #E09217; }
+.founder-hurry {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #475569;
+}
+.founder-hurry a { color: #1A3C8F; font-weight: 800; }
+.founder-success {
+  margin: 8px 0 12px;
+  padding: 28px 12px;
+  text-align: center;
+  color: #065F46;
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+}
+.founder-success:focus-visible { outline: 3px solid #1A3C8F; outline-offset: 3px; }
 @media (max-width: 640px) {
   .founder-dialog {
     left: 0;

@@ -1,5 +1,7 @@
 /* Swap this path for Zain's headshot when it is ready: /assets/founder/zain.jpg */
 var FOUNDER_AVATAR_SRC = '/assets/logo_icon.png';
+/* Same placeholder as dental-funnel.html and hvac-funnel.html. Replace all three together. */
+var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
 
 (function () {
   if (document.getElementById('founder-dock')) return;
@@ -48,26 +50,83 @@ var FOUNDER_AVATAR_SRC = '/assets/logo_icon.png';
   dialog.setAttribute('aria-labelledby', 'founder-dialog-title');
   dialog.hidden = true;
   dialog.innerHTML =
-    '<div class="founder-hero"><img alt="" width="72" height="72"></div>' +
-    '<div class="founder-dialog-body">' +
-      '<div class="founder-dialog-top">' +
-        '<span class="founder-dialog-avatar"><img alt="" width="48" height="48"></span>' +
-        '<h2 id="founder-dialog-title">Zain, Founder of Scalura</h2>' +
-        '<button type="button" class="founder-close" aria-label="Close">\u00D7</button>' +
+    '<div class="founder-pane" data-pane="intro">' +
+      '<div class="founder-hero"><img alt="" width="72" height="72"></div>' +
+      '<div class="founder-dialog-body">' +
+        '<div class="founder-dialog-top">' +
+          '<span class="founder-dialog-avatar"><img alt="" width="48" height="48"></span>' +
+          '<h2 id="founder-dialog-title">Zain, Founder of Scalura</h2>' +
+          '<button type="button" class="founder-close" aria-label="Close">\u00D7</button>' +
+        '</div>' +
+        '<div class="founder-copy">' +
+          '<p>Hi, I\'m Zain. Scalura helps North American service businesses get found and get booked.</p>' +
+          '<p>We work with HVAC, plumbing, roofing, and remodeling companies, and with dental and medical clinics.</p>' +
+          '<p>That work is SEO, ads, websites, and the lead-capture and follow-up systems that carry an inquiry through to a booking.</p>' +
+        '</div>' +
+        '<ul class="founder-chips">' +
+          '<li>SEO</li><li>Ads</li><li>Websites</li><li>Lead capture</li><li>Follow-up</li>' +
+        '</ul>' +
+        '<div class="founder-actions">' +
+          '<a class="founder-cta founder-cta-primary" data-founder-audit href="#book">Get your $500 audit</a>' +
+          '<button type="button" class="founder-cta founder-cta-secondary" data-founder-chat>Chat with us</button>' +
+        '</div>' +
+        '<a class="founder-linkedin" href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">LinkedIn</a>' +
       '</div>' +
-      '<div class="founder-copy">' +
-        '<p>Hi, I\'m Zain. Scalura helps North American service businesses get found and get booked.</p>' +
-        '<p>We work with HVAC, plumbing, roofing, and remodeling companies, and with dental and medical clinics.</p>' +
-        '<p>That work is SEO, ads, websites, and the lead-capture and follow-up systems that carry an inquiry through to a booking.</p>' +
+    '</div>' +
+    '<div class="founder-pane" data-pane="form" hidden>' +
+      '<div class="founder-form-head">' +
+        '<button type="button" class="founder-back" aria-label="Back to introduction">\u2190</button>' +
+        '<span class="founder-dialog-avatar"><img alt="" width="40" height="40"></span>' +
+        '<div class="founder-form-heading">' +
+          '<h2 id="founder-form-title">Let\'s grow your business.</h2>' +
+          '<p>Tell Zain a little about your business and we\'ll get back to you.</p>' +
+        '</div>' +
+        '<button type="button" class="founder-close founder-close-light" aria-label="Close">\u00D7</button>' +
       '</div>' +
-      '<ul class="founder-chips">' +
-        '<li>SEO</li><li>Ads</li><li>Websites</li><li>Lead capture</li><li>Follow-up</li>' +
-      '</ul>' +
-      '<div class="founder-actions">' +
-        '<a class="founder-cta founder-cta-primary" data-founder-audit href="#book">Get your $500 audit</a>' +
-        '<button type="button" class="founder-cta founder-cta-secondary" data-founder-chat>Chat with us</button>' +
+      '<div class="founder-form-body">' +
+        '<form id="founder-lead-form" novalidate>' +
+          '<div class="founder-field">' +
+            '<label for="founder-name">Name</label>' +
+            '<input id="founder-name" name="name" type="text" autocomplete="name" required aria-describedby="founder-name-error">' +
+            '<p id="founder-name-error" class="founder-field-error" hidden></p>' +
+          '</div>' +
+          '<div class="founder-field">' +
+            '<label for="founder-email">Email</label>' +
+            '<input id="founder-email" name="email" type="email" autocomplete="email" required aria-describedby="founder-email-error">' +
+            '<p id="founder-email-error" class="founder-field-error" hidden></p>' +
+          '</div>' +
+          '<div class="founder-field">' +
+            '<label for="founder-phone">Phone <span class="founder-optional">(optional)</span></label>' +
+            '<input id="founder-phone" name="phone" type="tel" autocomplete="tel">' +
+          '</div>' +
+          '<div class="founder-field">' +
+            '<label for="founder-website">Website</label>' +
+            '<input id="founder-website" name="website" type="url" inputmode="url" autocomplete="url" placeholder="https://">' +
+          '</div>' +
+          '<div class="founder-field">' +
+            '<label for="founder-about">Tell us about your business</label>' +
+            '<textarea id="founder-about" name="about" rows="3"></textarea>' +
+          '</div>' +
+          '<div class="founder-field">' +
+            '<label for="founder-hear">How did you hear about Scalura?</label>' +
+            '<select id="founder-hear" name="hear">' +
+              '<option value="">Select one</option>' +
+              '<option>Google search</option>' +
+              '<option>LinkedIn</option>' +
+              '<option>Referral</option>' +
+              '<option>Social media</option>' +
+              '<option>Other</option>' +
+            '</select>' +
+          '</div>' +
+          '<label class="founder-sms" for="founder-sms">' +
+            '<input id="founder-sms" name="sms" type="checkbox" value="yes">' +
+            '<span>You may text me about this inquiry. Optional, and not required.</span>' +
+          '</label>' +
+          '<button type="submit" class="founder-submit">GET STARTED \u00BB</button>' +
+          '<p class="founder-hurry">In a hurry? Call us now at <a href="tel:18137967646">1 (813) 796-7646</a></p>' +
+        '</form>' +
+        '<p class="founder-success" hidden role="status" tabindex="-1">Thanks! Zain will reach out shortly.</p>' +
       '</div>' +
-      '<a class="founder-linkedin" href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">LinkedIn</a>' +
     '</div>';
 
   document.body.appendChild(backdrop);
@@ -85,20 +144,48 @@ var FOUNDER_AVATAR_SRC = '/assets/logo_icon.png';
   else if (document.getElementById('audit-form')) audit.setAttribute('href', '#audit-form');
   else audit.setAttribute('href', '/#book');
 
-  var closeBtn = dialog.querySelector('.founder-close');
+  var introPane = dialog.querySelector('[data-pane="intro"]');
+  var formPane = dialog.querySelector('[data-pane="form"]');
+  var closeBtn = introPane.querySelector('.founder-close');
   var chatBtn = dialog.querySelector('[data-founder-chat]');
+  var backBtn = dialog.querySelector('.founder-back');
+  var leadForm = document.getElementById('founder-lead-form');
+  var successNote = dialog.querySelector('.founder-success');
   var lastFocus = null;
+  var STORAGE_KEY = 'scalura-lead-founder';
+  var lastSent = '';
 
   function focusable() {
     return Array.prototype.filter.call(
-      dialog.querySelectorAll('a[href], button:not([disabled])'),
+      dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'),
       function (el) { return !el.closest('[hidden]'); }
     );
+  }
+
+  function showIntro() {
+    formPane.hidden = true;
+    introPane.hidden = false;
+    dialog.setAttribute('aria-labelledby', 'founder-dialog-title');
+    if (dialog.classList.contains('is-open')) chatBtn.focus();
+  }
+
+  function showForm() {
+    introPane.hidden = true;
+    formPane.hidden = false;
+    dialog.setAttribute('aria-labelledby', 'founder-form-title');
+    dialog.scrollTop = 0;
+    if (successNote.hidden) {
+      var name = document.getElementById('founder-name');
+      if (name) name.focus();
+    } else if (backBtn) {
+      backBtn.focus();
+    }
   }
 
   function openDialog() {
     lastFocus = document.activeElement;
     hideTip(false);
+    showIntro();
     backdrop.hidden = false;
     dialog.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
@@ -130,20 +217,89 @@ var FOUNDER_AVATAR_SRC = '/assets/logo_icon.png';
     }
   }
 
-  function openChat() {
-    var lc = window.leadConnector;
+  function fieldValue(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+
+  function emailValid(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function setFieldError(id, message) {
+    var input = document.getElementById(id);
+    var error = document.getElementById(id + '-error');
+    var wrap = input ? input.closest('.founder-field') : null;
+    if (wrap) wrap.classList.toggle('is-invalid', !!message);
+    if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (error) {
+      error.textContent = message || '';
+      error.hidden = !message;
+    }
+  }
+
+  function webhookReady() {
+    return typeof LEAD_WEBHOOK_URL === 'string' && /^https:\/\//i.test(LEAD_WEBHOOK_URL) && LEAD_WEBHOOK_URL.indexOf('PASTE_GHL_INBOUND_WEBHOOK_URL') === -1;
+  }
+
+  function beacon(body) {
     try {
-      if (lc && lc.chatWidget && typeof lc.chatWidget.openWidget === 'function') {
-        lc.chatWidget.openWidget();
-        closeDialog();
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(LEAD_WEBHOOK_URL, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+      }
+    } catch (err) {}
+  }
+
+  function saveFounderLead(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (err) {}
+    var body = JSON.stringify(data);
+    var fingerprint = body.replace(/,"savedAt":"[^"]*"/, '');
+    if (fingerprint === lastSent) return;
+    lastSent = fingerprint;
+    if (!webhookReady()) return;
+    try {
+      if (typeof fetch === 'function') {
+        fetch(LEAD_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: body
+        }).catch(function () { beacon(body); });
         return;
       }
     } catch (err) {}
-    closeDialog();
-    var contact = document.getElementById('book') || document.getElementById('audit-form') || document.getElementById('contact') || document.querySelector('a[href^="mailto:"], a[href^="tel:"]');
-    if (contact && contact.scrollIntoView) {
-      contact.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    beacon(body);
+  }
+
+  function submitLead(event) {
+    event.preventDefault();
+    var name = fieldValue('founder-name');
+    var email = fieldValue('founder-email');
+    var nameMessage = name ? '' : 'Please enter your name.';
+    var emailMessage = !email ? 'Please enter your email.' : (emailValid(email) ? '' : 'Please enter a valid email.');
+    setFieldError('founder-name', nameMessage);
+    setFieldError('founder-email', emailMessage);
+    if (nameMessage || emailMessage) {
+      document.getElementById(nameMessage ? 'founder-name' : 'founder-email').focus();
+      return;
     }
+    var sms = document.getElementById('founder-sms');
+    saveFounderLead({
+      source: 'founder-popup',
+      page: location.pathname,
+      name: name,
+      email: email,
+      phone: fieldValue('founder-phone'),
+      website: fieldValue('founder-website'),
+      about: fieldValue('founder-about'),
+      hearAbout: fieldValue('founder-hear'),
+      smsConsent: !!(sms && sms.checked),
+      savedAt: new Date().toISOString()
+    });
+    leadForm.hidden = true;
+    successNote.hidden = false;
+    successNote.focus();
   }
 
   function cornerWidget() {
@@ -181,11 +337,22 @@ var FOUNDER_AVATAR_SRC = '/assets/logo_icon.png';
     if (dialog.classList.contains('is-open')) closeDialog();
     else openDialog();
   });
-  closeBtn.addEventListener('click', closeDialog);
+  dialog.addEventListener('click', function (event) {
+    if (event.target.closest('.founder-close')) closeDialog();
+    else if (event.target.closest('[data-founder-chat]')) showForm();
+    else if (event.target.closest('.founder-back')) showIntro();
+  });
   backdrop.addEventListener('click', closeDialog);
-  chatBtn.addEventListener('click', openChat);
   tipClose.addEventListener('click', function () { hideTip(true); });
   audit.addEventListener('click', closeDialog);
+  leadForm.addEventListener('submit', submitLead);
+  ['founder-name', 'founder-email'].forEach(function (id) {
+    var input = document.getElementById(id);
+    if (!input) return;
+    input.addEventListener('input', function () {
+      if (input.getAttribute('aria-invalid') === 'true') setFieldError(id, '');
+    });
+  });
 
   document.addEventListener('keydown', function (event) {
     if (!dialog.classList.contains('is-open')) return;
