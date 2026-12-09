@@ -3,20 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scalura Agency — Complete Growth Systems for Local Businesses & Clinics</title>
+  <title>Scalura Agency — Complete Growth Systems for Local Businesses &amp; Clinics</title>
   <meta name="description" content="Scalura installs complete digital growth systems for HVAC, contractors, plumbing, remodeling, and medical practices. High-converting websites, automated lead response, Google dominance, and CRM tracking.">
   <meta name="google-site-verification" content="YMXsI8H2p09q4NvVZJHyl-hXWnhRPv8B_pW08LLx5KQ" />
+  <link rel="canonical" href="https://scalura.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Scalura Agency">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Scalura Agency — Complete Growth Systems for Local Businesses &amp; Clinics">
+  <meta property="og:description" content="Scalura installs complete digital growth systems for HVAC, contractors, plumbing, remodeling, and medical practices. High-converting websites, automated lead response, Google dominance, and CRM tracking.">
+  <meta property="og:url" content="https://scalura.com/">
+  <meta property="og:image" content="https://scalura.com/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Scalura Agency">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Scalura Agency — Complete Growth Systems for Local Businesses &amp; Clinics">
+  <meta name="twitter:description" content="Scalura installs complete digital growth systems for HVAC, contractors, plumbing, remodeling, and medical practices. High-converting websites, automated lead response, Google dominance, and CRM tracking.">
+  <meta name="twitter:image" content="https://scalura.com/icon-512.png">
   <!-- Favicon -->
-  <link rel="shortcut icon" href="/favicon.ico?v=2">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=2">
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1A3C8F">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -1242,6 +1260,121 @@
       text-decoration: underline;
     }
 
+    /* Selected work templates. Unfilled cards stay visible on preview.
+       On scalura.com the template block is hidden until data-placeholder="unfilled" is removed.
+       The Google results block below it is real content and stays visible. */
+    .selected-results {
+      background: var(--bg-page);
+      padding: 72px 0 0;
+    }
+    .selected-results h2 {
+      color: var(--text-dark);
+    }
+    .results-note {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .result-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .result-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .result-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .example-badge {
+      flex-shrink: 0;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .result-shot {
+      background: #F8FAFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .result-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .result-shot figcaption {
+      padding: 8px 12px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+    .result-stat {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .result-stat span {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .result-stat strong {
+      display: block;
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .result-client {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .result-copy p {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .result-copy p:last-child { margin-bottom: 0; }
+    html[data-host="production"] .results-templates:not(:has(.result-card:not([data-placeholder="unfilled"]))) {
+      display: none;
+    }
+    html[data-host="production"] .result-card[data-placeholder="unfilled"] {
+      display: none;
+    }
+    .other-projects h2 { font-size: 28px; }
+
     /* Section 7: Real Testimonials */
     .testimonials-section {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
@@ -1761,6 +1894,9 @@
       .about-stats-row { flex-wrap: wrap; gap: 18px; justify-content: space-between; }
       .stat-metric-num { font-size: 24px; }
 
+      .selected-results { padding: 48px 0 0; }
+      .result-grid { grid-template-columns: 1fr; }
+      .result-stat strong { font-size: 15px; }
       .testimonials-section { padding: 48px 0; }
       .testimonial-card { padding: 22px 18px; }
       .proof-gallery-row { grid-template-columns: 1fr; gap: 10px; }
@@ -1802,7 +1938,7 @@
     </a>
     <div class="header-main-bar">
       <div class="container nav-wrapper">
-        <a href="index.html" class="brand-logo">
+        <a href="/" class="brand-logo">
           <img src="assets/logo_icon.png" alt="Scalura Agency Logo" />
           <div class="logo-text-block">
             <span class="logo-title">SCALURA</span>
@@ -1833,7 +1969,7 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
     <div class="drawer-top">
-      <a href="index.html" class="brand-logo">
+      <a href="/" class="brand-logo">
         <img src="assets/logo_icon.png" alt="Scalura Agency Logo" style="height: 34px; border-radius: 4px;" />
         <div class="logo-text-block">
           <span class="logo-title" style="color: #FFFFFF;">SCALURA</span>
@@ -1848,8 +1984,8 @@
       <li><a href="#tiers">Offer Tiers &amp; Pricing</a></li>
       <li><a href="#about">About the Founder</a></li>
       <li><a href="#results">Client Results</a></li>
-      <li><a href="hvac-funnel.html">HVAC &amp; Contractors</a></li>
-      <li><a href="dental-funnel.html">Dental &amp; Medical Clinics</a></li>
+      <li><a href="/hvac-funnel">HVAC &amp; Contractors</a></li>
+      <li><a href="/dental-funnel">Dental &amp; Medical Clinics</a></li>
     </ul>
     <div class="drawer-ctas">
       <a href="#book" class="btn btn-primary" style="width: 100%;">Get My Free Lead Audit →</a>
@@ -2454,13 +2590,199 @@
     </div>
   </section>
 
-  <!-- SECTION 7: REAL CLIENT TESTIMONIALS (VERIFIED) -->
-  <section class="testimonials-section" id="results">
+  <!--
+    Selected work and results — fill-in template.
+    These four cards are not client results. Do not publish numbers, names, or quotes here until they are real.
+    To publish one card on scalura.com:
+    1. Replace every [bracketed placeholder] with the verified client, city, screenshot, and result.
+    2. Point the img at the real screenshot and rewrite the alt text so it describes that image.
+    3. Remove data-placeholder="unfilled" from that card.
+    Unfilled cards stay visible on the Vercel preview so the layout can be reviewed.
+    On scalura.com and www.scalura.com the template block is hidden until at least one card is filled.
+    Real phone screenshots sit above the sample placement illustrations. The files in assets/serp/ are unused.
+  -->
+  <section class="selected-results" id="results" aria-label="Selected work and results">
+    <div class="container">
+      <div class="results-templates">
+      <div class="section-header">
+        <span class="eyebrow">Example layout</span>
+        <h2>Selected work and results</h2>
+        <p class="results-note">These cards are templates. Names, numbers, and screenshots are placeholders until a real result is added. Nothing in this section is a client claim.</p>
+      </div>
+      <div class="result-grid">
+        <article class="result-card" data-placeholder="unfilled">
+          <div class="result-card-top">
+            <span class="result-kicker">HVAC</span>
+            <span class="example-badge">Example layout</span>
+          </div>
+          <figure class="result-shot">
+            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: GBP insights before/after for [Client name, City]." loading="lazy" width="640" height="360">
+            <figcaption>[screenshot: GBP insights before/after]</figcaption>
+          </figure>
+          <div class="result-stat">
+            <span>Stat to add</span>
+            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
+          </div>
+          <div class="result-copy">
+            <p class="result-client">[Client name, City]</p>
+            <p><strong>Problem.</strong> [What was going wrong for this HVAC company before the system, in one sentence.]</p>
+            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
+            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
+          </div>
+        </article>
+        <article class="result-card" data-placeholder="unfilled">
+          <div class="result-card-top">
+            <span class="result-kicker">Plumbing</span>
+            <span class="example-badge">Example layout</span>
+          </div>
+          <figure class="result-shot">
+            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: missed-call log before/after for [Client name, City]." loading="lazy" width="640" height="360">
+            <figcaption>[screenshot: missed-call log before/after]</figcaption>
+          </figure>
+          <div class="result-stat">
+            <span>Stat to add</span>
+            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
+          </div>
+          <div class="result-copy">
+            <p class="result-client">[Client name, City]</p>
+            <p><strong>Problem.</strong> [What was going wrong for this plumbing company before the system, in one sentence.]</p>
+            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
+            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
+          </div>
+        </article>
+        <article class="result-card" data-placeholder="unfilled">
+          <div class="result-card-top">
+            <span class="result-kicker">Dental / Medical clinics</span>
+            <span class="example-badge">Example layout</span>
+          </div>
+          <figure class="result-shot">
+            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: appointment-request report before/after for [Client name, City]." loading="lazy" width="640" height="360">
+            <figcaption>[screenshot: appointment-request report before/after]</figcaption>
+          </figure>
+          <div class="result-stat">
+            <span>Stat to add</span>
+            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
+          </div>
+          <div class="result-copy">
+            <p class="result-client">[Client name, City]</p>
+            <p><strong>Problem.</strong> [What was going wrong for this clinic before the system, in one sentence.]</p>
+            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
+            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
+          </div>
+        </article>
+        <article class="result-card" data-placeholder="unfilled">
+          <div class="result-card-top">
+            <span class="result-kicker">Pharmacies</span>
+            <span class="example-badge">Example layout</span>
+          </div>
+          <figure class="result-shot">
+            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: after-hours inquiry report before/after for [Client name, City]." loading="lazy" width="640" height="360">
+            <figcaption>[screenshot: after-hours inquiry report before/after]</figcaption>
+          </figure>
+          <div class="result-stat">
+            <span>Stat to add</span>
+            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
+          </div>
+          <div class="result-copy">
+            <p class="result-client">[Client name, City]</p>
+            <p><strong>Problem.</strong> [What was going wrong for this pharmacy before the system, in one sentence.]</p>
+            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
+            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
+          </div>
+        </article>
+      </div>
+      </div>
+
+    </div>
+
+<section class="pageone" id="real-results" aria-labelledby="real-results-title">
+<style>
+.pageone{background:#F4F7FB;padding:72px 24px 56px;color:#1A202C;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+.pageone__title{margin:0 0 10px;text-align:center;font-family:'Plus Jakarta Sans',Montserrat,sans-serif;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.12;color:#1A3C8F}
+.selected-results .pageone__title{color:#1A3C8F}
+.pageone__lead{margin:0 auto 42px;max-width:640px;text-align:center;font-size:17px;line-height:1.5;color:#64748B}
+.pageone__row{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:start;justify-items:center}
+.pageone__item{margin:0;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;min-width:0;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.pageone__item.is-in{opacity:1;transform:none}
+.pageone__item:nth-child(2){margin-top:48px}
+.pageone__pill{display:inline-block;max-width:100%;margin:0 0 16px;padding:11px 18px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;line-height:1.3;text-align:center}
+.pageone__pill--navy{background:#1A3C8F}
+.pageone__pill--amber{background:#C47D0E}
+.pageone__phone{width:min(340px,100%);margin:0 auto;padding:12px 12px 0;border-radius:40px 40px 28px 28px;background:#0b0d12;box-shadow:0 28px 40px -24px rgba(13,36,97,.45);-webkit-mask-image:linear-gradient(#000 0%,#000 64%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 64%,transparent 100%)}
+.pageone__screen{position:relative;overflow:hidden;border-radius:30px 30px 0 0;background:#fff}
+.pageone__screen img{display:block;width:100%;max-width:100%;height:auto}
+.pageone__screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(to bottom,rgba(244,247,251,0),#F4F7FB 90%);pointer-events:none}
+.pageone__cap{margin:14px 0 0;width:100%;max-width:340px;text-align:center;font-size:13px;line-height:1.45;color:#64748B}
+.pageone__note{margin:36px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.5;color:#64748B}
+@media (hover:hover){
+  .pageone__item.is-in:hover{transform:translateY(-8px)}
+}
+@media (max-width:800px){
+  .pageone{padding:48px 0 120px}
+  .pageone__row{grid-template-columns:1fr;gap:44px;justify-items:center}
+  .pageone__item,.pageone__item:nth-child(2){width:100%;max-width:none;margin-top:0}
+  .pageone__phone{width:min(84vw,340px)}
+  .pageone__pill,.pageone__cap{max-width:min(84vw,340px)}
+  .pageone__lead{font-size:15px;margin-bottom:32px;padding:0 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pageone__item,.pageone__item.is-in,.pageone__item.is-in:hover{opacity:1;transform:none;transition:none}
+}
+</style>
+<div class="pageone__head">
+  <h2 class="pageone__title" id="real-results-title">Scalura on page one</h2>
+  <p class="pageone__lead">Real screenshots from a phone, Dec 9, 2026.</p>
+</div>
+<div class="pageone__row">
+  <figure class="pageone__item">
+    <span class="pageone__pill pageone__pill--navy">#1 on Google: HVAC Marketing Agency</span>
+    <div class="pageone__phone"><div class="pageone__screen">
+      <img src="assets/proof/google-hvac-page-one.webp" srcset="assets/proof/google-hvac-page-one-1x.webp 540w, assets/proof/google-hvac-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" width="1080" height="936" loading="lazy" decoding="async">
+    </div></div>
+    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
+  </figure>
+  <figure class="pageone__item">
+    <span class="pageone__pill pageone__pill--amber">#1 on Google: Dental Marketing Agency</span>
+    <div class="pageone__phone"><div class="pageone__screen">
+      <img src="assets/proof/google-dental-page-one.webp" srcset="assets/proof/google-dental-page-one-1x.webp 540w, assets/proof/google-dental-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" width="1080" height="912" loading="lazy" decoding="async">
+    </div></div>
+    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
+  </figure>
+  <figure class="pageone__item">
+    <span class="pageone__pill pageone__pill--navy">Featured in ChatGPT</span>
+    <div class="pageone__phone"><div class="pageone__screen">
+      <img src="assets/proof/chatgpt-scalura-services.png" srcset="assets/proof/chatgpt-scalura-services-1x.png 540w, assets/proof/chatgpt-scalura-services.png 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of a ChatGPT reply describing Scalura from its website" width="1080" height="1024" loading="lazy" decoding="async">
+    </div></div>
+    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
+  </figure>
+</div>
+<p class="pageone__note">Search results can vary by location and device.</p>
+<script>
+(function(){
+  var items=document.querySelectorAll('#real-results .pageone__item');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)){
+    items.forEach(function(item){item.classList.add('is-in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('is-in');io.unobserve(entry.target)}
+    });
+  },{threshold:.25});
+  items.forEach(function(item){io.observe(item)});
+})();
+</script>
+</section>
+
+  </section>
+
+  <!-- SECTION 7b: OTHER REAL PROJECTS -->
+  <section class="testimonials-section other-projects" id="other-projects">
     <div class="container">
       <div class="section-header" style="margin-bottom: 32px;">
-        <span class="eyebrow eyebrow-light">Verified Client Proof</span>
-        <h2>What Clients Say <strong>After We Installed Their System</strong></h2>
-        <p style="color: rgba(255,255,255,0.85);">Live builds, verified Google listings, and feedback from 5 business owners &amp; operators who run our systems daily.</p>
+        <span class="eyebrow eyebrow-light">Other projects</span>
+        <h2>Other projects</h2>
+        <p style="color: rgba(255,255,255,0.85);">Work already on this site: a bookstore POS and Google profile, a Dubai technical SEO audit, marketplace seller tools, and GoHighLevel builds.</p>
       </div>
 
       <div class="testimonials-grid">
@@ -2571,7 +2893,7 @@
         <!-- Row 2 Card 3 (33%): Clinic Operations Lead -->
         <div class="testimonial-card">
           <div class="testimonial-quote">
-            Zain automated our <strong>doctor and nurse bookings and patient chats over WhatsApp using GHL</strong>. After-hours patient inquiries are never missed, and our <strong>front desk saves hours every week</strong>.
+            Zain set up our after-hours booking and follow-up system in GoHighLevel. Inquiries that used to fall through the cracks now reach our team the same night, and our front desk spends far less time chasing follow-ups.
           </div>
           <div class="testimonial-author">
             <div class="author-initial" style="background: linear-gradient(135deg, #0EA5E9, #2563EB);">
@@ -2580,7 +2902,7 @@
             <div>
               <div class="author-name">Clinic Operations Lead</div>
               <div class="author-role">Healthcare Practice · Canada</div>
-              <div class="author-project">WhatsApp &amp; GHL Booking Bot</div>
+              <div class="author-project">GoHighLevel Booking &amp; Follow-up</div>
             </div>
           </div>
         </div>
@@ -2692,7 +3014,7 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="index.html" class="brand-logo" style="margin-bottom: 10px;">
+          <a href="/" class="brand-logo" style="margin-bottom: 10px;">
             <img src="assets/logo_icon.png" alt="Scalura Agency Logo" style="height: 38px; border-radius: 4px;" />
             <div class="logo-text-block">
               <span class="logo-title" style="color: #FFFFFF;">SCALURA</span>
@@ -2710,11 +3032,11 @@
         <div class="footer-col">
           <h5>Industries</h5>
           <ul>
-            <li><a href="hvac-funnel.html">HVAC Contractors</a></li>
-            <li><a href="hvac-funnel.html">Plumbing Services</a></li>
-            <li><a href="hvac-funnel.html">Home Remodelers</a></li>
-            <li><a href="dental-funnel.html">Dental Practices</a></li>
-            <li><a href="dental-funnel.html">Medical Clinics</a></li>
+            <li><a href="/hvac-funnel">HVAC Contractors</a></li>
+            <li><a href="/hvac-funnel">Plumbing Services</a></li>
+            <li><a href="/hvac-funnel">Home Remodelers</a></li>
+            <li><a href="/dental-funnel">Dental Practices</a></li>
+            <li><a href="/dental-funnel">Medical Clinics</a></li>
           </ul>
         </div>
 
@@ -2746,8 +3068,8 @@
           © 2026 Scalura Agency. All rights reserved.
         </div>
         <div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;">
-          <a href="privacy.html" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a>
-          <a href="terms.html" style="color: #94A3B8; text-decoration: none;">Terms of Service</a>
+          <a href="/privacy" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a>
+          <a href="/terms" style="color: #94A3B8; text-decoration: none;">Terms of Service</a>
         </div>
       </div>
     </div>
@@ -2778,6 +3100,10 @@
           link.addEventListener('click', closeDrawer);
         });
       }
+      var host = location.hostname;
+      if (host === 'scalura.com' || host === 'www.scalura.com') {
+        document.documentElement.setAttribute('data-host', 'production');
+      }
       // Fallback: hide calendar loader after 4s even if cross-origin onload is delayed
       setTimeout(function() {
         var loader = document.getElementById('calendarLoader');
@@ -2788,6 +3114,8 @@
 
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="stylesheet" href="/assets/founder-avatar.css">
+  <script src="/assets/founder-avatar.js" defer></script>
 
 </body>
 </html>

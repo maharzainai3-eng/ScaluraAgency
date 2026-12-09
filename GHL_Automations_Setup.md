@@ -1,5 +1,5 @@
 # Scalura Agency — GoHighLevel (GHL) Production Setup Guide
-*Complete Snapshot Blueprint: Automations, Pipelines, Triggers, SMS Scripts & Canada/Medical Compliance*
+*Complete Snapshot Blueprint: Automations, Pipelines, Triggers, SMS Scripts & Scheduling Intake*
 
 ---
 
@@ -81,19 +81,59 @@ For Scalura and all client sub-accounts, configure the following core settings:
 
 ---
 
-### Workflow 5: Canadian & Medical BAA Compliance Protocol
-* **Jurisdiction Guidelines:**
-  * **Canada:** PIPEDA / provincial health privacy regulations (PHIPA in Ontario, PIPA in BC/Alberta).
-  * **United States:** HIPAA BAA requirement.
+### Workflow 5: Healthcare Scheduling Intake
 * **Operational Rule:**
-  1. Do NOT collect patient symptoms, diagnoses, or OHIP/insurance details via GHL intake forms.
-  2. Intake forms strictly collect: **Full Name**, **Callback Number**, **Preferred Consultation Window**, and **General Department** (e.g., Dental Hygiene vs Cosmetic vs General Inquiry).
-  3. All clinical medical records remain stored strictly within the clinic’s certified EMR/PMS (e.g., Dentrix, Tracker, Jane App, Oscar).
-  4. WhatsApp Business API integration (via Twilio/GHL) uses end-to-end encryption for conversational scheduling only.
+  1. Intake forms collect scheduling details only: **Full Name**, **Callback Number**, **Preferred Consultation Window**, and **General Department** (e.g., Dental Hygiene vs Cosmetic vs General Inquiry).
+  2. Do not collect symptoms, diagnoses, or insurance details in GoHighLevel forms.
+  3. Follow-up messages stay limited to appointment requests, confirmations, and reminders.
 
 ---
 
-## 4. Custom Values to Define in GHL
+## 4. Website lead webhook (dental and HVAC funnels)
+
+The audit forms on `dental-funnel.html` and `hvac-funnel.html` save the lead before the booking calendar opens. Each page has one constant at the top of its script:
+
+```js
+const LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
+```
+
+Until that placeholder is replaced with a real `https://` webhook URL, the page stores the lead in the browser only and does not make a network call.
+
+### Create the inbound webhook in GoHighLevel
+
+1. Open the Scalura sub-account (or the client sub-account that should receive these audits).
+2. Go to **Automation → Workflows → Create Workflow → Start from Scratch**.
+3. Set the trigger to **Inbound Webhook**.
+4. Copy the webhook URL GoHighLevel generates.
+5. Paste that same URL over `PASTE_GHL_INBOUND_WEBHOOK_URL` in **both** `dental-funnel.html` and `hvac-funnel.html`.
+6. Save and publish the workflow. Map the incoming fields, then add the actions you want (create or update the contact, add a tag, notify the team).
+
+### Fields the site sends
+
+JSON body, posted as `text/plain` so the browser can send it without a CORS preflight:
+
+| Field | Dental funnel | HVAC funnel |
+|---|---|---|
+| `source` | `dental-funnel` | `hvac-funnel` |
+| `page` | path of the page | path of the page |
+| `organization` | Organization / practice name | Company name |
+| `specialty` | Specialty | — |
+| `trade` | — | Trade / niche |
+| `phone` | Phone | Phone |
+| `email` | Email | Email |
+| `smsConsent` | `true` only if the optional SMS box is checked | same |
+| `monthlyInquiryVolume` | Step 2, if chosen | — |
+| `challenge` | — | Step 2, if chosen |
+| `monthlyRevenue` | — | Step 2, if chosen |
+| `savedAt` | ISO timestamp | ISO timestamp |
+
+`smsConsent` is optional. The checkbox starts unchecked, and the visitor can book without ticking it.
+
+The homepage booking calendar does not collect these fields first. It embeds the calendar directly, so it does not use this webhook.
+
+---
+
+## 5. Custom Values to Define in GHL
 Navigate to `Settings` -> `Custom Values` and populate:
 - `{{custom_values.agency_name}}`: Scalura
 - `{{custom_values.agency_phone}}`: 1(813) 796-7646
