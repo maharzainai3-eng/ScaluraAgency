@@ -2,32 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://scalura.com/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://scalura.com/industries</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://scalura.com/hvac-marketing</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://scalura.com/plumbing-marketing</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://scalura.com/roofing-marketing</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://scalura.com/home-remodeling-marketing</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://scalura.com/dental-marketing</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://scalura.com/medical-practice-marketing</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://scalura.com/hvac-funnel</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://scalura.com/dental-funnel</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://scalura.com/privacy</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://scalura.com/terms</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
