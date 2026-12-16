@@ -295,7 +295,10 @@ footer { background: #0F172A; color: #94A3B8; padding: 56px 0 28px; font-size: 1
 .showcase-tag.is-real { background: #ECFDF5; color: #065F46; }
 .showcase-lead { margin: 0 0 14px; color: #64748B; font-size: 15px; }
 @media (max-width: 800px) {
-  .card-grid, .card-grid.three, .footer-top, .showcase-grid, .showcase-grid.two { grid-template-columns: 1fr; }
+  .card-grid, .card-grid.three, .footer-top,
+  .showcase-grid, .showcase-grid.two,
+  .showcase-grid:has(> :nth-child(2):last-child),
+  .showcase-grid:has(> :only-child) { grid-template-columns: 1fr; }
   .mobile-call-topbar { display: flex; }
   .mobile-sticky-bar { display: flex; }
   body { padding-bottom: 72px; }

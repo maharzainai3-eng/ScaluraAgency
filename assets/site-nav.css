@@ -274,10 +274,10 @@ html.nav-lock { overflow: hidden; }
 .showcase-grid.two,
 .showcase-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .showcase-grid:has(> :only-child) { grid-template-columns: minmax(0, 560px); }
-@media (max-width: 1279px) {
-  .nav-links a[href="/ai-voice-agent"],
-  .nav-links a[href="/ai-chatbot"],
-  .nav-links a[href="/branding-rebranding"] { display: none; }
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .nav-links { gap: 8px; }
+  .nav-links a { font-size: 12.5px; }
+  .phone-pill, .logo-sub { display: none; }
 }
 .showcase-card { margin: 0; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px -16px rgba(13,36,97,.35); }
 .showcase-card img { display: block; width: 100%; height: auto; background: #E8EEF8; }
@@ -342,7 +342,9 @@ html.nav-lock { overflow: hidden; }
   .offer-pair { grid-template-columns: 1fr; }
 }
 @media (max-width: 800px) {
-  .offer-pair, .showcase-grid, .showcase-grid.two { grid-template-columns: 1fr; }
+  .offer-pair, .showcase-grid, .showcase-grid.two,
+  .showcase-grid:has(> :nth-child(2):last-child),
+  .showcase-grid:has(> :only-child) { grid-template-columns: 1fr; }
   .nav-pill { display: none !important; }
 }
 

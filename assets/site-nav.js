@@ -163,14 +163,17 @@
     if (closeBtn) closeBtn.focus();
   }
 
-  function closeDrawer(nextTop) {
+  function closeDrawer(nextTop, focusEl) {
     if (!drawer || drawer.hidden) return;
     drawer.hidden = true;
     unlockPage(nextTop);
     stack = ['root'];
     paintLayers();
-    if (openBtn) {
-      openBtn.setAttribute('aria-expanded', 'false');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    if (focusEl && focusEl.focus) {
+      if (!focusEl.hasAttribute('tabindex')) focusEl.setAttribute('tabindex', '-1');
+      focusEl.focus({ preventScroll: true });
+    } else if (openBtn) {
       openBtn.focus();
     }
   }
@@ -218,7 +221,7 @@
             }
             nextTop = Math.max(0, nextTop - 88);
           }
-          closeDrawer(nextTop);
+          closeDrawer(nextTop, target);
           if (history.pushState) history.pushState(null, '', hash);
           return;
         }

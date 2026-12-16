@@ -1390,9 +1390,7 @@
       text-decoration: underline;
     }
 
-    /* Selected work templates. Unfilled cards stay visible on preview.
-       On scalura.com the template block is hidden until data-placeholder="unfilled" is removed.
-       The Google results block below it is real content and stays visible. */
+    /* Inside a Scalura growth system. Real client results stay in the HTML comment below the cards. */
     .selected-results {
       background: var(--bg-page);
       padding: 72px 0 0;
@@ -1447,16 +1445,15 @@
     }
     .result-shot {
       background: #F8FAFF;
-      border: 1px dashed #CBD5E1;
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       overflow: hidden;
+      margin: 0;
     }
     .result-shot img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
     }
     .result-shot figcaption {
       padding: 8px 12px 10px;
@@ -1497,11 +1494,31 @@
       margin-bottom: 8px;
     }
     .result-copy p:last-child { margin-bottom: 0; }
-    html[data-host="production"] .results-templates:not(:has(.result-card:not([data-placeholder="unfilled"]))) {
-      display: none;
+    .setup-checks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    html[data-host="production"] .result-card[data-placeholder="unfilled"] {
-      display: none;
+    .setup-checks li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .setup-checks li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .result-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
     }
     .other-projects h2 { font-size: 28px; }
 
@@ -2057,7 +2074,7 @@
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=4">
+<link rel="stylesheet" href="/assets/site-nav.css?v=5">
 </head>
 <body>
 
@@ -2811,109 +2828,81 @@
   </section>
 
   <!--
-    Selected work and results — fill-in template.
-    These four cards are not client results. Do not publish numbers, names, or quotes here until they are real.
-    To publish one card on scalura.com:
-    1. Replace every [bracketed placeholder] with the verified client, city, screenshot, and result.
-    2. Point the img at the real screenshot and rewrite the alt text so it describes that image.
-    3. Remove data-placeholder="unfilled" from that card.
-    Unfilled cards stay visible on the Vercel preview so the layout can be reviewed.
-    On scalura.com and www.scalura.com the template block is hidden until at least one card is filled.
-    Real phone screenshots sit above the sample placement illustrations. The files in assets/serp/ are unused.
+    Future case studies. Do not publish a client name, city, number, or quote until it is real.
+    <article class="result-card">
+      <span class="result-kicker">Industry</span>
+      <h3 class="result-title">Real result title</h3>
+      <figure class="result-shot"><img src="" alt="" width="900" height="1400"><figcaption></figcaption></figure>
+      <p>Client, city, what changed, and the verified result.</p>
+    </article>
   -->
-  <section class="selected-results" id="results" aria-label="Selected work and results">
+  <section class="selected-results" id="results" aria-label="Inside a Scalura growth system">
     <div class="container">
-      <div class="results-templates">
       <div class="section-header">
-        <span class="eyebrow">Example layout</span>
-        <h2>Selected work and results</h2>
-        <p class="results-note">These cards are templates. Names, numbers, and screenshots are placeholders until a real result is added. Nothing in this section is a client claim.</p>
+        <span class="eyebrow">The system</span>
+        <h2>Inside a Scalura growth system</h2>
+        <p class="results-note">What we set up for your business, from the missed call to the visit on the calendar.</p>
       </div>
       <div class="result-grid">
-        <article class="result-card" data-placeholder="unfilled">
-          <div class="result-card-top">
-            <span class="result-kicker">HVAC</span>
-            <span class="example-badge">Example layout</span>
-          </div>
-          <figure class="result-shot">
-            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: GBP insights before/after for [Client name, City]." loading="lazy" width="640" height="360">
-            <figcaption>[screenshot: GBP insights before/after]</figcaption>
-          </figure>
-          <div class="result-stat">
-            <span>Stat to add</span>
-            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
-          </div>
-          <div class="result-copy">
-            <p class="result-client">[Client name, City]</p>
-            <p><strong>Problem.</strong> [What was going wrong for this HVAC company before the system, in one sentence.]</p>
-            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
-            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
-          </div>
+        <article class="result-card">
+          <span class="result-kicker">HVAC</span>
+          <h3 class="result-title">Missed calls turn into booked jobs</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/hvac.webp" width="900" height="1400" alt="Missed-call text and a service visit for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          <figure class="result-shot"><img src="/assets/proof/google-hvac-page-one.webp" width="1080" height="936" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for hvac marketing agency. Results vary by location and device.</figcaption></figure>
+          <p>When nobody answers, a text asks what is wrong and a service visit lands on the calendar. Someone on your team still confirms the time.</p>
+          <ul class="setup-checks"><li>Missed-call text-back</li><li>A visit on the calendar</li><li>Staff confirm the job</li></ul>
         </article>
-        <article class="result-card" data-placeholder="unfilled">
-          <div class="result-card-top">
-            <span class="result-kicker">Plumbing</span>
-            <span class="example-badge">Example layout</span>
-          </div>
-          <figure class="result-shot">
-            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: missed-call log before/after for [Client name, City]." loading="lazy" width="640" height="360">
-            <figcaption>[screenshot: missed-call log before/after]</figcaption>
-          </figure>
-          <div class="result-stat">
-            <span>Stat to add</span>
-            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
-          </div>
-          <div class="result-copy">
-            <p class="result-client">[Client name, City]</p>
-            <p><strong>Problem.</strong> [What was going wrong for this plumbing company before the system, in one sentence.]</p>
-            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
-            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
-          </div>
+        <article class="result-card">
+          <span class="result-kicker">Plumbing</span>
+          <h3 class="result-title">Emergency calls reach the person on call</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/plumbing.webp" width="900" height="1400" alt="Voice agent routing a plumbing call for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>The voice agent asks whether water is actively leaking, then routes a flood differently from a faucet.</p>
+          <ul class="setup-checks"><li>AI voice agent</li><li>Emergency versus a faucet</li><li>Handoff to the person on call</li></ul>
         </article>
-        <article class="result-card" data-placeholder="unfilled">
-          <div class="result-card-top">
-            <span class="result-kicker">Dental / Medical clinics</span>
-            <span class="example-badge">Example layout</span>
-          </div>
-          <figure class="result-shot">
-            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: appointment-request report before/after for [Client name, City]." loading="lazy" width="640" height="360">
-            <figcaption>[screenshot: appointment-request report before/after]</figcaption>
-          </figure>
-          <div class="result-stat">
-            <span>Stat to add</span>
-            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
-          </div>
-          <div class="result-copy">
-            <p class="result-client">[Client name, City]</p>
-            <p><strong>Problem.</strong> [What was going wrong for this clinic before the system, in one sentence.]</p>
-            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
-            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
-          </div>
+        <article class="result-card">
+          <span class="result-kicker">Roofing</span>
+          <h3 class="result-title">Storm leads get a follow-up</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/roofing.webp" width="900" height="1400" alt="Storm lead form and follow-up for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>A leak inquiry is captured, a visit is offered, and the thread stays with your team until someone confirms it.</p>
+          <ul class="setup-checks"><li>Storm-lead form</li><li>Follow-up sequence</li><li>Staff confirm the visit</li></ul>
         </article>
-        <article class="result-card" data-placeholder="unfilled">
-          <div class="result-card-top">
-            <span class="result-kicker">Pharmacies</span>
-            <span class="example-badge">Example layout</span>
-          </div>
-          <figure class="result-shot">
-            <img src="assets/result-placeholder.svg" alt="Placeholder graphic. Replace with screenshot: after-hours inquiry report before/after for [Client name, City]." loading="lazy" width="640" height="360">
-            <figcaption>[screenshot: after-hours inquiry report before/after]</figcaption>
-          </figure>
-          <div class="result-stat">
-            <span>Stat to add</span>
-            <strong>[Real result, e.g. X more booked calls in Y days]</strong>
-          </div>
-          <div class="result-copy">
-            <p class="result-client">[Client name, City]</p>
-            <p><strong>Problem.</strong> [What was going wrong for this pharmacy before the system, in one sentence.]</p>
-            <p><strong>What we did.</strong> [The booking and follow-up system installed, in one sentence.]</p>
-            <p><strong>Result.</strong> [Real result, e.g. X more booked calls in Y days]</p>
-          </div>
+        <article class="result-card">
+          <span class="result-kicker">Remodeling</span>
+          <h3 class="result-title">Quote requests stay in one pipeline</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/remodeling.webp" width="900" height="1400" alt="Quote pipeline for a remodeling consult" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>A kitchen or bath consult moves from new, to quoted, to waiting, so the longer sale is not a note on a desk.</p>
+          <ul class="setup-checks"><li>Quote request pipeline</li><li>Follow-up after the quote</li><li>Staff own the next step</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Dental</span>
+          <h3 class="result-title">New visits and a reminder after</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/dental.webp" width="900" height="1400" alt="Dental visit request and reminder texts for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          <figure class="result-shot"><img src="/assets/proof/google-dental-page-one.webp" width="1080" height="912" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for dental marketing agency. Results vary by location and device.</figcaption></figure>
+          <p>A cleaning request comes in online, and a reminder text goes out before the visit. A person at the practice confirms the book.</p>
+          <ul class="setup-checks"><li>Online visit request</li><li>Reminder text</li><li>Staff confirm the book</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Medical clinics</span>
+          <h3 class="result-title">Appointment requests without a chart</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/medical.webp" width="900" height="1400" alt="Clinic visit request and reminder for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>A new or follow-up visit request is captured, and a reminder goes out before the visit. Health history stays with the practice.</p>
+          <ul class="setup-checks"><li>Visit request</li><li>Appointment reminder</li><li>No health history in the text</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Pharmacies</span>
+          <h3 class="result-title">After-hours refill questions get a reply</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/pharmacy.webp" width="900" height="1400" alt="After-hours pharmacy chat for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>A chatbot takes the refill question when the counter is closed and hands it to the pharmacy team. It does not give a clinical answer.</p>
+          <ul class="setup-checks"><li>After-hours chat</li><li>Refill inquiry</li><li>Handoff to the pharmacy team</li></ul>
         </article>
       </div>
-      </div>
-
     </div>
+  </section>
 
 <section class="pageone" id="real-results" aria-labelledby="real-results-title">
 <style>
@@ -3344,6 +3333,6 @@
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
 
-<script src="/assets/site-nav.js?v=4" defer></script>
+<script src="/assets/site-nav.js?v=5" defer></script>
 </body>
 </html>
