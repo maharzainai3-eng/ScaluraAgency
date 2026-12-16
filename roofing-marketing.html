@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/pages.css?v=2">
+  <link rel="stylesheet" href="/assets/pages.css?v=3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -267,7 +267,7 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=2">
+<link rel="stylesheet" href="/assets/site-nav.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -423,12 +423,22 @@
         <h2>What is not on this page on purpose</h2>
         <div class="proof-note">
           <p>There is no roofing case study, no storm-job count, and no “we ranked a roofer number one” claim on scalura.com. Adding one would be fiction. The homepage screenshot for “hvac marketing agency” is about this website, dated December 9, 2026, and it varies by location and device.</p>
-          <!-- TODO: add real case study -->
+          
           <p>Prices and the install timeline stay on the <a href="/#tiers">offer tiers</a>. Foundation from $1,497 setup, described as live in about 14 days. Growth from $2,497 a month, described as a 21 to 30 day rollout. You own the domain, the site, and the list. That ownership line is on the homepage. It matters for roofers who have already lost a website to a previous vendor.</p>
         </div>
       </div>
     </section>
-    <section class="section" style="background:#fff;">
+    <!-- Showcase files to replace: /assets/showcase/roofing/site-desktop.webp and /assets/showcase/roofing/site-phone.webp. -->
+    <section class="section showcase-section">
+      <div class="container">
+        <p class="showcase-lead">Sample designs for [Your roofing company]. Not a client website and not a result.</p>
+        <div class="showcase-grid">
+          <figure class="showcase-card"><img src="/assets/showcase/roofing/site-desktop.webp" width="1200" height="760" alt="Sample laptop design for [Your roofing company]" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample laptop layout for [Your roofing company]. Not a client website.</figcaption></figure>
+          <figure class="showcase-card"><img src="/assets/showcase/roofing/site-phone.webp" width="720" height="1100" alt="Sample phone design for [Your roofing company]" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample phone layout for [Your roofing company]. Not a client website.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+<section class="section" style="background:#fff;">
       <div class="container">
         <h2>Related pages</h2>
         <div class="card-grid"><article class="info-card"><h3><a href='/hvac-marketing'>HVAC marketing</a></h3><p>Another field trade with missed calls and a Map Pack. Different emergency, different script.</p></article><article class="info-card"><h3><a href='/plumbing-marketing'>Plumbing marketing</a></h3><p>Useful if storm calls also produce leak jobs your crews do not want mixed into roofing.</p></article><article class="info-card"><h3><a href='/home-remodeling-marketing'>Home remodeling</a></h3><p>The longer sale, if gutters-to-kitchen scope creep is actually your business.</p></article><article class="info-card"><h3><a href='/industries'>All industries</a></h3><p>The hub, including what proof exists and what is still a placeholder.</p></article></div>
@@ -439,7 +449,10 @@
       <div class="container narrow">
         <h2>AI receptionist for roofing leads</h2>
         <p>Storm weeks fill the phone. The <a href="/ai-voice-agent">AI voice agent</a> can answer a leak call, book an inspection, and hand the thread to the office. Between storms, the <a href="/ai-chatbot">AI chatbot</a> can keep a replacement quote conversation going. Neither one publishes a lead count on this site.</p>
-        <!-- TODO: add a real booking example for this industry before citing a number -->
+        <!-- Replace /assets/showcase/voice/call-flow.webp when you have a real booking example for this industry. -->
+        <div class="showcase-grid two">
+          <figure class="showcase-card"><img src="/assets/showcase/voice/call-flow.webp" width="1100" height="760" alt="Sample design of an AI receptionist call, with a handoff to staff" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample call flow. A person still confirms the visit. Not a recorded call.</figcaption></figure>
+        </div>
       </div>
     </section>
     <section class="section" id="faq">
@@ -544,6 +557,6 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
-<script src="/assets/site-nav.js?v=2" defer></script>
+<script src="/assets/site-nav.js?v=3" defer></script>
 </body>
 </html>

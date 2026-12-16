@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/pages.css?v=2">
+  <link rel="stylesheet" href="/assets/pages.css?v=3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -243,7 +243,7 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=2">
+<link rel="stylesheet" href="/assets/site-nav.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -397,12 +397,22 @@
         <h2>Published proof, and what is missing</h2>
         <div class="proof-note">
           <p>Scalura has not published a plumbing client name, city, or booked-call number. The plumbing card in the homepage results section is marked as an example layout. The alt text on its image still says to replace it with a real screenshot. That is a placeholder, not a result.</p>
-          <!-- TODO: add real case study -->
+          
           <p>Related work on the site is in other industries: a Dubai advisory firm’s technical SEO, a Canadian clinic’s after-hours booking note, and screenshots of scalura.com itself. Read those on the <a href="/#other-projects">homepage</a> if you want to see how projects are described when they are real. They are not plumber case studies.</p>
         </div>
       </div>
     </section>
-    <section class="section" style="background:#fff;">
+    <!-- Showcase files to replace: /assets/showcase/plumbing/site-desktop.webp and /assets/showcase/plumbing/site-phone.webp. -->
+    <section class="section showcase-section">
+      <div class="container">
+        <p class="showcase-lead">Sample designs for [Your plumbing company]. Not a client website and not a result.</p>
+        <div class="showcase-grid">
+          <figure class="showcase-card"><img src="/assets/showcase/plumbing/site-desktop.webp" width="1200" height="760" alt="Sample laptop design for [Your plumbing company]" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample laptop layout for [Your plumbing company]. Not a client website.</figcaption></figure>
+          <figure class="showcase-card"><img src="/assets/showcase/plumbing/site-phone.webp" width="720" height="1100" alt="Sample phone design for [Your plumbing company]" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample phone layout for [Your plumbing company]. Not a client website.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+<section class="section" style="background:#fff;">
       <div class="container">
         <h2>Related pages</h2>
         <div class="card-grid"><article class="info-card"><h3><a href='/hvac-marketing'>HVAC marketing</a></h3><p>The closest sibling. Many shops run both, and the scripts should not be copies.</p></article><article class="info-card"><h3><a href='/roofing-marketing'>Roofing marketing</a></h3><p>Another trade where weather creates a spike and then a pile of unchased quotes.</p></article><article class="info-card"><h3><a href='/home-remodeling-marketing'>Home remodeling</a></h3><p>Useful if bathroom remodels are a real line of yours, not a line you wish you sold.</p></article><article class="info-card"><h3><a href='/industries'>All industries</a></h3><p>Dental, medical, and the full list of what this site will and will not claim.</p></article></div>
@@ -413,7 +423,10 @@
       <div class="container narrow">
         <h2>AI voice agent for plumbing calls</h2>
         <p>A flood and a dripping faucet should not share a script. The <a href="/ai-voice-agent">AI voice agent for contractors</a> can ask which it is, offer a time, and text a follow-up. The <a href="/ai-chatbot">AI chatbot</a> can do that on the website, by SMS, or in Facebook and Instagram messages.</p>
-        <!-- TODO: add a real booking example for this industry before citing a number -->
+        <!-- Replace /assets/showcase/voice/call-flow.webp when you have a real booking example for this industry. -->
+        <div class="showcase-grid two">
+          <figure class="showcase-card"><img src="/assets/showcase/voice/call-flow.webp" width="1100" height="760" alt="Sample design of an AI receptionist call, with a handoff to staff" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample call flow. A person still confirms the visit. Not a recorded call.</figcaption></figure>
+        </div>
       </div>
     </section>
     <section class="section" id="faq">
@@ -516,6 +529,6 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
-<script src="/assets/site-nav.js?v=2" defer></script>
+<script src="/assets/site-nav.js?v=3" defer></script>
 </body>
 </html>

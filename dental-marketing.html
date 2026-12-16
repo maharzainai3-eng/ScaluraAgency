@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/pages.css?v=2">
+  <link rel="stylesheet" href="/assets/pages.css?v=3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -243,7 +243,7 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=2">
+<link rel="stylesheet" href="/assets/site-nav.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -398,12 +398,23 @@
         <div class="proof-note">
           <p>A phone screenshot on the <a href="/#real-results">homepage</a>, dated December 9, 2026, shows scalura.com in Google results for “dental marketing agency.” The page says results vary by location and device. It is a screenshot of this company, not of a dental client’s new-patient numbers.</p>
           <p>The only healthcare quote on the site is from a clinic operations lead in Canada: after-hours booking in GoHighLevel, inquiries reaching the team the same night, and less time spent chasing follow-ups. It does not name the clinic, does not give a number, and does not say the clinic is a dental practice. Read it on the homepage. Do not stretch it.</p>
-          <!-- TODO: add real case study -->
+          
           <p>There is no HIPAA certification, badge, or policy claim on scalura.com. If you need one, it is not hiding in the footer. Ask on the call, and have the right person at the practice review the workflow before it is turned on.</p>
         </div>
       </div>
     </section>
-    <section class="section" id="dental-marketing-ideas">
+    <!-- Showcase files to replace: /assets/showcase/dental/site-desktop.webp and /assets/showcase/dental/site-phone.webp. Real proof stays at /assets/proof/google-dental-page-one.webp unless you have a newer screenshot. -->
+    <section class="section showcase-section">
+      <div class="container">
+        <p class="showcase-lead">The search image is a real phone screenshot. The laptop and phone layouts are sample designs for Example dental practice, not a client site.</p>
+        <div class="showcase-grid">
+          <figure class="showcase-card"><img src="/assets/proof/google-dental-page-one.webp" srcset="/assets/proof/google-dental-page-one-1x.webp 540w, /assets/proof/google-dental-page-one.webp 1080w" sizes="(max-width: 800px) 92vw, 360px" width="1080" height="912" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption><span class="showcase-tag is-real">Real screenshot</span> Real phone screenshot, Dec 9, 2026. Google results for dental marketing agency. Results vary by location and device.</figcaption></figure>
+          <figure class="showcase-card"><img src="/assets/showcase/dental/site-desktop.webp" width="1200" height="760" alt="Sample laptop design for Example dental practice" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample laptop layout for Example dental practice. Not a client website.</figcaption></figure>
+          <figure class="showcase-card"><img src="/assets/showcase/dental/site-phone.webp" width="720" height="1100" alt="Sample phone design for Example dental practice" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample phone layout for Example dental practice. Not a client website.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+<section class="section" id="dental-marketing-ideas">
       <div class="container narrow">
         <h2>Dental marketing ideas that actually bring patients in</h2>
         <p>Searches for dental marketing ideas mostly return tip lists. The ideas that match what this site actually installs are operational. They are not a content calendar, and they are not a published new-patient count.</p>
@@ -414,7 +425,10 @@
           <article class="info-card"><h3>Make the profile match the page</h3><p>Dental SEO here is the Google Business Profile and pages that name the treatments and locations you have. City pages, on the growth tier, are only for areas you serve.</p></article>
         </div>
         <p style="margin-top:16px;">None of these ideas adds a case study. The homepage results block for clinics is still a template.</p>
-        <!-- TODO: add real case study -->
+        <!-- Replace /assets/showcase/chat/conversation.webp if you add a real dental chat example. Do not add a patient count. -->
+        <div class="showcase-grid two">
+          <figure class="showcase-card"><img src="/assets/showcase/chat/conversation.webp" width="900" height="860" alt="Sample design of a website chat asking about a cleaning visit" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample website chat. Not a real patient conversation.</figcaption></figure>
+        </div>
       </div>
     </section>
     <section class="section" style="background:#fff;">
@@ -428,7 +442,10 @@
       <div class="container narrow">
         <h2>AI receptionist for dental</h2>
         <p>An <a href="/ai-voice-agent">AI receptionist for dental</a> can answer a new-patient call while the desk is with someone in the chair, and offer a visit time. An <a href="/ai-chatbot">AI chatbot for dental practices</a> can answer the same questions on the website or by text. It does not collect a health history, and this site does not call it a HIPAA product.</p>
-        <!-- TODO: add a real booking example for this industry before citing a number -->
+        <!-- Replace /assets/showcase/voice/call-flow.webp when you have a real dental booking example. -->
+        <div class="showcase-grid two">
+          <figure class="showcase-card"><img src="/assets/showcase/voice/call-flow.webp" width="1100" height="760" alt="Sample design of an AI receptionist call, with a handoff to staff" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample call flow. A person still confirms the visit. Not a recorded call.</figcaption></figure>
+        </div>
       </div>
     </section>
     <section class="section" id="faq">
@@ -531,6 +548,6 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
-<script src="/assets/site-nav.js?v=2" defer></script>
+<script src="/assets/site-nav.js?v=3" defer></script>
 </body>
 </html>

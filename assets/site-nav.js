@@ -43,11 +43,15 @@
   }
 
   if (pill) {
+    var skipHoverClick = false;
     pill.addEventListener('click', function (event) {
       var btn = event.target.closest('.nav-pill__btn');
       if (!btn || !pill.contains(btn)) return;
       var open = btn.getAttribute('aria-expanded') === 'true';
-      if (open && event.pointerType === 'mouse') return;
+      if (open && event.pointerType === 'mouse' && skipHoverClick) {
+        skipHoverClick = false;
+        return;
+      }
       if (open) closePanels();
       else openPanel(btn);
     });
@@ -56,11 +60,16 @@
       items[n].addEventListener('pointerenter', function (event) {
         if (event.pointerType === 'touch') return;
         var btn = this.querySelector('.nav-pill__btn');
-        if (btn) openPanel(btn);
+        if (btn) {
+          openPanel(btn);
+          skipHoverClick = true;
+        }
       });
       items[n].addEventListener('pointerleave', function (event) {
         if (event.pointerType === 'touch') return;
-        if (this.contains(document.activeElement)) return;
+        skipHoverClick = false;
+        var panel = this.querySelector('.nav-pill__panel');
+        if (panel && panel.contains(document.activeElement)) return;
         closePanels();
       });
     }
@@ -107,13 +116,34 @@
     );
   }
 
+  var lockY = 0;
+
+  function lockPage() {
+    lockY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + lockY + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    document.documentElement.classList.add('nav-lock');
+  }
+
+  function unlockPage() {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.documentElement.classList.remove('nav-lock');
+    window.scrollTo(0, lockY);
+  }
+
   function openDrawer() {
     if (!drawer) return;
     stack = ['root'];
     paintLayers();
     drawer.hidden = false;
-    document.documentElement.classList.add('nav-lock');
-    document.body.classList.add('nav-lock');
+    lockPage();
     if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
     var closeBtn = drawer.querySelector('[data-layer-close]');
     if (closeBtn) closeBtn.focus();
@@ -122,8 +152,7 @@
   function closeDrawer() {
     if (!drawer || drawer.hidden) return;
     drawer.hidden = true;
-    document.documentElement.classList.remove('nav-lock');
-    document.body.classList.remove('nav-lock');
+    unlockPage();
     stack = ['root'];
     paintLayers();
     if (openBtn) {
