@@ -284,7 +284,9 @@ footer { background: #0F172A; color: #94A3B8; padding: 56px 0 28px; font-size: 1
   .phone-pill { display: none; }
 }
 .showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.showcase-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.showcase-grid.two,
+.showcase-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.showcase-grid:has(> :only-child) { grid-template-columns: minmax(0, 560px); }
 .showcase-card { margin: 0; background: #fff; border: 1px solid var(--card-border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); }
 .showcase-card img { display: block; width: 100%; height: auto; background: #E8EEF8; }
 .showcase-card img[src*="/assets/proof/"] { height: 440px; object-fit: cover; object-position: top center; }

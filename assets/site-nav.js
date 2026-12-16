@@ -75,6 +75,7 @@
     }
     pill.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape') return;
+      skipHoverClick = false;
       var open = pill.querySelector('.nav-pill__btn[aria-expanded="true"]');
       closePanels();
       if (open) open.focus();
@@ -128,14 +129,27 @@
     document.documentElement.classList.add('nav-lock');
   }
 
-  function unlockPage() {
+  function unlockPage(nextTop) {
+    var html = document.documentElement;
+    var previous = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
     document.body.style.position = '';
     document.body.style.top = '';
     document.body.style.left = '';
     document.body.style.right = '';
     document.body.style.width = '';
-    document.documentElement.classList.remove('nav-lock');
-    window.scrollTo(0, lockY);
+    html.classList.remove('nav-lock');
+    window.scrollTo(0, typeof nextTop === 'number' ? nextTop : lockY);
+    html.style.scrollBehavior = previous;
+  }
+
+  function hashOnThisPage(href) {
+    if (!href) return '';
+    if (href.charAt(0) === '#') return href;
+    var path = location.pathname;
+    var onHome = path === '/' || path === '/index.html';
+    if (onHome && href.indexOf('/#') === 0) return href.slice(1);
+    return '';
   }
 
   function openDrawer() {
@@ -149,10 +163,10 @@
     if (closeBtn) closeBtn.focus();
   }
 
-  function closeDrawer() {
+  function closeDrawer(nextTop) {
     if (!drawer || drawer.hidden) return;
     drawer.hidden = true;
-    unlockPage();
+    unlockPage(nextTop);
     stack = ['root'];
     paintLayers();
     if (openBtn) {
@@ -188,7 +202,20 @@
         if (backTo) backTo.focus();
         return;
       }
-      if (event.target.closest('a')) closeDrawer();
+      var link = event.target.closest('a');
+      if (link) {
+        var hash = hashOnThisPage(link.getAttribute('href'));
+        if (hash.length > 1) {
+          event.preventDefault();
+          var target = document.querySelector(hash);
+          var nextTop = lockY;
+          if (target) nextTop = lockY + target.getBoundingClientRect().top;
+          closeDrawer(nextTop);
+          if (history.pushState) history.pushState(null, '', hash);
+          return;
+        }
+        closeDrawer();
+      }
     });
     document.addEventListener('keydown', function (event) {
       if (drawer.hidden) {
