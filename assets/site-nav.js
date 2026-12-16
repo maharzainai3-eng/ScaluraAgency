@@ -46,16 +46,23 @@
     pill.addEventListener('click', function (event) {
       var btn = event.target.closest('.nav-pill__btn');
       if (!btn || !pill.contains(btn)) return;
-      if (btn.getAttribute('aria-expanded') === 'true') closePanels();
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      if (open && event.pointerType === 'mouse') return;
+      if (open) closePanels();
       else openPanel(btn);
     });
     var items = pill.querySelectorAll('.nav-pill__item');
     for (var n = 0; n < items.length; n++) {
-      items[n].addEventListener('mouseenter', function () {
+      items[n].addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'touch') return;
         var btn = this.querySelector('.nav-pill__btn');
         if (btn) openPanel(btn);
       });
-      items[n].addEventListener('mouseleave', closePanels);
+      items[n].addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'touch') return;
+        if (this.contains(document.activeElement)) return;
+        closePanels();
+      });
     }
     pill.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape') return;
@@ -105,6 +112,7 @@
     stack = ['root'];
     paintLayers();
     drawer.hidden = false;
+    document.documentElement.classList.add('nav-lock');
     document.body.classList.add('nav-lock');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
     var closeBtn = drawer.querySelector('[data-layer-close]');
@@ -114,6 +122,7 @@
   function closeDrawer() {
     if (!drawer || drawer.hidden) return;
     drawer.hidden = true;
+    document.documentElement.classList.remove('nav-lock');
     document.body.classList.remove('nav-lock');
     stack = ['root'];
     paintLayers();
@@ -160,8 +169,10 @@
       if (event.key === 'Escape') {
         event.preventDefault();
         if (stack.length > 1) {
-          stack.pop();
+          var leaving = stack.pop();
           paintLayers();
+          var backTo = drawer.querySelector('[data-layer-open="' + leaving + '"]');
+          if (backTo) backTo.focus();
         } else closeDrawer();
         return;
       }

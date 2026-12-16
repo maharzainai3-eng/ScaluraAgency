@@ -239,6 +239,11 @@
   font-weight: 700;
   cursor: pointer;
 }
+.layer-drawer__list a {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
 .layer-drawer__list a:hover,
 .layer-drawer__list button:hover,
 .layer-drawer__list a:focus-visible,
@@ -263,7 +268,8 @@
   font-weight: 800;
   font-size: 16px;
 }
-body.nav-lock { overflow: hidden; }
+html.nav-lock,
+body.nav-lock { overflow: hidden; height: 100%; }
 
 .offer-pair {
   display: grid;
