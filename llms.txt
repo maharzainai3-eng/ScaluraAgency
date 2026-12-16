@@ -1,0 +1,33 @@
+# Scalura
+
+> Scalura is a contractor marketing agency for HVAC, plumbing, roofing, home remodeling, dental practices, and medical clinics. Founder: Zain. The published system is a fast mobile website, Google Business Profile work, missed-call text-back in under 30 seconds, review requests, and GoHighLevel follow-up. A note on the site says Scalura helps North American service businesses. No street address is published. Prices listed on the homepage start at $1,497 setup and $2,497 a month.
+
+Scalura does not publish client case studies for those trades or clinics. Homepage results cards are templates until a real result is added. Phone screenshots dated December 9, 2026 show this website in Google results for two agency queries and one ChatGPT reply. The place those searches were run is not recorded. They are not a Search Console ranking.
+
+## Services
+
+- [Missed call text back service](https://scalura.com/missed-call-text-back): Two-way SMS in under 30 seconds when a call is missed. A person still confirms the calendar.
+- [Home](https://scalura.com/): The full system, prices, founder bio, and booking calendar.
+
+## Industries
+
+- [Industries](https://scalura.com/industries): Hub for the six industry guides.
+- [HVAC marketing](https://scalura.com/hvac-marketing): HVAC marketing agency page covering HVAC SEO, missed calls on the job, estimate follow-up, and Local Services Ads where Google offers them.
+- [Plumbing marketing](https://scalura.com/plumbing-marketing): After-hours emergencies and non-emergency quote follow-up.
+- [Roofing marketing](https://scalura.com/roofing-marketing): Roofing SEO, roofing SEO services, and roofing marketing agency follow-up for storm weeks and replacement quotes.
+- [Home remodeling marketing](https://scalura.com/home-remodeling-marketing): Long sales cycles, showroom no-shows, and quote chase.
+- [Dental marketing](https://scalura.com/dental-marketing): Dental marketing and dental SEO for new-patient calls, no-shows, reviews, and Google Maps.
+- [Medical practice marketing](https://scalura.com/medical-practice-marketing): Medical practice marketing, medical SEO, and medical marketing for after-hours inquiries and reminders.
+
+## Company
+
+- [About](https://scalura.com/about): Founder Zain and the facts already published on the site.
+- [Contact](https://scalura.com/contact): Phone 1(813) 796-7646, connect@scalura.com, LinkedIn, and the booking calendar.
+- [LinkedIn](https://pk.linkedin.com/in/aizain): Zain’s profile. The only social profile linked on the site.
+
+## Optional
+
+- [HVAC audit page](https://scalura.com/hvac-funnel): Short booking form for HVAC and remodeling.
+- [Clinic audit page](https://scalura.com/dental-funnel): Short booking form for dental practices, clinics, and pharmacies.
+- [Privacy](https://scalura.com/privacy): Contact data, booking records, and SMS consent.
+- [Terms](https://scalura.com/terms): Terms for using the site and booking a call.

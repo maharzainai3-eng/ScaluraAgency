@@ -1,4 +1,35 @@
+# All crawlers may read the public site, including AI answer engines.
+# Do not add Disallow rules for GPTBot, Google-Extended, PerplexityBot,
+# ClaudeBot, Applebot-Extended, or other AI crawlers.
+
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://scalura.com/sitemap.xml
