@@ -61,6 +61,17 @@
       ],
       "founder": {
         "@id": "https://scalura.com/#zain"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "North America"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-813-796-7646",
+        "email": "connect@scalura.com",
+        "contactType": "customer support",
+        "url": "https://scalura.com/contact"
       }
     },
     {
@@ -68,7 +79,7 @@
       "@id": "https://scalura.com/#zain",
       "name": "Zain",
       "jobTitle": "Founder",
-      "url": "https://scalura.com/#about",
+      "url": "https://scalura.com/about",
       "sameAs": [
         "https://pk.linkedin.com/in/aizain"
       ],
@@ -98,7 +109,53 @@
         "@id": "https://scalura.com/#organization"
       },
       "primaryImageOfPage": "https://scalura.com/og-image.png"
-    }
+    },
+  {
+    "@type": "FAQPage",
+    "@id": "https://scalura.com/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What kind of marketing agency is Scalura?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Scalura is an agency for HVAC, plumbing, roofing, home remodeling, dental practices, and medical clinics. The published system is a fast mobile page, Google Business Profile work, missed-call text-back in under 30 seconds, review requests, and a GoHighLevel pipeline. SEO is not sold as a standalone task."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who founded Scalura?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Zain is the founder. The about section describes earlier work as an automation engineer and technical SEO specialist, including GoHighLevel systems for healthcare clinics in Canada, SEO for an advisory firm in Dubai, and CRM work tied to the UAE, Canada, India, and Pakistan. No staff directory is published."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you contact Scalura?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Call 1(813) 796-7646, email connect@scalura.com, or book the 30-minute calendar on this page. The contact page lists the same phone, email, and calendar. Zain’s LinkedIn profile is linked from the about section. No street address is published. Use any of those. A staff directory is not published."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a Scalura system cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The homepage lists a foundation install from $1,497 setup, a growth plan from $2,497 a month with no long-term lock-in, and a custom quote for multi-location work. Clients own the domain, the site, and the list. The page also says Scalura takes 3 new onboarding slots a month."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the December 2026 screenshots mean Scalura ranks number one?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. They are phone screenshots from December 9, 2026, for the queries hvac marketing agency and dental marketing agency, plus one ChatGPT reply. The place the phone was in was not recorded. Results vary by location and device. They are not a Search Console report and not a client’s ranking."
+        }
+      }
+    ]
+  }
   ]
 }
   </script>
@@ -345,9 +402,22 @@
     .hero-content h1 {
       font-size: 54px;
       font-weight: 800;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       letter-spacing: -0.5px;
     }
+    .hero-keyword {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 18px;
+      line-height: 1.45;
+      max-width: 36em;
+    }
+    .home-faq { max-width: 760px; margin: 0 auto; }
+    .home-faq .faq-item { border-top: 1px solid var(--card-border); padding: 16px 0; }
+    .home-faq .faq-item:last-child { border-bottom: 1px solid var(--card-border); }
+    .home-faq h3 { font-size: 18px; margin-bottom: 8px; }
+    .home-faq p { color: #334155; font-size: 16px; margin: 0; }
     .hero-content h1 span {
       background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
       -webkit-background-clip: text;
@@ -2009,9 +2079,9 @@
           <li><a href="#mechanism">How It Works</a></li>
           <li><a href="#services">The System</a></li>
           <li><a href="#tiers">Offer Tiers</a></li>
-          <li><a href="#about">About</a></li>
           <li><a href="/industries">Industries</a></li>
-          <li><a href="#results">Results</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
         <div class="nav-cta">
           <a href="tel:18137967646" class="phone-pill">
@@ -2043,9 +2113,12 @@
       <li><a href="#mechanism">How It Works</a></li>
       <li><a href="#services">The System</a></li>
       <li><a href="#tiers">Offer Tiers &amp; Pricing</a></li>
-      <li><a href="#about">About the Founder</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
       <li><a href="#results">Results</a></li>
       <li><a href="/industries">Industries</a></li>
+      <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
+      <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
       <li><a href="/hvac-marketing">HVAC</a></li>
       <li><a href="/plumbing-marketing">Plumbing</a></li>
       <li><a href="/roofing-marketing">Roofing</a></li>
@@ -2067,6 +2140,7 @@
       <div class="hero-content">
         <span class="eyebrow">HVAC · Contractors · Medical Practices</span>
         <h1>Stop Losing $3,000 Jobs to Voicemail. <span>Automated Response in 30 Seconds.</span></h1>
+        <p class="hero-keyword">A contractor marketing agency for HVAC, plumbing, roofing, remodeling, dental, and medical practices.</p>
         <p class="hero-description">
           We set up the full lead-capture and follow-up system for <strong>HVAC, contractors, and medical practices</strong> — a fast website, <strong>instant missed-call text-back</strong>, <strong>top Google Maps ranking</strong>, and automated review collection. <strong>Everything connected. Nothing falling through the cracks.</strong>
         </p>
@@ -2350,7 +2424,7 @@
             <span class="service-step-num">02</span>
           </div>
           <h3>30-Second Missed-Call Text-Back</h3>
-          <p>When your crew is on a job or front desk is busy, our system texts back in <strong>under 30 seconds</strong>, qualifies the need, and books the call automatically.</p>
+          <p>When your crew is on a job or front desk is busy, our system texts back in <strong>under 30 seconds</strong>, qualifies the need, and books the call automatically. <a href="/missed-call-text-back">How missed-call text-back works</a>.</p>
           <div class="service-metric-tag"><span class="service-metric-dot"></span> Speed: <strong>&lt;30s Reply · Zero Lost Leads</strong></div>
         </div>
 
@@ -2376,7 +2450,7 @@
             <span class="service-step-num">04</span>
           </div>
           <h3>Local Services Ads (Google Guaranteed)</h3>
-          <p>Complete LSA onboarding, bid tuning, and tight negative filters so your budget buys <strong>verified phone calls</strong> — not junk clicks.</p>
+          <p>Complete LSA onboarding, bid tuning, and tight negative filters so your budget buys <strong>verified phone calls</strong> — not junk clicks. <a href="/hvac-marketing#local-services-ads">HVAC Local Services Ads and Google Ads</a>.</p>
           <div class="service-metric-tag"><span class="service-metric-dot"></span> Tracked: <strong>Cost Per Qualified Booked Job</strong></div>
         </div>
 
@@ -2415,7 +2489,7 @@
       <div class="section-header">
         <span class="eyebrow">Industries</span>
         <h2>Built for the <strong>Trades and Practices</strong> You Run</h2>
-        <p>Each guide covers the missed calls, seasonality, reviews, and Map Pack issues for that business, and how the same system is configured for it. <a href="/industries">See all industries</a>.</p>
+        <p>Each guide covers the missed calls, seasonality, reviews, and Map Pack issues for that business, and how the same system is configured for it. <a href="/industries">See all industries</a>. Shared follow-up is on <a href="/missed-call-text-back">missed-call text-back</a>. HVAC ad management is on <a href="/hvac-marketing#local-services-ads">HVAC Google Ads and Local Services Ads</a>.</p>
       </div>
       <div class="services-grid">
         <a class="service-card industry-card" href="/hvac-marketing"><h3>HVAC marketing</h3><p>SEO for HVAC contractors, missed-call text-back while the crew is on a job, and estimate follow-up.</p></a>
@@ -2647,6 +2721,7 @@
           <p>
             <strong>That's the exact system Scalura installs.</strong> I build it. I maintain it. And I report to you on <strong>booked jobs</strong> — not clicks, impressions, or "engagement."
           </p>
+          <p><a href="/about">About Scalura and Zain</a></p>
 
           <div class="about-projects-strip">
             <div class="about-projects-label">International Track Record Highlight · Dubai, UAE</div>
@@ -2817,33 +2892,33 @@
 }
 </style>
 <div class="pageone__head">
-  <h2 class="pageone__title" id="real-results-title">Scalura on page one</h2>
-  <p class="pageone__lead">Real screenshots from a phone, Dec 9, 2026.</p>
+  <h2 class="pageone__title" id="real-results-title">Phone screenshots, December 9, 2026</h2>
+  <p class="pageone__lead">One phone on December 9, 2026. The place these searches were run is not recorded.</p>
 </div>
 <div class="pageone__row">
   <figure class="pageone__item">
-    <span class="pageone__pill pageone__pill--navy">#1 on Google: HVAC Marketing Agency</span>
+    <span class="pageone__pill pageone__pill--navy">Phone search: HVAC marketing agency</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/google-hvac-page-one.webp" srcset="assets/proof/google-hvac-page-one-1x.webp 540w, assets/proof/google-hvac-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" width="1080" height="936" loading="lazy" decoding="async">
+      <img src="assets/proof/google-hvac-page-one.webp" srcset="assets/proof/google-hvac-page-one-1x.webp 540w, assets/proof/google-hvac-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of Google results for hvac marketing agency, with scalura.com first in this result" width="1080" height="936" loading="lazy" decoding="async">
     </div></div>
-    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
+    <figcaption class="pageone__cap">Google results for “hvac marketing agency” on one phone, December 9, 2026. Where the phone was is not recorded. Results vary by location and device.</figcaption>
   </figure>
   <figure class="pageone__item">
-    <span class="pageone__pill pageone__pill--amber">#1 on Google: Dental Marketing Agency</span>
+    <span class="pageone__pill pageone__pill--amber">Phone search: dental marketing agency</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/google-dental-page-one.webp" srcset="assets/proof/google-dental-page-one-1x.webp 540w, assets/proof/google-dental-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" width="1080" height="912" loading="lazy" decoding="async">
+      <img src="assets/proof/google-dental-page-one.webp" srcset="assets/proof/google-dental-page-one-1x.webp 540w, assets/proof/google-dental-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of Google results for dental marketing agency, with scalura.com first in this result" width="1080" height="912" loading="lazy" decoding="async">
     </div></div>
-    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
+    <figcaption class="pageone__cap">Google results for “dental marketing agency” on one phone, December 9, 2026. Where the phone was is not recorded. Results vary by location and device.</figcaption>
   </figure>
   <figure class="pageone__item">
-    <span class="pageone__pill pageone__pill--navy">Featured in ChatGPT</span>
+    <span class="pageone__pill pageone__pill--navy">One ChatGPT reply</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/chatgpt-scalura-services.webp" srcset="assets/proof/chatgpt-scalura-services-1x.webp 540w, assets/proof/chatgpt-scalura-services.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot of a ChatGPT reply describing Scalura from its website" width="1080" height="1024" loading="lazy" decoding="async">
+      <img src="assets/proof/chatgpt-scalura-services.webp" srcset="assets/proof/chatgpt-scalura-services-1x.webp 540w, assets/proof/chatgpt-scalura-services.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of one ChatGPT reply describing Scalura from its website" width="1080" height="1024" loading="lazy" decoding="async">
     </div></div>
-    <figcaption class="pageone__cap">Real phone screenshot, Dec 9, 2026</figcaption>
+    <figcaption class="pageone__cap">One ChatGPT reply on a phone, December 9, 2026, describing Scalura from its website. A single reply is not a standing placement.</figcaption>
   </figure>
 </div>
-<p class="pageone__note">Search results can vary by location and device.</p>
+<p class="pageone__note">Search results vary by location and device. These screenshots are not a Search Console ranking.</p>
 <script>
 (function(){
   var items=document.querySelectorAll('#real-results .pageone__item');
@@ -3041,6 +3116,22 @@
     </div>
   </section>
 
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Questions</span>
+          <h2>Questions owners ask before they book</h2>
+        </div>
+        <div class="home-faq">
+          <div class="faq-item"><h3>What kind of marketing agency is Scalura?</h3><p>Scalura is an agency for HVAC, plumbing, roofing, home remodeling, dental practices, and medical clinics. The published system is a fast mobile page, Google Business Profile work, missed-call text-back in under 30 seconds, review requests, and a GoHighLevel pipeline. SEO is not sold as a standalone task.</p></div>
+          <div class="faq-item"><h3>Who founded Scalura?</h3><p>Zain is the founder. The about section describes earlier work as an automation engineer and technical SEO specialist, including GoHighLevel systems for healthcare clinics in Canada, SEO for an advisory firm in Dubai, and CRM work tied to the UAE, Canada, India, and Pakistan. No staff directory is published.</p></div>
+          <div class="faq-item"><h3>How do you contact Scalura?</h3><p>Call 1(813) 796-7646, email connect@scalura.com, or book the 30-minute calendar on this page. The contact page lists the same phone, email, and calendar. Zain’s LinkedIn profile is linked from the about section. No street address is published. Use any of those. A staff directory is not published.</p></div>
+          <div class="faq-item"><h3>What does a Scalura system cost?</h3><p>The homepage lists a foundation install from $1,497 setup, a growth plan from $2,497 a month with no long-term lock-in, and a custom quote for multi-location work. Clients own the domain, the site, and the list. The page also says Scalura takes 3 new onboarding slots a month.</p></div>
+          <div class="faq-item"><h3>Do the December 2026 screenshots mean Scalura ranks number one?</h3><p>No. They are phone screenshots from December 9, 2026, for the queries hvac marketing agency and dental marketing agency, plus one ChatGPT reply. The place the phone was in was not recorded. Results vary by location and device. They are not a Search Console report and not a client’s ranking.</p></div>
+        </div>
+      </div>
+    </section>
+
   <!-- SECTION 9: NATIVE STRATEGY CALL SCHEDULER (BAMFAM) -->
   <section class="section" id="book" style="background-color: #FFFFFF; padding-top: 20px;">
     <div class="container">
@@ -3133,9 +3224,9 @@
           <p class="footer-heading">Core Solutions</p>
           <ul>
             <li><a href="#services">High-Speed Websites</a></li>
-            <li><a href="#mechanism">Missed-Call AI Text-Back</a></li>
+            <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
             <li><a href="#services">Google Business Profile (GBP)</a></li>
-            <li><a href="#services">Local Service Ads (LSAs)</a></li>
+            <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads and LSAs</a></li>
             <li><a href="#services">GoHighLevel CRM Workflows</a></li>
           </ul>
         </div>
@@ -3143,7 +3234,8 @@
         <div class="footer-col">
           <p class="footer-heading">Company</p>
           <ul>
-            <li><a href="#about">About the founder</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
             <li><a href="#results">Results</a></li>
             <li><a href="/hvac-funnel">HVAC audit page</a></li>
             <li><a href="/dental-funnel">Clinic audit page</a></li>
