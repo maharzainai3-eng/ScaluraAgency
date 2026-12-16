@@ -209,7 +209,15 @@
           event.preventDefault();
           var target = document.querySelector(hash);
           var nextTop = lockY;
-          if (target) nextTop = lockY + target.getBoundingClientRect().top;
+          if (target) {
+            nextTop = 0;
+            var node = target;
+            while (node) {
+              nextTop += node.offsetTop || 0;
+              node = node.offsetParent;
+            }
+            nextTop = Math.max(0, nextTop - 88);
+          }
           closeDrawer(nextTop);
           if (history.pushState) history.pushState(null, '', hash);
           return;
