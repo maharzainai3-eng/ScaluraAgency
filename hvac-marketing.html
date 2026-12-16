@@ -251,23 +251,22 @@
   ]
 }
   </script>
+<link rel="stylesheet" href="/assets/site-nav.css?v=1">
 </head>
 <body>
-<header>
+<header class="site-header">
     <a href="tel:18137967646" class="mobile-call-topbar">Tap to Call Direct: <span>1(813) 796-7646</span></a>
     <div class="header-main-bar">
       <div class="container nav-wrapper">
         <a href="/" class="brand-logo">
           <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475">
-          <span class="logo-text-block">
-            <span class="logo-title">SCALURA</span>
-            <span class="logo-sub">Growth Systems</span>
-          </span>
+          <span class="logo-text-block"><span class="logo-title">SCALURA</span><span class="logo-sub">Growth Systems</span></span>
         </a>
         <ul class="nav-links">
           <li><a href="/#mechanism">How It Works</a></li>
           <li><a href="/#services">The System</a></li>
-          <li><a href="/#tiers">Offer Tiers</a></li>
+          <li><a href="/ai-voice-agent">AI Voice</a></li>
+          <li><a href="/ai-chatbot">AI Chat</a></li>
           <li><a href="/industries">Industries</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
@@ -275,44 +274,83 @@
         <div class="nav-cta">
           <a href="tel:18137967646" class="phone-pill">1(813) 796-7646</a>
           <a href="/#book" class="btn btn-primary">Book Call</a>
-          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
         </div>
       </div>
     </div>
   </header>
-  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
-    <div class="drawer-top">
-      <a href="/" class="brand-logo">
-        <img src="/assets/logo_icon.png" alt="" width="287" height="475">
-        <span class="logo-text-block"><span class="logo-title" style="color:#fff;">SCALURA</span><span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span></span>
-      </a>
-      <button type="button" class="drawer-close-btn" id="closeNavDrawer" aria-label="Close menu">&times;</button>
+  <nav class="nav-pill" id="navPill" aria-label="On this site" hidden>
+    <a class="nav-pill__logo" href="/"><img src="/assets/logo_icon.png" alt="" width="40" height="40"><span class="nav-pill__word">SCALURA</span></a>
+    <span class="nav-pill__hint">Menu</span>
+    <div class="nav-pill__grow"><div class="nav-pill__grow-inner">
+      <div class="nav-pill__item">
+        <button type="button" class="nav-pill__btn" aria-expanded="false" aria-controls="pill-industries">Industries</button>
+        <div class="nav-pill__panel" id="pill-industries" hidden><div class="nav-pill__panel-card"><a href="/hvac-marketing">HVAC<span>AI receptionist for HVAC calls</span></a>
+<a href="/plumbing-marketing">Plumbing<span>After-hours emergencies and slower quotes</span></a>
+<a href="/roofing-marketing">Roofing<span>Storm leaks and replacement estimates</span></a>
+<a href="/home-remodeling-marketing">Remodeling<span>Consults and long quotes</span></a>
+<a href="/dental-marketing">Dental<span>AI receptionist for dental offices</span></a>
+<a href="/medical-practice-marketing">Medical clinics<span>After-hours appointment requests</span></a>
+<a href="/industries">All industries<span>The six guides in one place</span></a></div></div>
+      </div>
+      <div class="nav-pill__item">
+        <button type="button" class="nav-pill__btn" aria-expanded="false" aria-controls="pill-services">Services</button>
+        <div class="nav-pill__panel" id="pill-services" hidden><div class="nav-pill__panel-card"><a href="/ai-voice-agent">AI Voice Agent<span>24/7 AI receptionist for calls</span></a>
+<a href="/ai-chatbot">AI Chatbot<span>Website, SMS, and social chat</span></a>
+<a href="/missed-call-text-back">Missed-call text-back<span>Two-way SMS when a call is missed</span></a>
+<a href="/#services">The full system<span>Website, Google, and follow-up</span></a></div></div>
+      </div>
+      <a class="nav-pill__link" href="/#results">Results</a>
+      <a class="btn btn-primary nav-pill__cta" href="/#book">$500 audit</a>
+    </div></div>
+  </nav>
+  <div class="layer-drawer" id="mobileNavDrawer" hidden>
+    <div class="layer-drawer__viewport">
+      <section class="layer-drawer__layer is-current" data-layer="root" aria-label="Menu">
+        <div class="layer-drawer__top">
+          <a href="/" class="brand-logo"><img src="/assets/logo_icon.png" alt="" width="287" height="475"><span class="logo-text-block"><span class="logo-title">SCALURA</span><span class="logo-sub">Growth Systems</span></span></a>
+          <button type="button" class="layer-drawer__close" data-layer-close>Close</button>
+        </div>
+        <ul class="layer-drawer__list">
+          <li><button type="button" data-layer-open="industries" aria-expanded="false" aria-controls="layer-industries">Industries <span aria-hidden="true">›</span></button></li>
+          <li><button type="button" data-layer-open="services" aria-expanded="false" aria-controls="layer-services">Services <span aria-hidden="true">›</span></button></li>
+          <li><a href="/#results">Results</a></li>
+          <li><a href="/#mechanism">How it works</a></li>
+          <li><a href="/#tiers">Offer tiers</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/#book">Book the $500 audit</a></li>
+        </ul>
+      </section>
+      <section class="layer-drawer__layer" data-layer="industries" id="layer-industries" aria-label="Industries">
+        <div class="layer-drawer__top">
+          <button type="button" class="layer-drawer__back" data-layer-back>Back</button>
+          <button type="button" class="layer-drawer__close" data-layer-close>Close</button>
+        </div>
+        <ul class="layer-drawer__list"><li><a href="/hvac-marketing">HVAC<small>AI receptionist for HVAC calls</small></a></li>
+<li><a href="/plumbing-marketing">Plumbing<small>After-hours emergencies and slower quotes</small></a></li>
+<li><a href="/roofing-marketing">Roofing<small>Storm leaks and replacement estimates</small></a></li>
+<li><a href="/home-remodeling-marketing">Remodeling<small>Consults and long quotes</small></a></li>
+<li><a href="/dental-marketing">Dental<small>AI receptionist for dental offices</small></a></li>
+<li><a href="/medical-practice-marketing">Medical clinics<small>After-hours appointment requests</small></a></li>
+<li><a href="/industries">All industries<small>The six guides in one place</small></a></li></ul>
+      </section>
+      <section class="layer-drawer__layer" data-layer="services" id="layer-services" aria-label="Services">
+        <div class="layer-drawer__top">
+          <button type="button" class="layer-drawer__back" data-layer-back>Back</button>
+          <button type="button" class="layer-drawer__close" data-layer-close>Close</button>
+        </div>
+        <ul class="layer-drawer__list"><li><a href="/ai-voice-agent">AI Voice Agent<small>24/7 AI receptionist for calls</small></a></li>
+<li><a href="/ai-chatbot">AI Chatbot<small>Website, SMS, and social chat</small></a></li>
+<li><a href="/missed-call-text-back">Missed-call text-back<small>Two-way SMS when a call is missed</small></a></li>
+<li><a href="/#services">The full system<small>Website, Google, and follow-up</small></a></li></ul>
+      </section>
     </div>
-    <ul class="drawer-links">
-      <li><a href="/#mechanism">How It Works</a></li>
-      <li><a href="/#services">The System</a></li>
-      <li><a href="/#tiers">Offer Tiers &amp; Pricing</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
-      <li><a href="/industries">Industries</a></li>
-      <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
-      <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
-      <li><a href="/hvac-marketing">HVAC</a></li>
-      <li><a href="/plumbing-marketing">Plumbing</a></li>
-      <li><a href="/roofing-marketing">Roofing</a></li>
-      <li><a href="/home-remodeling-marketing">Home Remodeling</a></li>
-      <li><a href="/dental-marketing">Dental</a></li>
-      <li><a href="/medical-practice-marketing">Medical Clinics</a></li>
-      <li><a href="/hvac-funnel">HVAC audit page</a></li>
-      <li><a href="/dental-funnel">Clinic audit page</a></li>
-    </ul>
-    <div class="drawer-ctas">
-      <a href="/#book" class="btn btn-primary">Book a free lead audit</a>
-      <a href="tel:18137967646" class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.25);">Call 1(813) 796-7646</a>
-    </div>
+    <a class="layer-drawer__call" href="tel:18137967646">Call 1 (813) 796-7646</a>
   </div>
+
 
     <main id="main">
       <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/industries">Industries</a></li><li aria-current="page">HVAC marketing</li></ol></nav></div>
@@ -390,7 +428,14 @@
       </div>
     </section>
     
-      <section class="section" id="faq">
+      <section class="section">
+      <div class="container narrow">
+        <h2>AI receptionist for HVAC</h2>
+        <p>When the crew is on a roof or in an attic, an <a href="/ai-voice-agent">AI receptionist for HVAC</a> can answer, ask whether the home has no cooling or no heat, and offer an estimate time. The same setup is the <a href="/ai-voice-agent">AI voice agent for contractors</a>. An <a href="/ai-chatbot">AI chatbot</a> can take the same questions from the website after hours. A person still confirms the job.</p>
+        <!-- TODO: add a real booking example for this industry before citing a number -->
+      </div>
+    </section>
+    <section class="section" id="faq">
         <div class="container narrow">
           <h2>Questions people ask before they book</h2>
           <div class="faq-item"><h3>What does an HVAC marketing agency install here?</h3><p>A fast mobile page, a Google Business Profile rebuild, missed-call text-back in under 30 seconds, a post-job review text, and a GoHighLevel pipeline. The growth tier on the homepage adds Local Services Ads where Google offers them, city pages for the territory you actually serve, quote chase, and call recording. Scalura does not sell SEO as a standalone task.</p></div>
@@ -445,6 +490,8 @@
           <p class="footer-heading">The system</p>
           <ul>
             <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
+            <li><a href="/ai-voice-agent">AI Voice Agent</a></li>
+            <li><a href="/ai-chatbot">AI Chatbot</a></li>
             <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
             <li><a href="/#services">Websites and follow-up</a></li>
             <li><a href="/#tiers">Pricing</a></li>
@@ -477,24 +524,7 @@
     <a href="tel:18137967646" style="background:#1A3C8F;color:#fff;">Call Now</a>
     <a href="/#book" style="background:#F6A623;color:#1A202C;">Book a Call</a>
   </div>
-<script>
-    (function () {
-      var openBtn = document.getElementById('openNavDrawer');
-      var closeBtn = document.getElementById('closeNavDrawer');
-      var drawer = document.getElementById('mobileNavDrawer');
-      if (!openBtn || !closeBtn || !drawer) return;
-      openBtn.addEventListener('click', function () {
-        drawer.classList.add('is-open');
-        drawer.setAttribute('aria-hidden', 'false');
-      });
-      function closeDrawer() {
-        drawer.classList.remove('is-open');
-        drawer.setAttribute('aria-hidden', 'true');
-      }
-      closeBtn.addEventListener('click', closeDrawer);
-      drawer.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeDrawer); });
-    })();
-  </script>
+
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -505,5 +535,6 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
+<script src="/assets/site-nav.js?v=1" defer></script>
 </body>
 </html>
