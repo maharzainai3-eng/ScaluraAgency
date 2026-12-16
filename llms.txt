@@ -6,6 +6,11 @@ Scalura does not publish client case studies for those trades or clinics. Homepa
 
 ## Services
 
+- [AI receptionist](https://scalura.com/ai-receptionist): AI receptionist and voice agent for contractors and home services, including roofing. Served remotely in New York, Chicago, and Miami. No published price.
+- [AI receptionist for HVAC](https://scalura.com/ai-receptionist-for-hvac): 24/7 call answering for HVAC companies. No published price and no HIPAA claim.
+- [AI receptionist for dental offices](https://scalura.com/ai-receptionist-for-dental-offices): AI front desk for dental offices. Does not claim HIPAA compliance.
+- [AI receptionist for plumbers](https://scalura.com/ai-receptionist-for-plumbers): Answering service for plumbers. No published price.
+- [AI chatbot](https://scalura.com/ai-chatbot): Website chatbot for contractor, HVAC, plumber, and dental sites. No published price.
 - [Missed call text back service](https://scalura.com/missed-call-text-back): Two-way SMS in under 30 seconds when a call is missed. A person still confirms the calendar.
 - [Home](https://scalura.com/): The full system, prices, founder bio, and booking calendar.
 
