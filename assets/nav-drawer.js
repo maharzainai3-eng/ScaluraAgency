@@ -48,9 +48,21 @@
     }
   }
 
-  function focusHashTarget(href) {
-    if (!href || href.charAt(0) !== '#') return;
-    var target = document.getElementById(href.slice(1));
+  function samePageHash(href) {
+    if (!href) return '';
+    if (href.charAt(0) === '#') return href;
+    try {
+      var url = new URL(href, location.href);
+      if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
+        return url.hash;
+      }
+    } catch (err) {}
+    return '';
+  }
+
+  function focusHashTarget(hash) {
+    if (!hash || hash.charAt(0) !== '#') return;
+    var target = document.getElementById(hash.slice(1));
     if (!target) return;
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
@@ -75,9 +87,9 @@
   drawer.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       var href = link.getAttribute('href') || '';
-      var samePageHash = href.charAt(0) === '#';
-      setDrawer(false, !samePageHash);
-      if (samePageHash) focusHashTarget(href);
+      var hash = samePageHash(href);
+      setDrawer(false, !hash);
+      if (hash) focusHashTarget(hash);
     });
   });
 
