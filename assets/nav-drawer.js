@@ -10,6 +10,15 @@
   drawer.setAttribute('aria-modal', 'true');
   drawer.setAttribute('aria-label', 'Site menu');
 
+  function focusable() {
+    return Array.prototype.filter.call(
+      drawer.querySelectorAll('a[href], button:not([disabled])'),
+      function (el) {
+        return !el.closest('[inert]');
+      }
+    );
+  }
+
   function setGroup(btn, open) {
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -25,17 +34,26 @@
     });
   }
 
-  function setDrawer(open) {
+  function setDrawer(open, restoreFocus) {
     drawer.classList.toggle('is-open', open);
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.classList.toggle('nav-drawer-open', open);
     document.body.classList.toggle('nav-drawer-open', open);
     if (open) {
       closeBtn.focus();
     } else {
       closeGroups();
-      openBtn.focus();
+      if (restoreFocus !== false) openBtn.focus();
     }
+  }
+
+  function focusHashTarget(href) {
+    if (!href || href.charAt(0) !== '#') return;
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
   }
 
   openBtn.addEventListener('click', function () {
@@ -56,13 +74,29 @@
 
   drawer.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
-      setDrawer(false);
+      var href = link.getAttribute('href') || '';
+      setDrawer(false, false);
+      focusHashTarget(href);
     });
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+    if (!drawer.classList.contains('is-open')) return;
+    if (event.key === 'Escape') {
       setDrawer(false);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    var items = focusable();
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 })();

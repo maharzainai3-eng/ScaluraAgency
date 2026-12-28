@@ -150,6 +150,7 @@ header {
   overflow: hidden;
 }
 .mobile-nav-drawer.is-open { display: flex; }
+html.nav-drawer-open,
 body.nav-drawer-open { overflow: hidden; }
 .drawer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-shrink: 0; }
 .drawer-close-btn {
