@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/pages.css?v=2">
+  <link rel="stylesheet" href="/assets/pages.css?v=5">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -212,20 +212,35 @@
       <li><a href="/#mechanism">How It Works</a></li>
       <li><a href="/#services">The System</a></li>
       <li><a href="/#tiers">Offer Tiers &amp; Pricing</a></li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerServicesPanel">Services <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerServicesPanel">
+          <ul>
+          <li><a href="/ai-receptionist">AI Receptionist</a></li>
+          <li><a href="/ai-chatbot">AI Chatbot</a></li>
+          <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
+          <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+          <li><a href="/hvac-funnel">HVAC Audit</a></li>
+          <li><a href="/dental-funnel">Clinic Audit</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerIndustriesPanel">Industries <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerIndustriesPanel">
+          <ul>
+          <li><a href="/industries">All Industries</a></li>
+          <li><a href="/hvac-marketing">HVAC</a></li>
+          <li><a href="/plumbing-marketing">Plumbing</a></li>
+          <li><a href="/roofing-marketing">Roofing</a></li>
+          <li><a href="/home-remodeling-marketing">Home Remodeling</a></li>
+          <li><a href="/dental-marketing">Dental</a></li>
+          <li><a href="/medical-practice-marketing">Medical Clinics</a></li>
+          </ul>
+        </div>
+      </li>
       <li><a href="/about" aria-current="page">About</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li><a href="/industries">Industries</a></li>
-      <li><a href="/ai-receptionist">AI receptionist</a></li>
-            <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
-      <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
-      <li><a href="/hvac-marketing">HVAC</a></li>
-      <li><a href="/plumbing-marketing">Plumbing</a></li>
-      <li><a href="/roofing-marketing">Roofing</a></li>
-      <li><a href="/home-remodeling-marketing">Home Remodeling</a></li>
-      <li><a href="/dental-marketing">Dental</a></li>
-      <li><a href="/medical-practice-marketing">Medical Clinics</a></li>
-      <li><a href="/hvac-funnel">HVAC audit page</a></li>
-      <li><a href="/dental-funnel">Clinic audit page</a></li>
     </ul>
     <div class="drawer-ctas">
       <a href="/#book" class="btn btn-primary">Book a free lead audit</a>
@@ -351,24 +366,6 @@
     <a href="tel:18137967646" style="background:#1A3C8F;color:#fff;">Call Now</a>
     <a href="/#book" style="background:#F6A623;color:#1A202C;">Book a Call</a>
   </div>
-<script>
-    (function () {
-      var openBtn = document.getElementById('openNavDrawer');
-      var closeBtn = document.getElementById('closeNavDrawer');
-      var drawer = document.getElementById('mobileNavDrawer');
-      if (!openBtn || !closeBtn || !drawer) return;
-      openBtn.addEventListener('click', function () {
-        drawer.classList.add('is-open');
-        drawer.setAttribute('aria-hidden', 'false');
-      });
-      function closeDrawer() {
-        drawer.classList.remove('is-open');
-        drawer.setAttribute('aria-hidden', 'true');
-      }
-      closeBtn.addEventListener('click', closeDrawer);
-      drawer.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeDrawer); });
-    })();
-  </script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -379,5 +376,6 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
+  <script src="/assets/nav-drawer.js?v=4" defer></script>
 </body>
 </html>
