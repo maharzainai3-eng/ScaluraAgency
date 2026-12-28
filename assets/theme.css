@@ -429,6 +429,9 @@ html[data-theme="dark"] .founder-booking { background: #fff; }
 html[data-theme="dark"] .privacy-card p,
 html[data-theme="dark"] .card p,
 html[data-theme="dark"] .card li { color: #C9D4E5; }
+html[data-theme="dark"] .card a[style*="color: var(--link)"],
+html[data-theme="dark"] .card a[style*="color:#1A3C8F"],
+html[data-theme="dark"] .card a[style*="color: #1A3C8F"] { color: var(--link) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle:hover { transform: none; }
