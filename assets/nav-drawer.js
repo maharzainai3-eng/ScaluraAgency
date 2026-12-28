@@ -75,8 +75,9 @@
   drawer.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       var href = link.getAttribute('href') || '';
-      setDrawer(false, false);
-      focusHashTarget(href);
+      var samePageHash = href.charAt(0) === '#';
+      setDrawer(false, !samePageHash);
+      if (samePageHash) focusHashTarget(href);
     });
   });
 
