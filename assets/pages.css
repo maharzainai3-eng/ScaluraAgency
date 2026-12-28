@@ -23,7 +23,7 @@
 html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 96px; }
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg-page);
+  background-color: var(--bg-page);
   color: var(--text-dark);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
