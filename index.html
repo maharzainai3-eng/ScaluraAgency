@@ -1994,6 +1994,159 @@
       .footer-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; }
       .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
     }
+
+    .ask-section {
+      background: #F8FAFF;
+      padding: 72px 0 64px;
+    }
+    .ask-kicker {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #64748B;
+    }
+    .ask-section h2 {
+      margin: 0 auto 28px;
+      max-width: 16ch;
+      text-align: center;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      color: #0D2461;
+    }
+    .ask-bar {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 18px 14px;
+      border-radius: 28px;
+      border: 1px solid rgba(26, 60, 143, 0.12);
+      background: linear-gradient(120deg, #F8FAFF 0%, #FDE8C8 28%, #E7EEF9 62%, #F8FAFF 100%);
+      background-size: 220% 220%;
+      box-shadow: 0 16px 40px -24px rgba(13, 36, 97, 0.35);
+      animation: askShift 16s ease-in-out infinite;
+    }
+    .ask-bar-main {
+      flex: 1;
+      min-width: 0;
+      color: #0D2461;
+      text-decoration: none;
+    }
+    .ask-typed {
+      display: block;
+      min-height: 3.1em;
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 600;
+      line-height: 1.35;
+      color: #0D2461;
+    }
+    .ask-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 2px;
+      background: #1A3C8F;
+      vertical-align: -2px;
+      animation: askBlink 1s step-end infinite;
+    }
+    .ask-tools {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      color: #94A3B8;
+    }
+    .ask-tools svg { width: 16px; height: 16px; display: block; }
+    .ask-go {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: #1A3C8F;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .ask-go:hover { background: #0D2461; }
+    .ask-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .ask-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .ask-card {
+      display: block;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 16px 14px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 10px 24px -18px rgba(13, 36, 97, 0.45);
+    }
+    .ask-card strong {
+      display: block;
+      margin: 10px 0 4px;
+      font-size: 15px;
+      color: #0D2461;
+    }
+    .ask-card span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #64748B;
+    }
+    .ask-orb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F6A623, #1A3C8F 70%);
+      animation: askOrb 7s ease-in-out infinite;
+    }
+    .ask-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .ask-reveal.is-in { opacity: 1; transform: none; }
+    @keyframes askShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes askBlink { 50% { opacity: 0; } }
+    @keyframes askOrb {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @media (max-width: 980px) {
+      .ask-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .ask-section { padding: 48px 0 40px; }
+      .ask-bar { border-radius: 22px; padding: 16px 14px 12px; }
+      .ask-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ask-bar, .ask-caret, .ask-orb { animation: none; }
+      .ask-reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
   <!-- Vercel Web Analytics -->
   <script>
@@ -2719,6 +2872,92 @@
     </div>
   </section>
 
+  <section class="ask-section" id="results" aria-labelledby="ask-title">
+    <div class="container">
+      <p class="ask-kicker ask-reveal">Running a local service business?</p>
+      <h2 id="ask-title" class="ask-reveal">What would you like to fix first?</h2>
+      <div class="ask-bar ask-reveal">
+        <a class="ask-bar-main" href="/#book">
+          <span class="ask-sr">Questions local service businesses ask. Book a free strategy call.</span>
+          <span class="ask-typed" aria-hidden="true"><span id="askTyped">Why don't I show up on Google Maps?</span><span class="ask-caret"></span></span>
+          <span class="ask-tools" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+          </span>
+        </a>
+        <a class="ask-go" href="/#book" aria-label="Book a free strategy call">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="ask-grid">
+        <a class="ask-card ask-reveal" href="/hvac-marketing"><span class="ask-orb" aria-hidden="true"></span><strong>Local SEO</strong><span>Maps, service pages, and the searches that lead to a call.</span></a>
+        <a class="ask-card ask-reveal" href="/missed-call-text-back"><span class="ask-orb" aria-hidden="true"></span><strong>Missed-Call Text Back</strong><span>A text goes out when nobody can answer the phone.</span></a>
+        <a class="ask-card ask-reveal" href="/ai-receptionist"><span class="ask-orb" aria-hidden="true"></span><strong>AI Receptionist</strong><span>Answer calls and offer a time when the team is busy.</span></a>
+        <a class="ask-card ask-reveal" href="/ai-chatbot"><span class="ask-orb" aria-hidden="true"></span><strong>AI Chatbot</strong><span>Answer website questions and capture the inquiry.</span></a>
+        <a class="ask-card ask-reveal" href="/resources"><span class="ask-orb" aria-hidden="true"></span><strong>Industry playbooks</strong><span>Free PDF guides for six kinds of local business.</span></a>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var questions = [
+        "Why don't I show up on Google Maps?",
+        "How many calls am I missing after hours?",
+        "Can an AI receptionist book jobs at night?",
+        "Why are my Google Ads clicks not turning into calls?",
+        "How do I get more 5-star reviews?",
+        "Is my website losing me leads on mobile?"
+      ];
+      var typed = document.getElementById("askTyped");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var reveals = document.querySelectorAll(".ask-reveal");
+      function showAll() {
+        reveals.forEach(function (el) { el.classList.add("is-in"); });
+      }
+      if (reduce || !("IntersectionObserver" in window)) {
+        showAll();
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+      if (!typed || reduce) return;
+      var qi = 0, ci = 0, deleting = false;
+      function tick() {
+        var full = questions[qi];
+        if (!deleting) {
+          ci += 1;
+          typed.textContent = full.slice(0, ci);
+          if (ci === full.length) {
+            deleting = true;
+            setTimeout(tick, 1600);
+            return;
+          }
+          setTimeout(tick, 38);
+        } else {
+          ci -= 1;
+          typed.textContent = full.slice(0, ci);
+          if (ci === 0) {
+            deleting = false;
+            qi = (qi + 1) % questions.length;
+            setTimeout(tick, 280);
+            return;
+          }
+          setTimeout(tick, 22);
+        }
+      }
+      typed.textContent = "";
+      setTimeout(tick, 400);
+    })();
+  </script>
+
 <section class="pageone" id="real-results" aria-labelledby="real-results-title">
 <style>
 .pageone{background:#F4F7FB;padding:72px 24px 56px;color:#1A202C;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
@@ -3098,7 +3337,7 @@
             <li><a href="/blog">Blog</a></li>
             <li><a href="/about">About</a></li>
             <li><a href="/contact">Contact</a></li>
-            <li><a href="#real-results">Results</a></li>
+            <li><a href="#results">Results</a></li>
             <li><a href="/hvac-funnel">HVAC audit page</a></li>
             <li><a href="/dental-funnel">Clinic audit page</a></li>
             <li><a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">Founder LinkedIn</a></li>
