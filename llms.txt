@@ -2,7 +2,7 @@
 
 > Scalura is a contractor marketing agency for HVAC, plumbing, roofing, home remodeling, dental practices, and medical clinics. Founder: Zain. The published system is a fast mobile website, Google Business Profile work, missed-call text-back in under 30 seconds, review requests, and GoHighLevel follow-up. A note on the site says Scalura helps North American service businesses. No street address is published. Prices listed on the homepage start at $1,497 setup and $2,497 a month.
 
-Scalura does not publish client case studies for those trades or clinics. Homepage results cards are templates until a real result is added. Phone screenshots dated December 9, 2026 show this website in Google results for two agency queries and one ChatGPT reply. The place those searches were run is not recorded. They are not a Search Console ranking.
+Scalura does not publish client case studies for those trades or clinics. Phone screenshots dated December 9, 2026 show this website in Google results for two agency queries and one ChatGPT reply. The place those searches were run is not recorded. They are not a Search Console ranking.
 
 ## Services
 
@@ -30,6 +30,16 @@ Scalura does not publish client case studies for those trades or clinics. Homepa
 - [Roofing SEO guide](https://scalura.com/blog/roofing-seo-guide): Roofing SEO, roofing SEO services, and SEO for roofers, written for the owner.
 - [Missed call text back](https://scalura.com/blog/missed-call-text-back): Missed call text back for contractors, including how the text differs from an AI receptionist.
 - [Dental marketing ideas](https://scalura.com/blog/dental-marketing-ideas): Dental marketing ideas and strategies for a local practice. Does not claim HIPAA compliance.
+
+## Resources
+
+- [Resources](https://scalura.com/resources): Free marketing playbooks for service businesses. PDF downloads, no email gate.
+- [HVAC playbook](https://scalura.com/resources/hvac): The HVAC Lead Playbook.
+- [Plumbing playbook](https://scalura.com/resources/plumbing): The Plumbing Lead Playbook.
+- [Roofing playbook](https://scalura.com/resources/roofing): The Roofing Lead Playbook.
+- [Home remodeling playbook](https://scalura.com/resources/home-remodeling): The Home Remodeling Lead Playbook.
+- [Dental playbook](https://scalura.com/resources/dental): The Dental Practice Growth Playbook. Does not claim HIPAA compliance.
+- [Medical playbook](https://scalura.com/resources/medical): The Medical Practice Growth Playbook. Does not claim HIPAA compliance.
 
 ## Company
 
