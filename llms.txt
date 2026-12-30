@@ -31,6 +31,11 @@ Scalura does not publish client case studies for those trades or clinics. Phone 
 - [Missed call text back](https://scalura.com/blog/missed-call-text-back): Missed call text back for contractors, including how the text differs from an AI receptionist.
 - [Dental marketing ideas](https://scalura.com/blog/dental-marketing-ideas): Dental marketing ideas and strategies for a local practice. Does not claim HIPAA compliance.
 - [AI agents for HVAC companies](https://scalura.com/blog/ai-agents-for-hvac): Seven practical AI agent examples for HVAC companies, with demo screens.
+- [AI agents for dental practices](https://scalura.com/blog/ai-agents-for-dental): Administrative AI agent examples for dental practices. Does not claim HIPAA compliance. Draft for review.
+- [AI agents for plumbing businesses](https://scalura.com/blog/ai-agents-for-plumbing): AI agent examples for plumbing businesses, with demo screens. Draft for review.
+- [AI agents for roofing contractors](https://scalura.com/blog/ai-agents-for-roofing): AI agent examples for roofing contractors, with demo screens. Draft for review.
+- [AI agents for remodeling contractors](https://scalura.com/blog/ai-agents-for-home-remodeling): AI agent examples for remodeling contractors, with demo screens. Draft for review.
+- [AI agents for medical practices](https://scalura.com/blog/ai-agents-for-medical-practices): Administrative AI agent examples for medical practices. Does not claim HIPAA compliance. Draft for review.
 
 ## Resources
 

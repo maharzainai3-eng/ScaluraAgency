@@ -1,0 +1,717 @@
+<!-- DRAFT for preview PR. Not published. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents for Remodeling Contractors: 6 Examples | Scalura</title>
+  <meta name="description" content="Six AI automation examples for remodeling contractors, from lead qualification and consultation booking to long-cycle nurture, proposals and reviews.">
+  <link rel="canonical" href="https://scalura.com/blog/ai-agents-for-home-remodeling">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Scalura">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="AI Agents for Remodeling Contractors: 6 Examples | Scalura">
+  <meta property="og:description" content="Six AI automation examples for remodeling contractors, from lead qualification and consultation booking to long-cycle nurture, proposals and reviews.">
+  <meta property="og:url" content="https://scalura.com/blog/ai-agents-for-home-remodeling">
+  <meta property="og:image" content="https://scalura.com/assets/blog/ai-agents-for-home-remodeling/home-remodeling-ai-agents-overview.webp">
+  <meta property="og:image:alt" content="Diagram showing home remodeling calls, missed calls, website chats, forms and proposals flowing into a shared pipeline, then on to the estimator, designer, project manager and owner. Example demo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agents for Remodeling Contractors: 6 Examples | Scalura">
+  <meta name="twitter:description" content="Six AI automation examples for remodeling contractors, from lead qualification and consultation booking to long-cycle nurture, proposals and reviews.">
+  <meta name="twitter:image" content="https://scalura.com/assets/blog/ai-agents-for-home-remodeling/home-remodeling-ai-agents-overview.webp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=3">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1A3C8F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pages.css?v=8">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://scalura.com/#organization",
+      "name": "Scalura",
+      "alternateName": "Scalura Agency",
+      "url": "https://scalura.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://scalura.com/icon-512.png"
+      },
+      "image": "https://scalura.com/og-image.png",
+      "telephone": "+1-813-796-7646",
+      "email": "connect@scalura.com",
+      "sameAs": [
+        "https://pk.linkedin.com/in/aizain"
+      ],
+      "founder": {
+        "@id": "https://scalura.com/#zain"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "North America"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-813-796-7646",
+        "email": "connect@scalura.com",
+        "contactType": "customer support",
+        "url": "https://scalura.com/contact"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://scalura.com/#zain",
+      "name": "Zain",
+      "jobTitle": "Founder",
+      "url": "https://scalura.com/about",
+      "sameAs": [
+        "https://pk.linkedin.com/in/aizain"
+      ],
+      "worksFor": {
+        "@id": "https://scalura.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://scalura.com/#website",
+      "url": "https://scalura.com/",
+      "name": "Scalura",
+      "publisher": {
+        "@id": "https://scalura.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://scalura.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://scalura.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI agents for remodeling contractors"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#post",
+      "headline": "AI Agents for Remodeling Contractors: 6 Examples",
+      "description": "Six AI automation examples for remodeling contractors, from lead qualification and consultation booking to long-cycle nurture, proposals and reviews.",
+      "image": "https://scalura.com/assets/blog/ai-agents-for-home-remodeling/home-remodeling-ai-agents-overview.webp",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@id": "https://scalura.com/#zain"
+      },
+      "publisher": {
+        "@id": "https://scalura.com/#organization"
+      },
+      "mainEntityOfPage": "https://scalura.com/blog/ai-agents-for-home-remodeling",
+      "url": "https://scalura.com/blog/ai-agents-for-home-remodeling",
+      "isPartOf": {
+        "@id": "https://scalura.com/blog#blog"
+      },
+      "keywords": [
+        "ai automation for remodeling contractors",
+        "ai for remodeling contractors",
+        "ai agents for home remodelers",
+        "ai for home remodeling business",
+        "remodeling lead qualification",
+        "home remodeling follow-up automation"
+      ],
+      "video": [
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#video-01"
+        },
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#video-02"
+        },
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#video-03"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can remodeling contractors use AI to qualify leads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An AI qualification workflow replies immediately after a web form, ad lead or missed call, asks three or four plain questions—project type, location, target timeline and planning stage—and saves structured tags so your estimator knows what to expect before calling back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I ask homeowners about their budget in the first conversation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's optional and depends on your style. If you ask, keep it soft (\"Do you have a rough range in mind, or are you still exploring?\") and never auto-reject a lead based on their answer alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI prepare remodeling estimates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and I wouldn't let it try. Custom remodeling depends on site conditions, structure, finishes and local codes. Use AI to collect project details and keep proposal follow-up moving while your estimator prepares the actual quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should follow-up continue for a homeowner who is still planning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Match it to what the homeowner told you—for example, one helpful check-in every four to six weeks for someone planning six months ahead—always with clear opt-out rules and stopping the moment they book or decline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the system book phone and in-home consultations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can set rules so initial inquiries book a 15-minute phone or video discovery call first, or book an in-home walkthrough directly within your approved service areas and calendar windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will automated updates work with my project management software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on which project management or estimating software you already use. Before building anything, we check what connections your tools support so statuses stay accurate without double entry."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#video-01",
+      "name": "Demo: short remodeling web form arrives, agent asks three questions, and lead moves to Ready for Consultation",
+      "description": "A homeowner submits a brief bathroom remodel form, the agent asks three conversational intake questions, and the completed lead card moves to Ready for Consultation. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-home-remodeling/video-01-inquiry-qualification-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-home-remodeling/video-01-inquiry-qualification.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT10S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#video-02",
+      "name": "Demo: two remodeling website chat paths — one books a consultation and one requests later follow-up",
+      "description": "Split-screen website chat showing one ready homeowner booking an in-home consultation while an early-stage researcher asks to stay in touch later. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-home-remodeling/video-02-website-chat-paths-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-home-remodeling/video-02-website-chat-paths.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT10S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#video-03",
+      "name": "Demo: homeowner requests a countertop scope change, follow-ups pause, and estimator gets a summary task",
+      "description": "After a remodeling proposal check-in, the homeowner asks to adjust countertop scope; automated follow-up pauses immediately and the estimator receives a summary task. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-home-remodeling/video-03-proposal-follow-up-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-home-remodeling/video-03-proposal-follow-up.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT10S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://scalura.com/blog/ai-agents-for-home-remodeling#agents",
+      "name": "Six AI agent examples for remodeling contractors",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Remodeling inquiry qualification agent",
+          "url": "https://scalura.com/blog/ai-agents-for-home-remodeling#agent-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Website chat for project planning questions",
+          "url": "https://scalura.com/blog/ai-agents-for-home-remodeling#agent-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Missed-call and consultation booking agent",
+          "url": "https://scalura.com/blog/ai-agents-for-home-remodeling#agent-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Long-cycle nurture agent",
+          "url": "https://scalura.com/blog/ai-agents-for-home-remodeling#agent-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Proposal follow-up agent",
+          "url": "https://scalura.com/blog/ai-agents-for-home-remodeling#agent-5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Project completion review and referral workflow",
+          "url": "https://scalura.com/blog/ai-agents-for-home-remodeling#agent-6"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .toc { background: #F8FAFF; border: 1px solid #E1E7F3; border-left: 4px solid #F6A623; border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+    .toc-title { font-weight: 800; color: #0D2461; margin-bottom: 8px !important; }
+    .toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+    .toc li { margin-bottom: 6px; font-size: 15.5px; break-inside: avoid; }
+    .toc a { color: #1A3C8F; text-decoration: none; font-weight: 600; }
+    .toc a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .summary-table th { background: #0D2461; color: #fff; text-align: left; padding: 10px 12px; }
+    .summary-table td { border-bottom: 1px solid #E1E7F3; padding: 10px 12px; vertical-align: top; color: #334155; }
+    .summary-table tr:nth-child(even) td { background: #F8FAFF; }
+    .section h3[id^="agent-"] { font-size: 23px; color: #0D2461; margin: 34px 0 12px; }
+    .section ol, .section ul { margin: 0 0 16px; padding-left: 24px; }
+    .section li { margin-bottom: 7px; font-size: 16.5px; color: #334155; }
+    .demo-media { margin: 22px 0; }
+    .demo-media img, .demo-media video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #E1E7F3; background: #F8FAFF; }
+    .demo-media figcaption { font-size: 14px; color: #64748B; font-style: italic; margin-top: 8px; }
+    .callout { background: #FFF7E8; border: 1px solid #F6D08A; border-radius: 12px; padding: 16px 20px; margin: 28px 0; }
+    .callout p { margin: 0 !important; }
+    .author-bio { background: #F8FAFF; border-radius: 12px; padding: 16px 20px; margin: 28px 0 10px; }
+    .author-bio p { margin: 0 !important; }
+    @media (max-width: 640px) { .toc ol { columns: 1; } }
+  </style>
+</head>
+<body>
+<header>
+    <a href="tel:18137967646" class="mobile-call-topbar">Tap to Call Direct: <span>1(813) 796-7646</span></a>
+    <div class="header-main-bar">
+      <div class="container nav-wrapper">
+        <a href="/" class="brand-logo">
+          <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475">
+          <span class="logo-text-block">
+            <span class="logo-title">SCALURA</span>
+            <span class="logo-sub">Growth Systems</span>
+          </span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/#mechanism">How It Works</a></li>
+          <li><a href="/#services">The System</a></li>
+          <li><a href="/#tiers">Offer Tiers</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="tel:18137967646" class="phone-pill">1(813) 796-7646</a>
+          <a href="/#book" class="btn btn-primary">Book Call</a>
+          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <a href="/" class="brand-logo">
+        <img src="/assets/logo_icon.png" alt="" width="287" height="475">
+        <span class="logo-text-block"><span class="logo-title" style="color:#fff;">SCALURA</span><span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span></span>
+      </a>
+      <button type="button" class="drawer-close-btn" id="closeNavDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="/#mechanism">How It Works</a></li>
+      <li><a href="/#services">The System</a></li>
+      <li><a href="/#tiers">Offer Tiers &amp; Pricing</a></li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerServicesPanel">Services <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerServicesPanel">
+          <ul>
+          <li><a href="/ai-receptionist">AI Receptionist</a></li>
+          <li><a href="/ai-chatbot">AI Chatbot</a></li>
+          <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
+          <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+          <li><a href="/hvac-funnel">HVAC Audit</a></li>
+          <li><a href="/dental-funnel">Clinic Audit</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerIndustriesPanel">Industries <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerIndustriesPanel">
+          <ul>
+          <li><a href="/industries">All Industries</a></li>
+          <li><a href="/hvac-marketing">HVAC</a></li>
+          <li><a href="/plumbing-marketing">Plumbing</a></li>
+          <li><a href="/roofing-marketing">Roofing</a></li>
+          <li><a href="/home-remodeling-marketing">Home Remodeling</a></li>
+          <li><a href="/dental-marketing">Dental</a></li>
+          <li><a href="/medical-practice-marketing">Medical Clinics</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="/resources">Resources</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="drawer-ctas">
+      <a href="/#book" class="btn btn-primary">Book a free lead audit</a>
+      <a href="tel:18137967646" class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.25);">Call 1(813) 796-7646</a>
+    </div>
+  </div>
+    <main id="main">
+      <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li aria-current="page">AI agents for remodeling contractors</li></ol></nav></div>
+      <article>
+      <section class="page-hero">
+        <div class="container narrow">
+          <span class="eyebrow">Home remodeling · AI agents</span>
+          <h1>AI Agents for Remodeling Contractors: 6 Examples</h1>
+          <p class="lede">Six practical AI agent workflows for home remodeling business owners, from qualifying kitchen and bath inquiries to booking consultations, nurturing longer timelines and following up on proposals, with demo screens for each.</p>
+          <figure class="page-photo">
+            <img src="/assets/blog/ai-agents-for-home-remodeling/home-remodeling-ai-agents-overview.webp" alt="Diagram showing home remodeling calls, missed calls, website chats, forms and proposals flowing into a shared pipeline, then on to the estimator, designer, project manager and owner. Example demo." width="1200" height="750" fetchpriority="high">
+            <figcaption>Example demo: how home remodeling inquiries move from first contact through long-cycle follow-up to your team. Fictional setup.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section" id="article">
+        <div class="container narrow">
+        <p class="post-meta">By <a href="/about">Zain</a>, founder of Scalura · Draft for review · December 30, 2026 · 10 min read</p>
+
+        <p>First, a quick note on who this post is for: if you search for AI and home remodeling, half the results are consumer apps that let homeowners mock up a new kitchen on their phone. This article is not about homeowner design apps. It is written for <strong>remodeling contractors and business owners</strong> who want practical AI automation for qualifying leads, booking consultations, staying in touch over multi-month planning windows, and following up on detailed proposals.</p>
+        <p>If you run a kitchen, bath, basement or whole-home remodeling company, your sales cycle looks nothing like an emergency repair trade. A homeowner might browse your gallery in February, fill out a vague form saying "we want to redo our kitchen" in March, take two weeks to talk over a proposal with their spouse in April, and finally sign in May. When you are walking job sites all day, it is hard to ask every new inquiry the right intake questions and still keep checking in on older leads without sounding pushy.</p>
+        <p>I wouldn't automate design advice, estimating or custom pricing—those belong with you and your estimator. I'd automate the repetitive intake, scheduling and follow-up steps around them. Below are six AI agent examples for remodeling contractors that I'd build, how each works step by step, and where your team should stay in charge. Every screenshot and video below is a demo using fictional names, addresses and 555 numbers.</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="toc-title">In this article</p>
+          <ol>
+            <li><a href="#what-is-an-ai-agent">What AI automation looks like for remodeling contractors</a></li>
+            <li><a href="#agent-1">1. Remodeling inquiry qualification agent</a></li>
+            <li><a href="#agent-2">2. Website chat for project planning questions</a></li>
+            <li><a href="#agent-3">3. Missed-call and consultation booking agent</a></li>
+            <li><a href="#agent-4">4. Long-cycle nurture agent</a></li>
+            <li><a href="#agent-5">5. Proposal follow-up agent</a></li>
+            <li><a href="#agent-6">6. Project completion review and referral workflow</a></li>
+            <li><a href="#rollout">How to roll this out</a></li>
+            <li><a href="#mistakes">Common mistakes</a></li>
+            <li><a href="#faq">Questions remodeling owners ask</a></li>
+          </ol>
+        </nav>
+
+        <div class="table-wrap">
+        <table class="summary-table">
+          <thead><tr><th>Remodeling bottleneck</th><th>Agent</th><th>What your team still does</th></tr></thead>
+          <tbody>
+            <tr><td>Vague forms say "redo my kitchen" with no scope or timing</td><td>Inquiry qualification agent</td><td>Assesses unusual projects and runs the consultation</td></tr>
+            <tr><td>Early browsers leave without asking about your process</td><td>Website chat assistant</td><td>Answers detailed design, structural and pricing questions</td></tr>
+            <tr><td>Job-site missed calls turn into days of scheduling tag</td><td>Missed-call &amp; consultation booking</td><td>Leads the phone, video or in-home walkthrough</td></tr>
+            <tr><td>Homeowners planning 4–6 months out get forgotten</td><td>Long-cycle nurture agent</td><td>Steps in when the homeowner is ready to meet</td></tr>
+            <tr><td>Detailed proposals stall while families compare options</td><td>Proposal follow-up agent</td><td>Revises scope, handles budget talks and closes the job</td></tr>
+            <tr><td>Reviews and project photo permissions get overlooked</td><td>Completion review &amp; referral workflow</td><td>Resolves punch-list items and approves public replies</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="what-is-an-ai-agent">What AI automation looks like for remodeling contractors</h2>
+        <p>In a remodeling business, one bad consultation can burn half a day of driving and estimating, while one forgotten six-month lead can cost a major kitchen or addition project. AI automation for remodeling contractors works best when it sits inside a shared CRM pipeline—such as GoHighLevel or whatever tracking system your office already uses—and handles the narrow communication steps around your calendar.</p>
+        <p>Each workflow below pairs a small AI step (asking three intake questions, classifying whether a visitor is researching or ready to meet, summarizing a proposal revision request) with reliable rules (tagging the contact, booking within your service area, pausing follow-up the moment a person replies or opts out). Any link to your existing project management or estimating software depends on what you currently run and is always confirmed before building.</p>
+
+        <h2>Understanding the project before the consultation</h2>
+        <p>The first three agents help you learn what kind of project a homeowner has in mind before you ever get in the truck for an in-home visit.</p>
+
+        <h3 id="agent-1">1. Remodeling inquiry qualification agent</h3>
+        <p><strong>The problem:</strong> A web form that just says "I want to redo my bathroom" doesn't tell you the scope, neighborhood, target timeline or whether the homeowner is ready for a consultation this month.</p>
+        <p><strong>The agent I'd build:</strong> A short, conversational lead qualification agent that follows up immediately after a website or ad inquiry and structures the answers for your estimator.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Starts as soon as a website or ad inquiry arrives in the pipeline.</li>
+          <li>Asks which type of project it is—such as kitchen, bathroom, basement, whole-home or addition.</li>
+          <li>Asks for property location, intended start timeframe and, if you choose to include it, the homeowner's own rough budget range.</li>
+          <li>Saves those answers into structured CRM fields using the tags your company defined.</li>
+          <li>Routes standard projects to the right estimator and flags unusual or structural projects for a person to review before booking an in-home visit.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-home-remodeling/01-remodeling-inquiry-qualification.webp" alt="Example demo of an SMS qualification thread about a bathroom remodel beside a CRM card showing project type, location, timing and homeowner-provided budget range" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: remodeling inquiry qualification agent. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-home-remodeling/video-01-inquiry-qualification-poster.webp" width="1200" height="750" aria-label="Demo video: a short web form arrives, the qualification agent asks three questions, and the completed lead card moves to Ready for Consultation">
+            <source src="/assets/blog/ai-agents-for-home-remodeling/video-01-inquiry-qualification.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: web form arrives, agent asks three intake questions, and the lead card moves to Ready for Consultation. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep intake to three or four plain questions—not a twenty-field interrogation. And never let an automated budget tag automatically reject a homeowner; treat it as context for your estimator, since many homeowners simply don't know current remodeling costs until you talk with them.</p>
+        <p>We map how qualification fits into lead generation on the <a href="/home-remodeling-marketing">home remodeling marketing</a> page.</p>
+
+        <h3 id="agent-2">2. Website chat for project planning questions</h3>
+        <p><strong>The problem:</strong> Homeowners often browse your project gallery and service pages for weeks before they feel ready to invite a contractor into their house. If your only option is "Book an in-home estimate today," early researchers leave quietly.</p>
+        <p><strong>The agent I'd build:</strong> A website chat assistant that explains your remodeling process from approved content and gives visitors two comfortable paths: book now or stay in touch while planning.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Answers common questions about your remodeling services, service areas and step-by-step project process from approved copy.</li>
+          <li>Shares relevant service or project gallery pages directly from your own website.</li>
+          <li>Asks politely whether the visitor is still in early research or ready to talk through a project.</li>
+          <li>Offers a consultation link to ready visitors, and captures contact details with messaging permission from early planners who want helpful info later.</li>
+          <li>Hands detailed design, permitting, structural or pricing questions straight to your team.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-home-remodeling/02-website-chat-project-planning.webp" alt="Example demo of a remodeling website chat where a visitor asks how a kitchen project starts and the assistant links to a gallery while offering either a consultation or later contact" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: website chat for project planning questions. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-home-remodeling/video-02-website-chat-paths-poster.webp" width="1200" height="750" aria-label="Demo video: split-screen website chat showing one ready homeowner booking a consultation while an early researcher requests follow-up later">
+            <source src="/assets/blog/ai-agents-for-home-remodeling/video-02-website-chat-paths.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: two chat paths—one visitor books a consultation and another requests follow-up later. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Never let the chat quote square-foot pricing or guess at timelines for custom renovations. Keep it focused on explaining your process, pointing to real pages on your site, and capturing the right next step.</p>
+        <p>More on scoping website chat is on the <a href="/ai-chatbot">AI chatbot</a> page.</p>
+
+        <h3 id="agent-3">3. Missed-call and consultation booking agent</h3>
+        <p><strong>The problem:</strong> You are walking through a framing inspection or meeting a supplier when a homeowner calls. Playing phone tag for three days just to pick a consultation slot drains momentum from both sides.</p>
+        <p><strong>The agent I'd build:</strong> A missed-call text back paired with consultation scheduling that respects your service area and sends your estimator a clean pre-meeting brief.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Sends a polite text back after a missed call where texting is permitted, with a STOP opt-out line.</li>
+          <li>Asks for the project type and property location.</li>
+          <li>Offers consultation times based on your calendar availability and service-area rules.</li>
+          <li>Books either a quick discovery phone/video call or an in-home consultation according to the rules you set.</li>
+          <li>Sends confirmation and a short reminder to the homeowner, and delivers a concise pre-meeting summary to your estimator.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-home-remodeling/03-missed-call-consultation-booking.webp" alt="Example demo of a remodeling consultation calendar showing a booked in-home visit alongside a pre-meeting brief for the estimator" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: missed-call and consultation booking agent. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> If you prefer a 15-minute phone screening before driving out for an in-home walkthrough, set the booking link to phone consultations first. That keeps your estimator's calendar protected while still making booking effortless.</p>
+        <p>You can read more on the <a href="/missed-call-text-back">missed-call text-back</a> page, the <a href="/ai-receptionist">AI receptionist</a> page, and the <a href="/blog/missed-call-text-back">missed call text back guide</a>.</p>
+
+        <h2>Following up through a longer decision</h2>
+        <p>Remodeling decisions rarely happen overnight. These two agents keep communication warm over months of planning and weeks of proposal review without overwhelming the homeowner.</p>
+
+        <h3 id="agent-4">4. Long-cycle nurture agent</h3>
+        <p><strong>The problem:</strong> A homeowner tells you they want to remodel their kitchen next fall. Weekly "ready to book?" sales texts feel annoying, yet stopping all contact means they forget your name by the time they're ready.</p>
+        <p><strong>The agent I'd build:</strong> A timeframe-based nurture workflow that paces check-ins to the homeowner's own stated planning stage.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Records the homeowner's stated timeframe during intake (for example, 1–3 months, 3–6 months, or 6+ months).</li>
+          <li>Schedules light check-ins matched to that window instead of blasting every contact weekly.</li>
+          <li>Sends useful, approved resources—such as a kitchen prep checklist or a link to your own project gallery—only to contacts who agreed to receive them.</li>
+          <li>Reads replies to update the homeowner's timeline if their plans move up or push back.</li>
+          <li>Moves interested homeowners straight into consultation booking and stops immediately on opt-out.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-home-remodeling/04-long-cycle-nurture-timeline.webp" alt="Example demo of a remodeling nurture timeline showing Planning, Pre-Consultation and Ready stages with delayed follow-up tied to the homeowner's stated timeframe" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: long-cycle nurture agent. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep nurture genuinely helpful and infrequent. One thoughtful check-in every four to six weeks beats constant sales pitches every time.</p>
+        <p>See how nurture fits into a remodeling pipeline on our <a href="/home-remodeling-marketing">home remodeling marketing</a> page.</p>
+
+        <h3 id="agent-5">5. Proposal follow-up agent</h3>
+        <p><strong>The problem:</strong> After you invest hours putting together a detailed remodeling proposal, the homeowner needs to discuss it with family, compare options or adjust finishes—and follow-up easily stalls while you're busy on active jobs.</p>
+        <p><strong>The agent I'd build:</strong> A proposal follow-up agent that checks in politely, identifies why the project is paused, and hands revisions straight to your estimator.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Starts once the estimator marks the proposal as sent.</li>
+          <li>Sends a low-pressure check-in asking whether the homeowner has questions or wants to talk through any part of the scope.</li>
+          <li>Classifies replies into scope change, budget concern, timing shift, or ready to proceed.</li>
+          <li>Summarizes the reply and creates an estimator task with the homeowner's exact notes.</li>
+          <li>Pauses automation immediately for any revision request, and stops completely when the proposal is signed, declined or opted out.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-home-remodeling/05-proposal-follow-up-pipeline.webp" alt="Example demo of a remodeling pipeline with stages Consultation, Proposal Sent, Revision Requested and Signed, plus an internal summary of a requested scope change" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: proposal follow-up agent. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-home-remodeling/video-03-proposal-follow-up-poster.webp" width="1200" height="750" aria-label="Demo video: a homeowner asks to change countertop scope on a remodeling proposal, follow-ups pause, and the estimator receives a summary task">
+            <source src="/assets/blog/ai-agents-for-home-remodeling/video-03-proposal-follow-up.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: homeowner asks to change countertop scope, follow-ups pause, and the estimator gets a summary task. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Never let an automated reply negotiate price or promise a revised figure. Pausing immediately and handing a crisp summary to the estimator keeps trust intact.</p>
+        <p>More on remodeling follow-up systems is on the <a href="/home-remodeling-marketing">home remodeling marketing</a> page.</p>
+
+        <h2>After the project</h2>
+        <p>Finished remodeling projects produce your best marketing assets—honest reviews and real before-and-after photos—yet crews move straight to the next job site and nobody asks.</p>
+
+        <h3 id="agent-6">6. Project completion review and referral workflow</h3>
+        <p><strong>The problem:</strong> Right after final walkthrough, homeowners are proud of their new space, but asking for a review and clear permission to share project photos often falls through the cracks.</p>
+        <p><strong>The agent I'd build:</strong> A completion workflow that sends an honest review request and a separate, clearly optional photo-permission request, while routing any punch-list snag to your project manager.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Starts only when your project manager marks the job complete after walkthrough.</li>
+          <li>Sends the same honest-review request to every completed homeowner—no incentives and no filtering.</li>
+          <li>Sends a separate photo-permission message making clear that sharing photos on your website or social channels is completely optional.</li>
+          <li>Records the homeowner's photo-permission choice on the CRM contact, and immediately routes any open punch-list concern to the project manager.</li>
+          <li>Drafts public review replies and holds them for owner approval.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-home-remodeling/06-project-completion-review-referral.webp" alt="Example demo showing two separate remodeling completion messages—one review request and one optional photo-permission request—beside a CRM field recording the homeowner's choice" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: project completion review and referral workflow. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep the review request and photo permission separate so neither feels conditional, and wait until the punch list is genuinely closed before triggering the completion workflow.</p>
+        <p>See how reviews and project galleries drive remodeling inquiries on our <a href="/home-remodeling-marketing">home remodeling marketing</a> page.</p>
+
+        <h2 id="rollout">How to roll this out</h2>
+        <p>Write down the four or five questions you already ask on the phone before deciding whether to drive to a home. Build that qualification flow first, and review the transcripts every week.</p>
+        <ol class="steps">
+          <li><strong>List your 4–5 pre-consultation questions.</strong> Project type, ZIP code, target timeframe, and whether they're ready for a call or still planning.</li>
+          <li><strong>Connect web forms and missed calls into one pipeline.</strong> Make sure every lead gets a single contact card and an assigned estimator.</li>
+          <li><strong>Test both visitor paths.</strong> Submit your own form as a ready buyer and as a 6-month planner to verify the tone and handoffs feel human.</li>
+          <li><strong>Add proposal follow-up next.</strong> Set two or three polite check-ins and verify that scope or budget replies pause automation immediately.</li>
+          <li><strong>Turn on post-completion review and photo permission last.</strong> Trigger it only from a clean "Walkthrough Complete" stage.</li>
+        </ol>
+        <p>Track simple monthly counts in your own account: inquiries qualified, consultations booked, proposals followed up, and completed projects asked for a review.</p>
+
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Asking too many intake questions up front.</strong> Three to four conversational questions work; a fifteen-question survey kills replies.</li>
+          <li><strong>Treating an AI budget tag as a final rejection.</strong> Many homeowners underestimate remodeling costs until an estimator walks them through options.</li>
+          <li><strong>Letting an agent quote custom remodeling prices.</strong> Never automate pricing for kitchens, baths or additions.</li>
+          <li><strong>Sending weekly sales texts to 6-month planners.</strong> Match follow-up spacing to the homeowner's stated timeframe.</li>
+          <li><strong>Forgetting to pause proposal follow-up during revisions.</strong> Stop automation the moment the homeowner asks for a change.</li>
+        </ul>
+
+        <h2 id="next-step">Where I'd start in your business</h2>
+        <p>Want to see where I'd start in your business? <a href="/#book">Book a call</a>. If you'd rather work through your marketing yourself, download the free <a href="/resources/home-remodeling">Home Remodeling Marketing Playbook</a>.</p>
+
+        <h2 id="faq">Questions remodeling contractors ask</h2>
+        <div class="faq-item"><h3>How can remodeling contractors use AI to qualify leads?</h3><p>An AI qualification workflow replies immediately after a web form, ad lead or missed call, asks three or four plain questions—project type, location, target timeline and planning stage—and saves structured tags so your estimator knows what to expect before calling back.</p></div>
+        <div class="faq-item"><h3>Should I ask homeowners about their budget in the first conversation?</h3><p>It's optional and depends on your style. If you ask, keep it soft ("Do you have a rough range in mind, or are you still exploring?") and never auto-reject a lead based on their answer alone.</p></div>
+        <div class="faq-item"><h3>Can AI prepare remodeling estimates?</h3><p>No, and I wouldn't let it try. Custom remodeling depends on site conditions, structure, finishes and local codes. Use AI to collect project details and keep proposal follow-up moving while your estimator prepares the actual quote.</p></div>
+        <div class="faq-item"><h3>How long should follow-up continue for a homeowner who is still planning?</h3><p>Match it to what the homeowner told you—for example, one helpful check-in every four to six weeks for someone planning six months ahead—always with clear opt-out rules and stopping the moment they book or decline.</p></div>
+        <div class="faq-item"><h3>Can the system book phone and in-home consultations?</h3><p>Yes. You can set rules so initial inquiries book a 15-minute phone or video discovery call first, or book an in-home walkthrough directly within your approved service areas and calendar windows.</p></div>
+        <div class="faq-item"><h3>Will automated updates work with my project management software?</h3><p>It depends on which project management or estimating software you already use. Before building anything, we check what connections your tools support so statuses stay accurate without double entry.</p></div>
+
+        <div class="author-bio">
+          <p><strong>About the author:</strong> Zain is the founder of <a href="/about">Scalura</a>, where he builds marketing and follow-up systems for HVAC, plumbing, roofing, remodeling, dental and medical businesses. Connect on <a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        </div>
+
+        <h2>More from the blog</h2>
+        <p>For missed-call SMS wording, read the <a href="/blog/missed-call-text-back">missed call text back guide</a>. For local search fundamentals that apply across home trades, see the <a href="/blog/roofing-seo-guide">roofing SEO guide</a>. The service page for this niche is <a href="/home-remodeling-marketing">home remodeling marketing</a>.</p>
+        </div>
+      </section>
+      </article>
+      <div class="container">
+        <section class="cta-band" aria-labelledby="cta-title">
+          <h2 id="cta-title">See where AI automation fits your remodeling business</h2>
+          <p>Book a 30-minute call and we'll look at where project inquiries, consultations or proposals are slowing down. Or download the free Home Remodeling Marketing Playbook.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="/#book">Book the 30-minute call</a>
+            <a class="btn btn-secondary" href="/resources/home-remodeling">Get the free remodeling playbook</a>
+          </div>
+        </section>
+      </div>
+    </main>
+<footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="brand-logo">
+            <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475" style="height:38px;" loading="lazy" decoding="async">
+            <span class="logo-text-block">
+              <span class="logo-title" style="color:#fff;">SCALURA</span>
+              <span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span>
+            </span>
+          </a>
+          <p>Growth systems for HVAC, plumbing, roofing, remodeling, dental practices, and medical clinics. One setup for the website, Google Business Profile, missed-call text-back, reviews, and follow-up.</p>
+          <p style="margin-top:10px;color:#fff;font-weight:600;">1(813) 796-7646</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Industries</p>
+          <ul>
+            <li><a href="/industries">All industries</a></li>
+            <li><a href="/hvac-marketing">HVAC contractors</a></li>
+            <li><a href="/plumbing-marketing">Plumbing</a></li>
+            <li><a href="/roofing-marketing">Roofing</a></li>
+            <li><a href="/home-remodeling-marketing">Home remodeling</a></li>
+            <li><a href="/dental-marketing">Dental practices</a></li>
+            <li><a href="/medical-practice-marketing">Medical clinics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">The system</p>
+          <ul>
+            <li><a href="/ai-receptionist">AI receptionist</a></li>
+            <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
+            <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+            <li><a href="/#services">Websites and follow-up</a></li>
+            <li><a href="/#tiers">Pricing</a></li>
+            <li><a href="/hvac-funnel">HVAC audit page</a></li>
+            <li><a href="/dental-funnel">Clinic audit page</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Company</p>
+          <ul>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/#real-results">Results</a></li>
+            <li><a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">Founder LinkedIn</a></li>
+            <li><a href="/#book">Book a strategy call</a></li>
+            <li><a href="mailto:connect@scalura.com">connect@scalura.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Scalura</div>
+        <div>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-sticky-bar">
+    <a href="tel:18137967646" style="background:#1A3C8F;color:#fff;">Call Now</a>
+    <a href="/#book" style="background:#F6A623;color:#1A202C;">Book a Call</a>
+  </div>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
+  <script src="/assets/founder-avatar.js?v=4" defer></script>
+  <script src="/assets/nav-drawer.js?v=4" defer></script>
+</body>
+</html>
