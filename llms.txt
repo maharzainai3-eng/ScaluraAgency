@@ -30,7 +30,7 @@ Scalura does not publish client case studies for those trades or clinics. Phone 
 - [Roofing SEO guide](https://scalura.com/blog/roofing-seo-guide): Roofing SEO, roofing SEO services, and SEO for roofers, written for the owner.
 - [Missed call text back](https://scalura.com/blog/missed-call-text-back): Missed call text back for contractors, including how the text differs from an AI receptionist.
 - [Dental marketing ideas](https://scalura.com/blog/dental-marketing-ideas): Dental marketing ideas and strategies for a local practice. Does not claim HIPAA compliance.
-- [AI agents for HVAC companies](https://scalura.com/blog/ai-agents-for-hvac): Seven practical AI agent examples for HVAC companies, with demo screens. Draft for review.
+- [AI agents for HVAC companies](https://scalura.com/blog/ai-agents-for-hvac): Seven practical AI agent examples for HVAC companies, with demo screens.
 
 ## Resources
 
