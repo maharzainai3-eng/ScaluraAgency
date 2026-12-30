@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents for HVAC Companies: 7 Practical Examples | Scalura</title>
+  <meta name="description" content="Seven AI agents for HVAC companies, from after-hours calls to estimate follow-up and reviews, with demo screens and where your team still steps in.">
+  <link rel="canonical" href="https://scalura.com/blog/ai-agents-for-hvac">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Scalura">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="AI Agents for HVAC Companies: 7 Practical Examples | Scalura">
+  <meta property="og:description" content="Seven AI agents for HVAC companies, from after-hours calls to estimate follow-up and reviews, with demo screens and where your team still steps in.">
+  <meta property="og:url" content="https://scalura.com/blog/ai-agents-for-hvac">
+  <meta property="og:image" content="https://scalura.com/assets/blog/ai-agents-for-hvac/hvac-ai-agents-overview.webp">
+  <meta property="og:image:alt" content="Diagram of HVAC calls, texts, chats and forms flowing into a shared pipeline and on to the team. Example demo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agents for HVAC Companies: 7 Practical Examples | Scalura">
+  <meta name="twitter:description" content="Seven AI agents for HVAC companies, from after-hours calls to estimate follow-up and reviews, with demo screens and where your team still steps in.">
+  <meta name="twitter:image" content="https://scalura.com/assets/blog/ai-agents-for-hvac/hvac-ai-agents-overview.webp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=3">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1A3C8F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pages.css?v=8">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://scalura.com/#organization",
+      "name": "Scalura",
+      "alternateName": "Scalura Agency",
+      "url": "https://scalura.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://scalura.com/icon-512.png"
+      },
+      "image": "https://scalura.com/og-image.png",
+      "telephone": "+1-813-796-7646",
+      "email": "connect@scalura.com",
+      "sameAs": [
+        "https://pk.linkedin.com/in/aizain"
+      ],
+      "founder": {
+        "@id": "https://scalura.com/#zain"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "North America"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-813-796-7646",
+        "email": "connect@scalura.com",
+        "contactType": "customer support",
+        "url": "https://scalura.com/contact"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://scalura.com/#zain",
+      "name": "Zain",
+      "jobTitle": "Founder",
+      "url": "https://scalura.com/about",
+      "sameAs": [
+        "https://pk.linkedin.com/in/aizain"
+      ],
+      "worksFor": {
+        "@id": "https://scalura.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://scalura.com/#website",
+      "url": "https://scalura.com/",
+      "name": "Scalura",
+      "publisher": {
+        "@id": "https://scalura.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://scalura.com/blog/ai-agents-for-hvac#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://scalura.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://scalura.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI agents for HVAC companies"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://scalura.com/blog/ai-agents-for-hvac#post",
+      "headline": "AI Agents for HVAC Companies: 7 Practical Examples",
+      "description": "Seven AI agents for HVAC companies, from after-hours calls to estimate follow-up and reviews, with demo screens and where your team still steps in.",
+      "image": "https://scalura.com/assets/blog/ai-agents-for-hvac/hvac-ai-agents-overview.webp",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@id": "https://scalura.com/#zain"
+      },
+      "publisher": {
+        "@id": "https://scalura.com/#organization"
+      },
+      "mainEntityOfPage": "https://scalura.com/blog/ai-agents-for-hvac",
+      "url": "https://scalura.com/blog/ai-agents-for-hvac",
+      "isPartOf": {
+        "@id": "https://scalura.com/blog#blog"
+      },
+      "keywords": [
+        "ai agents for HVAC companies",
+        "ai for HVAC companies",
+        "ai automation for HVAC companies",
+        "ai for HVAC contractors",
+        "HVAC missed call text back",
+        "HVAC estimate follow-up automation"
+      ],
+      "video": [
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-hvac#video-01"
+        },
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-hvac#video-02"
+        },
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-hvac#video-03"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://scalura.com/blog/ai-agents-for-hvac#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What should an HVAC company automate first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I'd start with missed calls. Check your call log, decide which calls get a text back and which go to a voice agent, and test both paths before adding follow-up, reminders or review requests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between an AI receptionist and missed-call text back?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An AI receptionist answers the call itself and talks with the caller. Missed-call text back sends a text after a call goes unanswered. Many companies use both: voice for calls you want answered live, text as the backup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the system tell an urgent call from a routine maintenance request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can ask the urgency questions you approve, such as whether anyone is without heat, and flag the summary as urgent. Your team still decides how to respond, and suspected gas leaks are directed to emergency services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will this work with the scheduling software my HVAC company already uses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your setup. Some connections are straightforward and others need a workaround, so I confirm what your software supports before building anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the AI give customers repair prices or technical advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It shouldn't. I'd limit it to collecting details, answering approved FAQs and offering booking windows. Prices, diagnoses and scope questions go to your team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do customers stop receiving automated texts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each automated text should include an opt-out line, such as \"Reply STOP to opt out.\" When a customer opts out, the follow-up for that contact stops."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-hvac#video-01",
+      "name": "Demo: missed-call text back conversation for an HVAC repair",
+      "description": "A missed call is followed by a text from the HVAC company; the customer replies about a rattling AC, answers a ZIP code question, and a lead card is created. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-hvac/video-01-missed-call-text-back-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-hvac/video-01-missed-call-text-back.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT11S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-hvac#video-02",
+      "name": "Demo: after-hours HVAC receptionist call summary and booking",
+      "description": "An after-hours call transcript about a furnace that won't start fills in line by line while a call summary builds, ending with the morning booking window confirmed by the office. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-hvac/video-02-after-hours-receptionist-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-hvac/video-02-after-hours-receptionist.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT12S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-hvac#video-03",
+      "name": "Demo: HVAC replacement estimate follow-up in a pipeline",
+      "description": "A customer replies to an estimate follow-up, the card moves from Estimate Sent to Follow-Up Needed and then to Won, and a task appears for the office. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-hvac/video-03-estimate-pipeline-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-hvac/video-03-estimate-pipeline.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT11S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://scalura.com/blog/ai-agents-for-hvac#agents",
+      "name": "Seven AI agents for HVAC companies",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 7,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "After-hours HVAC receptionist",
+          "url": "https://scalura.com/blog/ai-agents-for-hvac#agent-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Missed-call text back and lead qualifier",
+          "url": "https://scalura.com/blog/ai-agents-for-hvac#agent-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Website chat assistant for repairs and replacements",
+          "url": "https://scalura.com/blog/ai-agents-for-hvac#agent-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Replacement estimate follow-up agent",
+          "url": "https://scalura.com/blog/ai-agents-for-hvac#agent-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Seasonal maintenance reminder agent",
+          "url": "https://scalura.com/blog/ai-agents-for-hvac#agent-5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Appointment confirmation and reminder workflow",
+          "url": "https://scalura.com/blog/ai-agents-for-hvac#agent-6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Review request and reply drafting agent",
+          "url": "https://scalura.com/blog/ai-agents-for-hvac#agent-7"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .toc { background: #F8FAFF; border: 1px solid #E1E7F3; border-left: 4px solid #F6A623; border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+    .toc-title { font-weight: 800; color: #0D2461; margin-bottom: 8px !important; }
+    .toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+    .toc li { margin-bottom: 6px; font-size: 15.5px; break-inside: avoid; }
+    .toc a { color: #1A3C8F; text-decoration: none; font-weight: 600; }
+    .toc a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .summary-table th { background: #0D2461; color: #fff; text-align: left; padding: 10px 12px; }
+    .summary-table td { border-bottom: 1px solid #E1E7F3; padding: 10px 12px; vertical-align: top; color: #334155; }
+    .summary-table tr:nth-child(even) td { background: #F8FAFF; }
+    .section h3[id^="agent-"] { font-size: 23px; color: #0D2461; margin: 34px 0 12px; }
+    .section ol, .section ul { margin: 0 0 16px; padding-left: 24px; }
+    .section li { margin-bottom: 7px; font-size: 16.5px; color: #334155; }
+    .demo-media { margin: 22px 0; }
+    .demo-media img, .demo-media video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #E1E7F3; background: #F8FAFF; }
+    .demo-media figcaption { font-size: 14px; color: #64748B; font-style: italic; margin-top: 8px; }
+    .callout { background: #FFF7E8; border: 1px solid #F6D08A; border-radius: 12px; padding: 16px 20px; margin: 28px 0; }
+    .callout p { margin: 0 !important; }
+    .author-bio { background: #F8FAFF; border-radius: 12px; padding: 16px 20px; margin: 28px 0 10px; }
+    .author-bio p { margin: 0 !important; }
+    @media (max-width: 640px) { .toc ol { columns: 1; } }
+  </style>
+</head>
+<body>
+<header>
+    <a href="tel:18137967646" class="mobile-call-topbar">Tap to Call Direct: <span>1(813) 796-7646</span></a>
+    <div class="header-main-bar">
+      <div class="container nav-wrapper">
+        <a href="/" class="brand-logo">
+          <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475">
+          <span class="logo-text-block">
+            <span class="logo-title">SCALURA</span>
+            <span class="logo-sub">Growth Systems</span>
+          </span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/#mechanism">How It Works</a></li>
+          <li><a href="/#services">The System</a></li>
+          <li><a href="/#tiers">Offer Tiers</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="tel:18137967646" class="phone-pill">1(813) 796-7646</a>
+          <a href="/#book" class="btn btn-primary">Book Call</a>
+          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <a href="/" class="brand-logo">
+        <img src="/assets/logo_icon.png" alt="" width="287" height="475">
+        <span class="logo-text-block"><span class="logo-title" style="color:#fff;">SCALURA</span><span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span></span>
+      </a>
+      <button type="button" class="drawer-close-btn" id="closeNavDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="/#mechanism">How It Works</a></li>
+      <li><a href="/#services">The System</a></li>
+      <li><a href="/#tiers">Offer Tiers &amp; Pricing</a></li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerServicesPanel">Services <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerServicesPanel">
+          <ul>
+          <li><a href="/ai-receptionist">AI Receptionist</a></li>
+          <li><a href="/ai-chatbot">AI Chatbot</a></li>
+          <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
+          <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+          <li><a href="/hvac-funnel">HVAC Audit</a></li>
+          <li><a href="/dental-funnel">Clinic Audit</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerIndustriesPanel">Industries <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerIndustriesPanel">
+          <ul>
+          <li><a href="/industries">All Industries</a></li>
+          <li><a href="/hvac-marketing">HVAC</a></li>
+          <li><a href="/plumbing-marketing">Plumbing</a></li>
+          <li><a href="/roofing-marketing">Roofing</a></li>
+          <li><a href="/home-remodeling-marketing">Home Remodeling</a></li>
+          <li><a href="/dental-marketing">Dental</a></li>
+          <li><a href="/medical-practice-marketing">Medical Clinics</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="/resources">Resources</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="drawer-ctas">
+      <a href="/#book" class="btn btn-primary">Book a free lead audit</a>
+      <a href="tel:18137967646" class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.25);">Call 1(813) 796-7646</a>
+    </div>
+  </div>
+    <main id="main">
+      <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li aria-current="page">AI agents for HVAC companies</li></ol></nav></div>
+      <article>
+      <section class="page-hero">
+        <div class="container narrow">
+          <span class="eyebrow">HVAC · AI agents</span>
+          <h1>AI Agents for HVAC Companies: 7 Practical Examples</h1>
+          <p class="lede">Seven practical AI agent workflows for HVAC companies, from after-hours calls and missed-call texts to estimate follow-up, maintenance reminders and reviews, with demo screens for each.</p>
+          <figure class="page-photo">
+            <img src="/assets/blog/ai-agents-for-hvac/hvac-ai-agents-overview.webp" alt="Diagram showing phone calls, missed calls, website chats, forms and a past customer list flowing into a shared pipeline of AI and rule-based steps, then on to the office, on-call tech, estimator and owner" width="1200" height="750" fetchpriority="high">
+            <figcaption>Example demo: how an HVAC inquiry moves from the first contact to your team. Fictional setup.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section" id="article">
+        <div class="container narrow">
+
+        <p class="post-meta">By <a href="/about">Zain</a>, founder of Scalura · December 30, 2026 · 11 min read</p>
+
+        <p>If you run an HVAC company, you know the phone doesn't stop ringing just because your technicians are busy. Someone calls about a furnace that won't start, another customer asks about a replacement estimate, and a third wants to book a seasonal tune-up. On a cold night or a hot afternoon, the calls stack up while everyone who could answer is already on a job.</p>
+        <p>I wouldn't try to automate all of that at once. I'd start with the place where inquiries are getting stuck, usually the first response or the follow-up after an estimate. In this post, I'll walk through seven AI agents for HVAC companies that I'd build, what each one does, and where your team should still step in. The screenshots and videos below are demos using fictional customer details.</p>
+        <p>In short: an AI agent for an HVAC company is a workflow that reads an incoming call, text, chat or form, works out what the customer needs, and takes the next routine step, such as sending a reply, saving the details or booking a request. A person still confirms the schedule, the price and anything urgent.</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="toc-title">In this article</p>
+          <ol>
+            <li><a href="#what-is-an-ai-agent">What an AI agent actually is for an HVAC shop</a></li>
+            <li><a href="#agent-1">1. After-hours HVAC receptionist</a></li>
+            <li><a href="#agent-2">2. Missed-call text back and lead qualifier</a></li>
+            <li><a href="#agent-3">3. Website chat assistant for repairs and replacements</a></li>
+            <li><a href="#agent-4">4. Replacement estimate follow-up agent</a></li>
+            <li><a href="#agent-5">5. Seasonal maintenance reminder agent</a></li>
+            <li><a href="#agent-6">6. Appointment confirmation and reminder workflow</a></li>
+            <li><a href="#agent-7">7. Review request and reply drafting agent</a></li>
+            <li><a href="#rollout">How to roll this out</a></li>
+            <li><a href="#mistakes">Common mistakes</a></li>
+            <li><a href="#faq">Questions HVAC owners ask</a></li>
+          </ol>
+        </nav>
+
+        <div class="table-wrap">
+        <table class="summary-table">
+          <thead><tr><th>Problem</th><th>Agent</th><th>What your team still does</th></tr></thead>
+          <tbody>
+            <tr><td>After-hours and overflow calls go unanswered</td><td>After-hours receptionist</td><td>Calls back urgent customers and confirms bookings</td></tr>
+            <tr><td>Missed callers hang up and try someone else</td><td>Missed-call text back and qualifier</td><td>Takes over the thread and confirms a time</td></tr>
+            <tr><td>Website visitors leave without asking</td><td>Website chat assistant</td><td>Answers questions outside the approved content</td></tr>
+            <tr><td>Open replacement estimates go quiet</td><td>Estimate follow-up agent</td><td>Handles price and scope questions</td></tr>
+            <tr><td>Past customers aren't reminded about tune-ups</td><td>Seasonal maintenance reminder</td><td>Confirms appointment windows</td></tr>
+            <tr><td>Customers forget visits or need to reschedule</td><td>Confirmation and reminder workflow</td><td>Picks new times and enters delays</td></tr>
+            <tr><td>Nobody remembers to ask for a review</td><td>Review request and reply drafting</td><td>Approves replies and handles complaints</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="what-is-an-ai-agent">What an AI agent actually is for an HVAC shop</h2>
+        <p>People use "AI agent" for a lot of different things, so here's how I mean it. An AI agent is a set of steps that can read what a customer said, decide what kind of request it is, and do something with it: reply, ask the next question, tag the contact, create a task, or pass it to a person. A plain automation follows fixed rules, like "send a reminder the day before the visit." An AI step is the part that understands a messy sentence such as "the AC is rattling and barely cooling" and sorts it as a repair.</p>
+        <p>At Scalura, I build these follow-up workflows in GoHighLevel. Calls, texts, website chats and forms land in one pipeline, so every inquiry has a record with the conversation attached. The AI handles the reading and the first reply. Your office, your on-call tech and your estimator handle the decisions that need judgment. That split is what keeps the system useful instead of risky.</p>
+
+        <h2 id="group-1">Catching the call and finding out what the customer needs</h2>
+
+        <h3 id="agent-1">1. After-hours HVAC receptionist</h3>
+        <p><strong>The problem:</strong> Your technicians are on a job, the office is closed, and a homeowner calls because the heat stopped working. If the call goes to voicemail, there's a good chance they call the next company on the list before morning.</p>
+        <p><strong>The agent I'd build:</strong> An AI voice receptionist that answers overflow and after-hours calls, collects the details your team needs, and leaves a clean summary for whoever calls back.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>It answers calls forwarded under your overflow or after-hours rules and says it's an automated assistant.</li>
+          <li>It asks for the caller's name, callback number, ZIP code, and whether they need heating, cooling, maintenance or replacement.</li>
+          <li>It checks the ZIP code against your service area and asks the urgency questions you've approved, such as whether anyone is without heat.</li>
+          <li>It offers an available booking window or records a callback request, then saves a summary to the pipeline.</li>
+          <li>It follows your escalation instructions for urgent cases. If a caller mentions a suspected gas leak, it tells them to leave the area and contact emergency services or their gas utility.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-hvac/01-after-hours-receptionist-transcript.webp" alt="Transcript of an after-hours call about a furnace that won't start, next to a call summary with the caller's name, callback number, ZIP code, symptom and a booking window held for the next morning" width="1200" height="750" loading="lazy">
+          <figcaption>Example demo: after-hours HVAC receptionist taking an evening furnace call. Fictional customer.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-hvac/video-02-after-hours-receptionist-poster.webp" width="1200" height="750" aria-label="Demo video: the after-hours call transcript fills in line by line while the call summary builds, ending with the booking confirmed by the office">
+            <source src="/assets/blog/ai-agents-for-hvac/video-02-after-hours-receptionist.mp4" type="video/mp4">
+          </video>
+          <figcaption>Example demo video: the transcript fills in, the summary builds, and the office confirms the morning window.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> The receptionist should never promise an arrival time it can't see on the schedule. Offer windows, not exact times, and let a person confirm. It also needs a clear rule for who gets alerted at night, or urgent summaries will sit unread until morning.</p>
+        <p>I cover the voice side in more detail on the <a href="/ai-receptionist-for-hvac">AI receptionist for HVAC</a> page.</p>
+
+        <h3 id="agent-2">2. Missed-call text back and lead qualifier</h3>
+        <p><strong>The problem:</strong> Not every call can be answered live, and some callers hang up before voicemail. If you want a simpler setup than voice, text is a good place to start.</p>
+        <p><strong>The agent I'd build:</strong> A missed-call text back followed by a short SMS conversation that asks what the customer needs and sorts the reply.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>It detects a missed call and, where texting is permitted, sends a short message from your business with an opt-out line.</li>
+          <li>When the customer replies, it classifies the request as a repair, maintenance or replacement.</li>
+          <li>It asks one follow-up question at a time, such as the ZIP code, and tags the contact.</li>
+          <li>It creates or updates the pipeline card and notifies the office.</li>
+          <li>It stops the automated conversation when a team member takes over or the customer opts out.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-hvac/02-missed-call-text-back-sms.webp" alt="Phone screen showing a missed call followed by a text from the HVAC company, the customer's reply about a rattling AC, a ZIP code question, and the lead card created for the office" width="1200" height="750" loading="lazy">
+          <figcaption>Example demo: missed-call text back and lead qualifier for an AC repair. Fictional customer.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-hvac/video-01-missed-call-text-back-poster.webp" width="1200" height="750" aria-label="Demo video: a missed-call text conversation appearing message by message, ending with a lead card created for the office">
+            <source src="/assets/blog/ai-agents-for-hvac/video-01-missed-call-text-back.mp4" type="video/mp4">
+          </video>
+          <figcaption>Example demo video: the text conversation appears message by message, and the lead card is created at the end.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep the first text short and ask one thing. Don't let the text diagnose the problem or quote a price. And make sure someone owns the replies, because a text thread nobody checks is just a slower voicemail.</p>
+        <p>The service itself is explained on the <a href="/missed-call-text-back">missed-call text-back</a> page, and the wording is covered in my <a href="/blog/missed-call-text-back">missed call text back guide</a>.</p>
+
+        <h3 id="agent-3">3. Website chat assistant for repairs and replacements</h3>
+        <p><strong>The problem:</strong> A visitor wants to know whether you serve their area or whether you install a certain type of system. They don't want to fill out a form, so they leave and look elsewhere.</p>
+        <p><strong>The agent I'd build:</strong> A website chatbot limited to your approved services, service areas and FAQs, which can collect details and point the visitor to the right booking option.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>It answers questions from your approved website content.</li>
+          <li>It asks whether the visitor needs a repair, a tune-up or a replacement estimate.</li>
+          <li>It collects contact details and the ZIP code, and checks the service area.</li>
+          <li>It offers a booking link that fits the request.</li>
+          <li>It hands unfamiliar questions to the office with the conversation attached.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-hvac/03-website-chat-assistant.webp" alt="HVAC company website with a chat widget open, where a visitor asks about heat pump installation and the assistant asks for the ZIP code before offering a replacement estimate visit" width="1200" height="750" loading="lazy">
+          <figcaption>Example demo: website chat assistant for repairs and replacements. Fictional company.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Limit what the chatbot can say. If it answers from the open internet instead of your approved content, it can promise services you don't offer. Give it a clear "I'll have the office get back to you" path for anything it doesn't know.</p>
+        <p>See how I set this up on the <a href="/ai-chatbot">AI chatbot</a> page.</p>
+
+        <aside class="callout">
+          <p><strong>Want the bigger picture first?</strong> My free <a href="/resources/hvac">HVAC Lead Playbook</a> covers getting found on Google, answering calls and following up, step by step.</p>
+        </aside>
+
+        <h2 id="group-2">Turning estimates and past jobs into booked work</h2>
+
+        <h3 id="agent-4">4. Replacement estimate follow-up agent</h3>
+        <p><strong>The problem:</strong> A homeowner received a replacement estimate and said they'd think about it. Your team gets busy with service calls, and nobody follows up until the customer has already chosen someone else.</p>
+        <p><strong>The agent I'd build:</strong> A follow-up workflow that checks in on open estimates on a schedule you set and sorts the replies so the right person sees them.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>It starts when an estimate card moves to "Estimate Sent."</li>
+          <li>It sends a few spaced messages using wording you've approved.</li>
+          <li>It reads replies and classifies them as ready to proceed, a question, not now, or stop.</li>
+          <li>It moves ready customers to the next stage and assigns questions about price or scope to the estimator.</li>
+          <li>It stops when the job is won or lost, or when the customer opts out.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-hvac/04-estimate-follow-up-pipeline.webp" alt="Pipeline board with columns for New Lead, Estimate Sent, Follow-Up Needed and Won, with one estimate card flagged with a customer question about equipment" width="1200" height="750" loading="lazy">
+          <figcaption>Example demo: replacement estimate follow-up pipeline. Fictional customers.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-hvac/video-03-estimate-pipeline-poster.webp" width="1200" height="750" aria-label="Demo video: a customer replies to an estimate follow-up, the card moves from Estimate Sent to Follow-Up Needed and then to Won, and a task appears for the office">
+            <source src="/assets/blog/ai-agents-for-hvac/video-03-estimate-pipeline.mp4" type="video/mp4">
+          </video>
+          <figcaption>Example demo video: a customer replies "Can we go ahead next week?", the card moves on, and the office gets a task.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Follow-up should feel helpful, not pushy. Keep the number of messages small, and stop as soon as the customer says no or asks to stop. Pricing and financing questions belong with your estimator, not the automation.</p>
+        <p>Follow-up is part of the wider system on the <a href="/hvac-marketing">HVAC marketing</a> page.</p>
+
+        <h3 id="agent-5">5. Seasonal maintenance reminder agent</h3>
+        <p><strong>The problem:</strong> Past customers may be due for a spring or fall tune-up, but reminding them depends on someone remembering to pull a list. In busy weeks, that list doesn't get pulled.</p>
+        <p><strong>The agent I'd build:</strong> A seasonal outreach workflow that contacts eligible past customers and helps them book maintenance.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>It selects contacts based on a recorded due date or the season you choose, and leaves out anyone who opted out.</li>
+          <li>It sends a heating reminder in fall or a cooling reminder in spring.</li>
+          <li>It answers routine scheduling questions or offers booking windows.</li>
+          <li>It records the appointment request and updates the contact.</li>
+          <li>It flags customers who mention a new repair problem so they go through normal service intake.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-hvac/05-seasonal-maintenance-reminder.webp" alt="Fall heating maintenance reminder email next to a phone showing the SMS version, where the customer picks Thursday afternoon from two offered windows" width="1200" height="750" loading="lazy">
+          <figcaption>Example demo: seasonal maintenance reminder by email and SMS. Fictional customer.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Only contact people who have a relationship with your company and haven't opted out, and check the messaging rules that apply to you. If you sell maintenance plans, keep plan renewals separate from general tune-up reminders so customers don't get confusing messages.</p>
+        <p>Seasonal campaigns fit alongside the other work on <a href="/hvac-marketing">HVAC marketing</a>.</p>
+
+        <h2 id="group-3">Follow-through after booking</h2>
+
+        <h3 id="agent-6">6. Appointment confirmation and reminder workflow</h3>
+        <p><strong>The problem:</strong> Customers forget the visit, or nobody is home when the technician arrives. Each missed visit costs the crew time that could have gone to another job.</p>
+        <p><strong>The agent I'd build:</strong> A booking confirmation and reminder workflow. Most of it is rule-based, and the AI part is reading the customer's reply and routing it to the right person.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>It sends a confirmation when an appointment is booked.</li>
+          <li>It sends reminders at the times you choose and asks the customer to confirm or reschedule.</li>
+          <li>It updates the record when the customer confirms.</li>
+          <li>It offers rescheduling or creates an office task when the customer needs a change.</li>
+          <li>It sends a cancellation or technician-delay update only when your team enters that change.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-hvac/06-appointment-confirmation-reminders.webp" alt="Office schedule for the next day listing four visits marked confirmed, awaiting response or reschedule requested, next to the four steps of the reminder workflow" width="1200" height="750" loading="lazy">
+          <figcaption>Example demo: appointment confirmation and reminder workflow. Fictional customers.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Don't send reminders that conflict with other messages, like an estimate follow-up going to someone who already booked. And never let the system announce a delay on its own; only your team knows when a technician is running late.</p>
+        <p>Reminders are one part of the follow-up system described on <a href="/hvac-marketing">HVAC marketing</a>.</p>
+
+        <h3 id="agent-7">7. Review request and reply drafting agent</h3>
+        <p><strong>The problem:</strong> The job is finished, but your technicians move on to the next one and asking for a review gets forgotten. When reviews do come in, replies often don't.</p>
+        <p><strong>The agent I'd build:</strong> A post-job workflow that asks customers for reviews and drafts replies for your approval.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>It starts when your team marks the job completed.</li>
+          <li>It sends the same review request to every customer, without filtering by satisfaction or offering incentives.</li>
+          <li>It sends at most one reminder and stops if the customer opts out.</li>
+          <li>It drafts a short public reply to new reviews, where review access is connected.</li>
+          <li>It holds the draft for approval and notifies you about complaints so a person can respond.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-hvac/07-review-request-reply-draft.webp" alt="Phone showing a review request text sent after a job was marked completed, next to an internal approval card with a sample review and a draft reply waiting for approval" width="1200" height="750" loading="lazy">
+          <figcaption>Example demo: review request and reply drafting agent. Fictional customer and sample review.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Don't send review requests only to customers you think were happy, and don't offer anything in return for a review. Review platforms have rules against that. Keep drafted replies free of private details about the job or the customer.</p>
+        <p>Reputation work is covered on the <a href="/hvac-marketing">HVAC marketing</a> page.</p>
+
+        <h2 id="rollout">How to roll this out</h2>
+        <p>I'd start with missed calls. It's usually the easiest gap to see, and it's easy to test.</p>
+        <ol class="steps">
+          <li><strong>Review your recent call log.</strong> Look at when calls are missed: during jobs, at lunch, after hours, on weekends.</li>
+          <li><strong>Decide which calls go where.</strong> Choose which missed calls get a text back and which calls should be answered by the voice agent.</li>
+          <li><strong>Write the messages in your own words.</strong> Approve the questions, the booking windows and the escalation rules before anything goes live.</li>
+          <li><strong>Test both paths.</strong> Call your own number from a phone the system doesn't know, once during the day and once after hours, and follow the conversation as a customer would.</li>
+          <li><strong>Add the next agent.</strong> Once the first response is reliable, add estimate follow-up, then reminders and review requests.</li>
+        </ol>
+        <p>After launch, track a few simple numbers in your own account: how many calls were missed, how many missed callers replied, how many inquiries became booked visits, how many open estimates got a follow-up, and how many threads needed a person to step in. Compare them month to month for your own business rather than against someone else's numbers.</p>
+
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Letting the agent promise arrival times it can't see.</strong> Offer windows and let a person confirm.</li>
+          <li><strong>Using one generic message for everything.</strong> An urgent no-heat call and a seasonal tune-up need different questions and different urgency.</li>
+          <li><strong>Not stopping follow-up after booking.</strong> A customer who just booked shouldn't keep getting "still thinking about it?" messages.</li>
+          <li><strong>Automating too much at once.</strong> Start with one gap, test it, then add the next.</li>
+          <li><strong>Leaving no owner for the replies.</strong> Every automated thread needs a person who checks it.</li>
+        </ul>
+
+        <h2 id="next-step">Where I'd start in your business</h2>
+        <p>Want to see where I'd start in your business? <a href="/#book">Book a call</a>. If you'd rather work through your marketing yourself, download the free <a href="/resources/hvac">HVAC Lead Playbook</a>. If you want a quick look at where leads may be slipping, the <a href="/hvac-funnel">HVAC audit page</a> is a good place to start.</p>
+
+        <h2 id="faq">Questions HVAC owners ask</h2>
+        <div class="faq-item"><h3>What should an HVAC company automate first?</h3><p>I'd start with missed calls. Check your call log, decide which calls get a text back and which go to a voice agent, and test both paths before adding follow-up, reminders or review requests.</p></div>
+        <div class="faq-item"><h3>What is the difference between an AI receptionist and missed-call text back?</h3><p>An AI receptionist answers the call itself and talks with the caller. Missed-call text back sends a text after a call goes unanswered. Many companies use both: voice for calls you want answered live, text as the backup.</p></div>
+        <div class="faq-item"><h3>Can the system tell an urgent call from a routine maintenance request?</h3><p>It can ask the urgency questions you approve, such as whether anyone is without heat, and flag the summary as urgent. Your team still decides how to respond, and suspected gas leaks are directed to emergency services.</p></div>
+        <div class="faq-item"><h3>Will this work with the scheduling software my HVAC company already uses?</h3><p>It depends on your setup. Some connections are straightforward and others need a workaround, so I confirm what your software supports before building anything.</p></div>
+        <div class="faq-item"><h3>Does the AI give customers repair prices or technical advice?</h3><p>It shouldn't. I'd limit it to collecting details, answering approved FAQs and offering booking windows. Prices, diagnoses and scope questions go to your team.</p></div>
+        <div class="faq-item"><h3>How do customers stop receiving automated texts?</h3><p>Each automated text should include an opt-out line, such as "Reply STOP to opt out." When a customer opts out, the follow-up for that contact stops.</p></div>
+
+        <div class="author-bio">
+          <p><strong>About the author:</strong> Zain is the founder of <a href="/about">Scalura</a>, where he builds marketing and follow-up systems for HVAC, plumbing, roofing, remodeling, dental and medical businesses. Connect on <a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        </div>
+
+        <h2>More from the blog</h2>
+        <p>For the text itself, read <a href="/blog/missed-call-text-back">missed call text back for contractors</a>. For the search side, see the <a href="/blog/roofing-seo-guide">roofing SEO guide</a> or <a href="/blog/dental-marketing-ideas">dental marketing ideas</a>. The service page for this trade is <a href="/hvac-marketing">HVAC marketing</a>.</p>
+
+        </div>
+      </section>
+      </article>
+      <div class="container">
+        <section class="cta-band" aria-labelledby="cta-title">
+          <h2 id="cta-title">See where an AI agent would help your HVAC company</h2>
+          <p>Book a 30-minute call and we'll look at where your calls and follow-ups are getting stuck. Or download the free HVAC Lead Playbook.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="/#book">Book the 30-minute call</a>
+            <a class="btn btn-secondary" href="/resources/hvac">Get the free HVAC playbook</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    </main>
+<footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="brand-logo">
+            <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475" style="height:38px;" loading="lazy" decoding="async">
+            <span class="logo-text-block">
+              <span class="logo-title" style="color:#fff;">SCALURA</span>
+              <span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span>
+            </span>
+          </a>
+          <p>Growth systems for HVAC, plumbing, roofing, remodeling, dental practices, and medical clinics. One setup for the website, Google Business Profile, missed-call text-back, reviews, and follow-up.</p>
+          <p style="margin-top:10px;color:#fff;font-weight:600;">1(813) 796-7646</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Industries</p>
+          <ul>
+            <li><a href="/industries">All industries</a></li>
+            <li><a href="/hvac-marketing">HVAC contractors</a></li>
+            <li><a href="/plumbing-marketing">Plumbing</a></li>
+            <li><a href="/roofing-marketing">Roofing</a></li>
+            <li><a href="/home-remodeling-marketing">Home remodeling</a></li>
+            <li><a href="/dental-marketing">Dental practices</a></li>
+            <li><a href="/medical-practice-marketing">Medical clinics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">The system</p>
+          <ul>
+            <li><a href="/ai-receptionist">AI receptionist</a></li>
+            <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
+            <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+            <li><a href="/#services">Websites and follow-up</a></li>
+            <li><a href="/#tiers">Pricing</a></li>
+            <li><a href="/hvac-funnel">HVAC audit page</a></li>
+            <li><a href="/dental-funnel">Clinic audit page</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Company</p>
+          <ul>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/#real-results">Results</a></li>
+            <li><a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">Founder LinkedIn</a></li>
+            <li><a href="/#book">Book a strategy call</a></li>
+            <li><a href="mailto:connect@scalura.com">connect@scalura.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Scalura</div>
+        <div>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-sticky-bar">
+    <a href="tel:18137967646" style="background:#1A3C8F;color:#fff;">Call Now</a>
+    <a href="/#book" style="background:#F6A623;color:#1A202C;">Book a Call</a>
+  </div>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
+  <script src="/assets/founder-avatar.js?v=4" defer></script>
+  <script src="/assets/nav-drawer.js?v=4" defer></script>
+</body>
+</html>
