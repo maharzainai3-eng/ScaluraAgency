@@ -59,6 +59,7 @@
 .nav-pill:hover .nav-pill__grow,
 .nav-pill:focus-within .nav-pill__grow,
 .nav-pill.is-open .nav-pill__grow,
+.nav-pill.is-expanded .nav-pill__grow,
 .nav-pill.is-reduced .nav-pill__grow {
   grid-template-columns: 1fr;
 }
@@ -72,16 +73,19 @@
 .nav-pill:hover .nav-pill__grow-inner,
 .nav-pill:focus-within .nav-pill__grow-inner,
 .nav-pill.is-open .nav-pill__grow-inner,
+.nav-pill.is-expanded .nav-pill__grow-inner,
 .nav-pill.is-reduced .nav-pill__grow-inner {
   overflow: visible;
 }
 .nav-pill:hover .nav-pill__word,
 .nav-pill:focus-within .nav-pill__word,
 .nav-pill.is-open .nav-pill__word,
+.nav-pill.is-expanded .nav-pill__word,
 .nav-pill.is-reduced .nav-pill__word { display: inline; }
 .nav-pill:hover .nav-pill__hint,
 .nav-pill:focus-within .nav-pill__hint,
 .nav-pill.is-open .nav-pill__hint,
+.nav-pill.is-expanded .nav-pill__hint,
 .nav-pill.is-reduced .nav-pill__hint { display: none; }
 .nav-pill__hint {
   font-size: 13px;
