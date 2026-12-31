@@ -47,12 +47,23 @@
   if (pill) {
     var skipHoverClick = false;
     var touchClick = false;
+    var holdPanels = false;
+    function pillShown() {
+      return pill.classList.contains('is-expanded') || pill.classList.contains('is-open') || pill.classList.contains('is-reduced');
+    }
     pill.addEventListener('pointerdown', function (event) {
       touchClick = event.pointerType === 'touch' || event.pointerType === 'pen';
+      holdPanels = true;
+    });
+    document.addEventListener('pointerup', function () {
+      window.setTimeout(function () { holdPanels = false; }, 0);
+    });
+    document.addEventListener('pointercancel', function () {
+      holdPanels = false;
     });
     pill.addEventListener('click', function (event) {
       var menuTarget = event.target.closest('.nav-pill__link, .nav-pill__btn, .nav-pill__panel a');
-      if (touchClick && !pill.classList.contains('is-expanded') && !pill.classList.contains('is-open') && !menuTarget) {
+      if (touchClick && !pillShown() && !menuTarget) {
         event.preventDefault();
         pill.classList.add('is-expanded');
         return;
@@ -97,6 +108,7 @@
       if (open) open.focus();
     });
     pill.addEventListener('focusout', function (event) {
+      if (holdPanels) return;
       if (pill.contains(event.relatedTarget)) return;
       closePanels();
     });
