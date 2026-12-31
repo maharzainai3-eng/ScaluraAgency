@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
+  <script>
+(function(){try{var t=localStorage.getItem("scalura-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HVAC, Plumbing &amp; Dental Marketing | Scalura</title>
@@ -1396,6 +1399,136 @@
       text-decoration: underline;
     }
 
+    /* Inside a Scalura growth system. Real client results stay in the HTML comment below the cards. */
+    .selected-results {
+      background: var(--bg-page);
+      padding: 72px 0 0;
+    }
+    .selected-results h2 {
+      color: var(--text-dark);
+    }
+    .results-note {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .result-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .result-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .result-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .example-badge {
+      flex-shrink: 0;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .result-shot {
+      background: #F8FAFF;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0;
+    }
+    .result-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .result-shot figcaption {
+      padding: 8px 12px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+    .result-stat {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .result-stat span {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .result-stat strong {
+      display: block;
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .result-client {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .result-copy p {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .result-copy p:last-child { margin-bottom: 0; }
+    .setup-checks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .setup-checks li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .setup-checks li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .result-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+    }
     .other-projects h2 { font-size: 28px; }
 
     /* Section 7: Real Testimonials */
@@ -2158,28 +2291,24 @@
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
+<link rel="stylesheet" href="/assets/site-nav.css?v=8">
+  <link rel="stylesheet" href="/assets/theme.css?v=6">
 </head>
 <body>
 
   <!-- Sticky Header -->
-  <header>
-    <a href="tel:18137967646" class="mobile-call-topbar">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      Tap to Call Direct: <span>1(813) 796-7646</span>
-    </a>
+  <header class="site-header">
+    <a href="tel:18137967646" class="mobile-call-topbar">Tap to Call Direct: <span>1(813) 796-7646</span></a>
     <div class="header-main-bar">
       <div class="container nav-wrapper">
         <a href="/" class="brand-logo">
-          <img src="assets/logo_icon.png" alt="Scalura" width="287" height="475" />
-          <div class="logo-text-block">
-            <span class="logo-title">SCALURA</span>
-            <span class="logo-sub">Growth Systems</span>
-          </div>
+          <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475">
+          <span class="logo-text-block"><span class="logo-title">SCALURA</span><span class="logo-sub">Growth Systems</span></span>
         </a>
         <ul class="nav-links">
-          <li><a href="#mechanism">How It Works</a></li>
-          <li><a href="#services">The System</a></li>
-          <li><a href="#tiers">Offer Tiers</a></li>
+          <li><a href="/ai-voice-agent">AI Voice</a></li>
+          <li><a href="/ai-chatbot">AI Chat</a></li>
+          <li><a href="/branding-rebranding">Branding</a></li>
           <li><a href="/industries">Industries</a></li>
           <li><a href="/resources">Resources</a></li>
           <li><a href="/blog">Blog</a></li>
@@ -2187,72 +2316,97 @@
           <li><a href="/contact">Contact</a></li>
         </ul>
         <div class="nav-cta">
-          <a href="tel:18137967646" class="phone-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            1(813) 796-7646
-          </a>
-          <a href="#book" class="btn btn-primary" style="padding: 10px 18px; font-size: 13px;">Book Call</a>
-          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <a href="tel:18137967646" class="phone-pill">1(813) 796-7646</a>
+          <a href="#book" class="btn btn-primary">Book Call</a>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg><svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
         </div>
       </div>
     </div>
   </header>
-
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
-    <div class="drawer-top">
-      <a href="/" class="brand-logo">
-        <img src="assets/logo_icon.png" alt="Scalura" width="287" height="475" style="height: 34px; border-radius: 4px;" />
-        <div class="logo-text-block">
-          <span class="logo-title" style="color: #FFFFFF;">SCALURA</span>
-          <span class="logo-sub" style="color: var(--sky);">Growth Systems</span>
+  <nav class="nav-pill" id="navPill" aria-label="On this site" hidden>
+    <a class="nav-pill__logo" href="/" aria-label="Scalura home"><img src="/assets/logo_icon.png" alt="" width="40" height="40"><span class="nav-pill__word">SCALURA</span></a>
+    <span class="nav-pill__hint">Menu</span>
+    <div class="nav-pill__grow"><div class="nav-pill__grow-inner">
+      <div class="nav-pill__item">
+        <button type="button" class="nav-pill__btn" aria-expanded="false" aria-controls="pill-industries">Industries</button>
+        <div class="nav-pill__panel" id="pill-industries" hidden><div class="nav-pill__panel-card"><a href="/hvac-marketing">HVAC<span>AI receptionist for HVAC calls</span></a>
+<a href="/plumbing-marketing">Plumbing<span>After-hours emergencies and slower quotes</span></a>
+<a href="/roofing-marketing">Roofing<span>Storm leaks and replacement estimates</span></a>
+<a href="/home-remodeling-marketing">Remodeling<span>Consults and long quotes</span></a>
+<a href="/dental-marketing">Dental<span>AI receptionist for dental offices</span></a>
+<a href="/medical-practice-marketing">Medical clinics<span>After-hours appointment requests</span></a>
+<a href="/industries">All industries<span>The six guides in one place</span></a></div></div>
+      </div>
+      <div class="nav-pill__item">
+        <button type="button" class="nav-pill__btn" aria-expanded="false" aria-controls="pill-services">Services</button>
+        <div class="nav-pill__panel" id="pill-services" hidden><div class="nav-pill__panel-card"><a href="/ai-voice-agent">AI Voice Agent<span>24/7 AI receptionist for calls</span></a>
+<a href="/ai-receptionist">AI Receptionist<span>Calls answered when the team is busy</span></a>
+<a href="/ai-receptionist-for-hvac">AI Receptionist for HVAC<span>24/7 call answering for HVAC companies</span></a>
+<a href="/ai-receptionist-for-plumbers">AI Receptionist for Plumbers<span>Answering for plumbing calls</span></a>
+<a href="/ai-receptionist-for-dental-offices">AI Receptionist for Dental Offices<span>Front desk for dental offices</span></a>
+<a href="/ai-chatbot">AI Chatbot<span>Website, SMS, and social chat</span></a>
+<a href="/branding-rebranding">Branding &amp; Rebranding<span>Logo, colors, and one look everywhere</span></a>
+<a href="/missed-call-text-back">Missed-call text-back<span>Two-way SMS when a call is missed</span></a>
+<a href="#services">The full system<span>Website, Google, and follow-up</span></a></div></div>
+      </div>
+      <a class="nav-pill__link" href="#results">Results</a>
+      <a class="btn btn-primary nav-pill__cta" href="#book">$500 audit</a>
+    </div></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg><svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+  </nav>
+  <div class="layer-drawer" id="mobileNavDrawer" hidden>
+    <div class="layer-drawer__viewport">
+      <section class="layer-drawer__layer is-current" data-layer="root" aria-label="Menu">
+        <div class="layer-drawer__top">
+          <a href="/" class="brand-logo"><img src="/assets/logo_icon.png" alt="" width="287" height="475"><span class="logo-text-block"><span class="logo-title">SCALURA</span><span class="logo-sub">Growth Systems</span></span></a>
+          <button type="button" class="layer-drawer__close" data-layer-close>Close</button>
         </div>
-      </a>
-      <button type="button" class="drawer-close-btn" id="closeNavDrawer" aria-label="Close menu">&times;</button>
+        <ul class="layer-drawer__list">
+          <li><button type="button" data-layer-open="industries" aria-expanded="false" aria-controls="layer-industries">Industries <span aria-hidden="true">›</span></button></li>
+          <li><button type="button" data-layer-open="services" aria-expanded="false" aria-controls="layer-services">Services <span aria-hidden="true">›</span></button></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="#book">Book the $500 audit</a></li>
+        </ul>
+      </section>
+      <section class="layer-drawer__layer" data-layer="industries" id="layer-industries" aria-label="Industries">
+        <div class="layer-drawer__top">
+          <button type="button" class="layer-drawer__back" data-layer-back>Back</button>
+          <button type="button" class="layer-drawer__close" data-layer-close>Close</button>
+        </div>
+        <ul class="layer-drawer__list"><li><a href="/hvac-marketing">HVAC<small>AI receptionist for HVAC calls</small></a></li>
+<li><a href="/plumbing-marketing">Plumbing<small>After-hours emergencies and slower quotes</small></a></li>
+<li><a href="/roofing-marketing">Roofing<small>Storm leaks and replacement estimates</small></a></li>
+<li><a href="/home-remodeling-marketing">Remodeling<small>Consults and long quotes</small></a></li>
+<li><a href="/dental-marketing">Dental<small>AI receptionist for dental offices</small></a></li>
+<li><a href="/medical-practice-marketing">Medical clinics<small>After-hours appointment requests</small></a></li>
+<li><a href="/industries">All industries<small>The six guides in one place</small></a></li></ul>
+      </section>
+      <section class="layer-drawer__layer" data-layer="services" id="layer-services" aria-label="Services">
+        <div class="layer-drawer__top">
+          <button type="button" class="layer-drawer__back" data-layer-back>Back</button>
+          <button type="button" class="layer-drawer__close" data-layer-close>Close</button>
+        </div>
+        <ul class="layer-drawer__list"><li><a href="/ai-voice-agent">AI Voice Agent<small>24/7 AI receptionist for calls</small></a></li>
+<li><a href="/ai-receptionist">AI Receptionist<small>Calls answered when the team is busy</small></a></li>
+<li><a href="/ai-receptionist-for-hvac">AI Receptionist for HVAC<small>24/7 call answering for HVAC companies</small></a></li>
+<li><a href="/ai-receptionist-for-plumbers">AI Receptionist for Plumbers<small>Answering for plumbing calls</small></a></li>
+<li><a href="/ai-receptionist-for-dental-offices">AI Receptionist for Dental Offices<small>Front desk for dental offices</small></a></li>
+<li><a href="/ai-chatbot">AI Chatbot<small>Website, SMS, and social chat</small></a></li>
+<li><a href="/branding-rebranding">Branding &amp; Rebranding<small>Logo, colors, and one look everywhere</small></a></li>
+<li><a href="/missed-call-text-back">Missed-call text-back<small>Two-way SMS when a call is missed</small></a></li>
+<li><a href="#services">The full system<small>Website, Google, and follow-up</small></a></li></ul>
+      </section>
     </div>
-    <ul class="drawer-links">
-      <li><a href="#mechanism">How It Works</a></li>
-      <li><a href="#services">The System</a></li>
-      <li><a href="#tiers">Offer Tiers &amp; Pricing</a></li>
-      <li class="drawer-group">
-        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerServicesPanel">Services <span class="drawer-chevron" aria-hidden="true"></span></button>
-        <div class="drawer-sub" id="drawerServicesPanel">
-          <ul>
-          <li><a href="/ai-receptionist">AI Receptionist</a></li>
-          <li><a href="/ai-chatbot">AI Chatbot</a></li>
-          <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
-          <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
-          <li><a href="/hvac-funnel">HVAC Audit</a></li>
-          <li><a href="/dental-funnel">Clinic Audit</a></li>
-          </ul>
-        </div>
-      </li>
-      <li class="drawer-group">
-        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerIndustriesPanel">Industries <span class="drawer-chevron" aria-hidden="true"></span></button>
-        <div class="drawer-sub" id="drawerIndustriesPanel">
-          <ul>
-          <li><a href="/industries">All Industries</a></li>
-          <li><a href="/hvac-marketing">HVAC</a></li>
-          <li><a href="/plumbing-marketing">Plumbing</a></li>
-          <li><a href="/roofing-marketing">Roofing</a></li>
-          <li><a href="/home-remodeling-marketing">Home Remodeling</a></li>
-          <li><a href="/dental-marketing">Dental</a></li>
-          <li><a href="/medical-practice-marketing">Medical Clinics</a></li>
-          </ul>
-        </div>
-      </li>
-      <li><a href="/resources">Resources</a></li>
-      <li><a href="/blog">Blog</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-    <div class="drawer-ctas">
-      <a href="#book" class="btn btn-primary" style="width: 100%;">Get My Free Lead Audit →</a>
-      <a href="tel:18137967646" class="btn btn-secondary" style="width: 100%; background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.25);">📞 Call 1(813) 796-7646</a>
-    </div>
+    <a class="layer-drawer__call" href="tel:18137967646">Call 1 (813) 796-7646</a>
   </div>
+
 
   <!-- SECTION 1: HERO -->
   <section class="hero-section">
@@ -2521,7 +2675,36 @@
         <p>Your website, Google presence, ads, and follow-up must work as one unit. <strong>No disconnected freelancers. No dropped calls.</strong></p>
       </div>
 
-      <div class="services-grid">
+<div class="offer-pair" id="ai-offers">
+        <a class="offer-card" href="/ai-voice-agent">
+          <span class="offer-kicker">High-converting offer</span>
+          <h3>AI Voice Agent</h3>
+          <p>A 24/7 AI receptionist that answers calls, qualifies the lead, books the job or appointment on the calendar, texts a follow-up, and hands the conversation to your staff. It covers after-hours and missed calls.</p>
+          <span class="offer-points">Answers · Qualifies · Books · Texts · Hands off</span>
+          <span class="offer-link">See the AI voice agent →</span>
+        </a>
+        <a class="offer-card" href="/ai-chatbot">
+          <span class="offer-kicker">High-converting offer</span>
+          <h3>AI Chatbot</h3>
+          <p>Website, SMS, Facebook, and Instagram chat that answers common questions, captures the lead, offers an appointment, and follows up if the conversation goes quiet.</p>
+          <span class="offer-points">FAQs · Leads · Booking · Follow-up</span>
+          <span class="offer-link">See the AI chatbot →</span>
+        </a>
+        <a class="offer-card" href="/branding-rebranding">
+          <span class="offer-kicker">High-converting offer</span>
+          <h3>Branding &amp; Rebranding</h3>
+          <p>A name, logo, and colors that match on the website, the Google Business Profile, and the trucks or the office. For HVAC, plumbing, roofing, remodeling, dental, and medical practices.</p>
+          <span class="offer-points">Logo · Colors · Guidelines · Rollout</span>
+          <span class="offer-link">See branding and rebranding →</span>
+        </a>
+      </div>
+      <!-- Replace /assets/showcase/voice/call-flow.webp and /assets/showcase/chat/conversation.webp when real examples exist. Do not add an answer rate before then. -->
+      <div class="showcase-grid two" style="margin-bottom:28px;">
+        <figure class="showcase-card"><img src="/assets/showcase/voice/call-flow.webp" width="1100" height="760" alt="Sample design of an AI receptionist call, with a handoff to staff" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample call flow. A person still confirms the visit. Not a recorded call.</figcaption></figure>
+        <figure class="showcase-card"><img src="/assets/showcase/chat/conversation.webp" width="900" height="860" alt="Sample design of a website chat asking about a cleaning visit" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample website chat. Not a real patient conversation.</figcaption></figure>
+      </div>
+
+            <div class="services-grid">
         <!-- Service 1: Conversion Websites -->
         <div class="service-card">
           <div class="service-card-top">
@@ -2872,6 +3055,82 @@
     </div>
   </section>
 
+  <!--
+    Future case studies. Do not publish a client name, city, number, or quote until it is real.
+    <article class="result-card">
+      <span class="result-kicker">Industry</span>
+      <h3 class="result-title">Real result title</h3>
+      <figure class="result-shot"><img src="" alt="" width="900" height="1400"><figcaption></figcaption></figure>
+      <p>Client, city, what changed, and the verified result.</p>
+    </article>
+  -->
+  <section class="selected-results" id="growth-system" aria-label="Inside a Scalura growth system">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">The system</span>
+        <h2>Inside a Scalura growth system</h2>
+        <p class="results-note">What we set up for your business, from the missed call to the visit on the calendar.</p>
+      </div>
+      <div class="result-grid">
+        <article class="result-card">
+          <span class="result-kicker">HVAC</span>
+          <h3 class="result-title">Missed calls turn into booked jobs</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/hvac.webp" width="900" height="1400" alt="Missed-call text and a service visit for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          <figure class="result-shot"><img src="/assets/proof/google-hvac-page-one.webp" width="1080" height="936" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for hvac marketing agency. Results vary by location and device.</figcaption></figure>
+          <p>When nobody answers, a text asks what is wrong and a service visit lands on the calendar. Someone on your team still confirms the time.</p>
+          <ul class="setup-checks"><li>Missed-call text-back</li><li>A visit on the calendar</li><li>Staff confirm the job</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Plumbing</span>
+          <h3 class="result-title">Emergency calls reach the person on call</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/plumbing.webp" width="900" height="1400" alt="Voice agent routing a plumbing call for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>The voice agent asks whether water is actively leaking, then routes a flood differently from a faucet.</p>
+          <ul class="setup-checks"><li>AI voice agent</li><li>Emergency versus a faucet</li><li>Handoff to the person on call</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Roofing</span>
+          <h3 class="result-title">Storm leads get a follow-up</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/roofing.webp" width="900" height="1400" alt="Storm lead form and follow-up for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>A leak inquiry is captured, a visit is offered, and the thread stays with your team until someone confirms it.</p>
+          <ul class="setup-checks"><li>Storm-lead form</li><li>Follow-up sequence</li><li>Staff confirm the visit</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Remodeling</span>
+          <h3 class="result-title">Quote requests stay in one pipeline</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/remodeling.webp" width="900" height="1400" alt="Quote pipeline for a remodeling consult" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>A kitchen or bath consult moves from new, to quoted, to waiting, so the longer sale is not a note on a desk.</p>
+          <ul class="setup-checks"><li>Quote request pipeline</li><li>Follow-up after the quote</li><li>Staff own the next step</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Dental</span>
+          <h3 class="result-title">New visits and a reminder after</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/dental.webp" width="900" height="1400" alt="Dental visit request and reminder texts for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          <figure class="result-shot"><img src="/assets/proof/google-dental-page-one.webp" width="1080" height="912" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for dental marketing agency. Results vary by location and device.</figcaption></figure>
+          <p>A cleaning request comes in online, and a reminder text goes out before the visit. A person at the practice confirms the book.</p>
+          <ul class="setup-checks"><li>Online visit request</li><li>Reminder text</li><li>Staff confirm the book</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Medical clinics</span>
+          <h3 class="result-title">Appointment requests without a chart</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/medical.webp" width="900" height="1400" alt="Clinic visit request and reminder for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>A new or follow-up visit request is captured, and a reminder goes out before the visit. Health history stays with the practice.</p>
+          <ul class="setup-checks"><li>Visit request</li><li>Appointment reminder</li><li>No health history in the text</li></ul>
+        </article>
+        <article class="result-card">
+          <span class="result-kicker">Pharmacies</span>
+          <h3 class="result-title">After-hours refill questions get a reply</h3>
+          <figure class="result-shot"><img src="/assets/showcase/systems/pharmacy.webp" width="900" height="1400" alt="After-hours pharmacy chat for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          
+          <p>A chatbot takes the refill question when the counter is closed and hands it to the pharmacy team. It does not give a clinical answer.</p>
+          <ul class="setup-checks"><li>After-hours chat</li><li>Refill inquiry</li><li>Handoff to the pharmacy team</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
   <section class="ask-section" id="results" aria-labelledby="ask-title">
     <div class="container">
       <p class="ask-kicker ask-reveal">Running a local service business?</p>
@@ -3324,6 +3583,9 @@
             <li><a href="#services">High-Speed Websites</a></li>
             <li><a href="/ai-receptionist">AI receptionist</a></li>
             <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
+            <li><a href="/ai-voice-agent">AI Voice Agent</a></li>
+            <li><a href="/ai-chatbot">AI Chatbot</a></li>
+            <li><a href="/branding-rebranding">Branding &amp; Rebranding</a></li>
             <li><a href="#services">Google Business Profile (GBP)</a></li>
             <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads and LSAs</a></li>
             <li><a href="#services">GoHighLevel CRM Workflows</a></li>
@@ -3384,6 +3646,7 @@
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
 
-  <script src="assets/nav-drawer.js?v=4" defer></script>
+<script src="/assets/site-nav.js?v=9" defer></script>
+  <script src="/assets/theme.js?v=2" defer></script>
 </body>
 </html>

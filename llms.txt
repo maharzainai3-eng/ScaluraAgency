@@ -6,6 +6,9 @@ Scalura does not publish client case studies for those trades or clinics. Phone 
 
 ## Services
 
+- [AI Voice Agent](https://scalura.com/ai-voice-agent): AI receptionist for HVAC and dental, and an AI voice agent for contractors. No published call counts.
+- [AI Chatbot](https://scalura.com/ai-chatbot): Website, SMS, Facebook, and Instagram chat for dental practices and contractors. Not a HIPAA product. No published chat counts.
+- [Branding and rebranding](https://scalura.com/branding-rebranding): Logo, colors, and a consistent look for HVAC, plumbing, roofing, remodeling, dental, and medical practices. No published rebrand results.
 - [AI receptionist](https://scalura.com/ai-receptionist): AI receptionist and voice agent for contractors and home services, including roofing. Served remotely in New York, Chicago, and Miami. No published price.
 - [AI receptionist for HVAC](https://scalura.com/ai-receptionist-for-hvac): 24/7 call answering for HVAC companies. No published price and no HIPAA claim.
 - [AI receptionist for dental offices](https://scalura.com/ai-receptionist-for-dental-offices): AI front desk for dental offices. Does not claim HIPAA compliance.
