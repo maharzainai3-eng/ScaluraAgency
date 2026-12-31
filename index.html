@@ -1493,6 +1493,20 @@
       color: var(--text-muted);
       text-align: center;
     }
+    .system-reel-toggle {
+      display: block;
+      width: calc(100% - 24px);
+      margin: 0 12px 12px;
+      border: 1px solid var(--card-border);
+      background: #FFFFFF;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .result-stat {
       background: #EFF6FF;
       border: 1px solid #BFDBFE;
@@ -3097,11 +3111,12 @@
         <p class="results-note">What we set up for your business, from the missed call to the visit on the calendar.</p>
       </div>
       <figure class="system-reel">
-        <video class="system-reel-video" autoplay muted loop playsinline preload="none" poster="/assets/showcase/ghl/annotated-loop-poster.webp" width="960" height="960" aria-label="Looping annotated screenshots of the Scalura GoHighLevel build for HVAC, plumbing, roofing, and remodeling">
-          <source src="/assets/showcase/ghl/annotated-loop.webm" type="video/webm">
-          <source src="/assets/showcase/ghl/annotated-loop.mp4" type="video/mp4">
-          <img src="/assets/showcase/ghl/annotated-loop.gif" width="960" height="960" alt="Annotated real screenshots from the Scalura GoHighLevel build, cycling through HVAC missed-call text-back, plumbing lead follow-up, roofing storm-lead emails, and a remodeling quote pipeline" loading="lazy" decoding="async">
+        <video class="system-reel-video" muted loop playsinline preload="none" poster="/assets/showcase/ghl/annotated-loop-poster.webp?v=2" width="960" height="960" aria-label="Looping annotated screenshots of the Scalura GoHighLevel build for HVAC, plumbing, roofing, and remodeling">
+          <source src="/assets/showcase/ghl/annotated-loop.webm?v=2" type="video/webm">
+          <source src="/assets/showcase/ghl/annotated-loop.mp4?v=2" type="video/mp4">
+          <img src="/assets/showcase/ghl/annotated-loop.gif?v=2" width="960" height="960" alt="Annotated real screenshots from the Scalura GoHighLevel build, cycling through HVAC missed-call text-back, plumbing lead follow-up, roofing storm-lead emails, and a remodeling quote pipeline" loading="lazy" decoding="async">
         </video>
+        <button type="button" class="system-reel-toggle" aria-pressed="false">Pause screenshots</button>
         <figcaption>Real screenshots from our GoHighLevel build</figcaption>
       </figure>
       <div class="result-grid">
@@ -3164,17 +3179,41 @@
   <script>
     (function () {
       var video = document.querySelector(".system-reel-video");
+      var toggle = document.querySelector(".system-reel-toggle");
       if (!video) return;
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) {
-        video.removeAttribute("autoplay");
-        video.pause();
-        return;
+      var userPaused = reduce;
+      var inView = false;
+      function setToggle(paused) {
+        if (!toggle) return;
+        toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+        toggle.textContent = paused ? "Play screenshots" : "Pause screenshots";
       }
       function playReel() {
+        if (userPaused) return;
         video.preload = "auto";
         var play = video.play();
         if (play && play.catch) play.catch(function () {});
+        setToggle(false);
+      }
+      function pauseReel() {
+        video.pause();
+        setToggle(true);
+      }
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          if (video.paused) {
+            userPaused = false;
+            playReel();
+          } else {
+            userPaused = true;
+            pauseReel();
+          }
+        });
+      }
+      if (reduce) {
+        pauseReel();
+        return;
       }
       if (!("IntersectionObserver" in window)) {
         playReel();
@@ -3182,7 +3221,8 @@
       }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) playReel();
+          inView = entry.isIntersecting;
+          if (inView) playReel();
           else video.pause();
         });
       }, { rootMargin: "200px 0px", threshold: 0.15 });
