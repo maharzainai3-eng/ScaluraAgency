@@ -168,6 +168,10 @@ header,
 .nav-pill__panel a:hover,
 .nav-pill__panel a:focus-visible { background: var(--surface-soft); }
 
+.blog-card,
+.resource-card,
+.soft-cta,
+.from-blog,
 .showcase-card,
 .offer-card,
 .book-embed,
@@ -263,6 +267,10 @@ html[data-theme="dark"] .scheduler-info p,
 html[data-theme="dark"] .info-card p,
 html[data-theme="dark"] .industry-tile p,
 html[data-theme="dark"] .showcase-card figcaption,
+html[data-theme="dark"] .blog-card p,
+html[data-theme="dark"] .resource-card p,
+html[data-theme="dark"] .inside-list li,
+html[data-theme="dark"] .page-photo figcaption,
 html[data-theme="dark"] .showcase-lead,
 html[data-theme="dark"] .pageone__lead,
 html[data-theme="dark"] .pageone__cap,
@@ -425,6 +433,12 @@ html[data-theme="dark"] .founder-chips li { background: #1B2A46; color: #9EC0F5;
 html[data-theme="dark"] .founder-cta-secondary { background: #141C2E; color: #9EC0F5; border-color: #3A4B6B; }
 html[data-theme="dark"] .founder-dot { border-color: #141C2E; }
 html[data-theme="dark"] .founder-booking { background: #fff; }
+
+html[data-theme="dark"] .blog-card .read-link,
+html[data-theme="dark"] .post-meta a { color: var(--link); }
+html[data-theme="dark"] .soft-cta,
+html[data-theme="dark"] .from-blog,
+html[data-theme="dark"] .page-photo { background: var(--card-bg); }
 
 html[data-theme="dark"] .privacy-card p,
 html[data-theme="dark"] .card p,
