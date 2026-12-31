@@ -572,6 +572,12 @@
       font-size: 17px;
       color: var(--text-muted);
     }
+    .section-header a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
     .problem-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1877,17 +1883,20 @@
       position: fixed;
       inset: 0;
       background: rgba(13, 36, 97, 0.98);
-      z-index: 9999;
+      z-index: 10040;
       flex-direction: column;
-      padding: 24px 20px 32px;
-      overflow-y: auto;
+      padding: 24px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      overflow: hidden;
     }
     .mobile-nav-drawer.is-open { display: flex; }
+    html.nav-drawer-open,
+    body.nav-drawer-open { overflow: hidden; }
     .drawer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 28px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
     }
     .drawer-close-btn {
       width: 42px;
@@ -1904,10 +1913,19 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 28px;
+      margin: 0 0 16px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
     }
-    .drawer-links a {
-      display: block;
+    .drawer-links a,
+    .drawer-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
       padding: 13px 14px;
       color: #FFFFFF;
       text-decoration: none;
@@ -1915,13 +1933,58 @@
       font-weight: 700;
       border-radius: 10px;
       background: rgba(255,255,255,0.05);
+      border: 0;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
     }
-    .drawer-links a:hover { background: rgba(79, 195, 247, 0.16); color: var(--sky); }
+    .drawer-links a:hover,
+    .drawer-toggle:hover,
+    .drawer-links a:focus-visible,
+    .drawer-toggle:focus-visible {
+      background: rgba(79, 195, 247, 0.16);
+      color: var(--sky);
+      outline: none;
+    }
+    .drawer-chevron {
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.22s ease;
+      margin-left: 12px;
+      flex-shrink: 0;
+    }
+    .drawer-toggle[aria-expanded="true"] .drawer-chevron { transform: rotate(225deg); }
+    .drawer-sub {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.22s ease;
+    }
+    .drawer-sub.is-open { grid-template-rows: 1fr; }
+    .drawer-sub > ul {
+      overflow: hidden;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px 0 2px 10px;
+    }
+    .drawer-sub a {
+      font-size: 15px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.03);
+    }
     .drawer-ctas {
       margin-top: auto;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      flex-shrink: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .drawer-chevron, .drawer-sub { transition: none; }
     }
     .mobile-sticky-bar {
       display: none;
@@ -1953,9 +2016,10 @@
     }
 
     /* Responsive */
-    @media (max-width: 1024px) {
+    @media (max-width: 1100px) {
       .nav-links { display: none; }
       .mobile-menu-btn { display: inline-flex; }
+      .nav-cta .phone-pill { display: none; }
     }
     @media (max-width: 992px) {
       .hero-grid, .scheduler-grid, .about-box {
@@ -2044,9 +2108,6 @@
       .about-stats-row { flex-wrap: wrap; gap: 18px; justify-content: space-between; }
       .stat-metric-num { font-size: 24px; }
 
-      .selected-results { padding: 48px 0 0; }
-      .result-grid { grid-template-columns: 1fr; }
-      .result-stat strong { font-size: 15px; }
       .testimonials-section { padding: 48px 0; }
       .testimonial-card { padding: 22px 18px; }
       .proof-gallery-row { grid-template-columns: 1fr; gap: 10px; }
@@ -2066,6 +2127,159 @@
       .footer-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; }
       .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
     }
+
+    .ask-section {
+      background: #F8FAFF;
+      padding: 72px 0 64px;
+    }
+    .ask-kicker {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #64748B;
+    }
+    .ask-section h2 {
+      margin: 0 auto 28px;
+      max-width: 16ch;
+      text-align: center;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      color: #0D2461;
+    }
+    .ask-bar {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 18px 14px;
+      border-radius: 28px;
+      border: 1px solid rgba(26, 60, 143, 0.12);
+      background: linear-gradient(120deg, #F8FAFF 0%, #FDE8C8 28%, #E7EEF9 62%, #F8FAFF 100%);
+      background-size: 220% 220%;
+      box-shadow: 0 16px 40px -24px rgba(13, 36, 97, 0.35);
+      animation: askShift 16s ease-in-out infinite;
+    }
+    .ask-bar-main {
+      flex: 1;
+      min-width: 0;
+      color: #0D2461;
+      text-decoration: none;
+    }
+    .ask-typed {
+      display: block;
+      min-height: 4.2em;
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 600;
+      line-height: 1.35;
+      color: #0D2461;
+    }
+    .ask-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 2px;
+      background: #1A3C8F;
+      vertical-align: -2px;
+      animation: askBlink 1s step-end infinite;
+    }
+    .ask-tools {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      color: #94A3B8;
+    }
+    .ask-tools svg { width: 16px; height: 16px; display: block; }
+    .ask-go {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: #1A3C8F;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .ask-go:hover { background: #0D2461; }
+    .ask-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .ask-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .ask-card {
+      display: block;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 16px 14px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 10px 24px -18px rgba(13, 36, 97, 0.45);
+    }
+    .ask-card strong {
+      display: block;
+      margin: 10px 0 4px;
+      font-size: 15px;
+      color: #0D2461;
+    }
+    .ask-card span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #64748B;
+    }
+    .ask-orb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F6A623, #1A3C8F 70%);
+      animation: askOrb 7s ease-in-out infinite;
+    }
+    .ask-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .ask-reveal.is-in { opacity: 1; transform: none; }
+    @keyframes askShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes askBlink { 50% { opacity: 0; } }
+    @keyframes askOrb {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @media (max-width: 980px) {
+      .ask-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .ask-section { padding: 48px 0 40px; }
+      .ask-bar { border-radius: 22px; padding: 16px 14px 12px; }
+      .ask-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ask-bar, .ask-caret, .ask-orb { animation: none; }
+      .ask-reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
   <!-- Vercel Web Analytics -->
   <script>
@@ -2077,7 +2291,7 @@
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=6">
+<link rel="stylesheet" href="/assets/site-nav.css?v=7">
   <link rel="stylesheet" href="/assets/theme.css?v=6">
 </head>
 <body>
@@ -2129,6 +2343,10 @@
       <div class="nav-pill__item">
         <button type="button" class="nav-pill__btn" aria-expanded="false" aria-controls="pill-services">Services</button>
         <div class="nav-pill__panel" id="pill-services" hidden><div class="nav-pill__panel-card"><a href="/ai-voice-agent">AI Voice Agent<span>24/7 AI receptionist for calls</span></a>
+<a href="/ai-receptionist">AI Receptionist<span>Calls answered when the team is busy</span></a>
+<a href="/ai-receptionist-for-hvac">AI Receptionist for HVAC<span>24/7 call answering for HVAC companies</span></a>
+<a href="/ai-receptionist-for-plumbers">AI Receptionist for Plumbers<span>Answering for plumbing calls</span></a>
+<a href="/ai-receptionist-for-dental-offices">AI Receptionist for Dental Offices<span>Front desk for dental offices</span></a>
 <a href="/ai-chatbot">AI Chatbot<span>Website, SMS, and social chat</span></a>
 <a href="/branding-rebranding">Branding &amp; Rebranding<span>Logo, colors, and one look everywhere</span></a>
 <a href="/missed-call-text-back">Missed-call text-back<span>Two-way SMS when a call is missed</span></a>
@@ -2176,6 +2394,10 @@
           <button type="button" class="layer-drawer__close" data-layer-close>Close</button>
         </div>
         <ul class="layer-drawer__list"><li><a href="/ai-voice-agent">AI Voice Agent<small>24/7 AI receptionist for calls</small></a></li>
+<li><a href="/ai-receptionist">AI Receptionist<small>Calls answered when the team is busy</small></a></li>
+<li><a href="/ai-receptionist-for-hvac">AI Receptionist for HVAC<small>24/7 call answering for HVAC companies</small></a></li>
+<li><a href="/ai-receptionist-for-plumbers">AI Receptionist for Plumbers<small>Answering for plumbing calls</small></a></li>
+<li><a href="/ai-receptionist-for-dental-offices">AI Receptionist for Dental Offices<small>Front desk for dental offices</small></a></li>
 <li><a href="/ai-chatbot">AI Chatbot<small>Website, SMS, and social chat</small></a></li>
 <li><a href="/branding-rebranding">Branding &amp; Rebranding<small>Logo, colors, and one look everywhere</small></a></li>
 <li><a href="/missed-call-text-back">Missed-call text-back<small>Two-way SMS when a call is missed</small></a></li>
@@ -2569,16 +2791,16 @@
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Industries</span>
-        <h2>Built for the <strong>Trades and Practices</strong> You Run</h2>
-        <p>Each guide covers the missed calls, seasonality, reviews, and Map Pack issues for that business, and how the same system is configured for it. <a href="/industries">See all industries</a>. Shared follow-up is on <a href="/missed-call-text-back">missed-call text-back</a>. HVAC ad management is on <a href="/hvac-marketing#local-services-ads">HVAC Google Ads and Local Services Ads</a>.</p>
+        <h2>Industries <strong>we serve</strong></h2>
+        <p>Each guide covers the missed calls, seasonality, reviews, and Map Pack issues for that business, and how the same system is configured for it. Open <a href="/hvac-marketing">HVAC marketing</a>, <a href="/plumbing-marketing">plumbing marketing</a>, <a href="/roofing-marketing">roofing marketing</a>, <a href="/home-remodeling-marketing">home remodeling marketing</a>, <a href="/dental-marketing">dental marketing</a>, or <a href="/medical-practice-marketing">medical practice marketing</a>. <a href="/industries">See all industries</a>. Shared follow-up is on <a href="/missed-call-text-back">missed-call text-back</a>. HVAC ad management is on <a href="/hvac-marketing#local-services-ads">HVAC Google Ads and Local Services Ads</a>.</p>
       </div>
       <div class="services-grid">
-        <a class="service-card industry-card" href="/hvac-marketing"><h3>HVAC marketing</h3><p>SEO for HVAC contractors, missed-call text-back while the crew is on a job, and estimate follow-up.</p></a>
-        <a class="service-card industry-card" href="/plumbing-marketing"><h3>Plumbing marketing</h3><p>Plumber SEO, after-hours emergencies, and a text-back that can tell a flood from a faucet.</p></a>
-        <a class="service-card industry-card" href="/roofing-marketing"><h3>Roofing marketing</h3><p>Roofing lead generation for storm weeks and for the replacement quotes that go quiet afterward.</p></a>
-        <a class="service-card industry-card" href="/home-remodeling-marketing"><h3>Home remodeling</h3><p>Remodeling contractor marketing for showroom no-shows and quotes that take weeks.</p></a>
-        <a class="service-card industry-card" href="/dental-marketing"><h3>Dental marketing</h3><p>Dental SEO, new-patient calls the desk cannot take, no-shows, and review requests.</p></a>
-        <a class="service-card industry-card" href="/medical-practice-marketing"><h3>Medical clinics</h3><p>Clinic marketing for after-hours inquiries, reminders, and multi-provider schedules.</p></a>
+        <a class="service-card industry-card" href="/hvac-marketing"><h3>HVAC marketing for contractors</h3><p>SEO for HVAC contractors, missed-call text-back while the crew is on a job, and estimate follow-up.</p></a>
+        <a class="service-card industry-card" href="/plumbing-marketing"><h3>Plumbing marketing for plumbers</h3><p>Plumber SEO, after-hours emergencies, and a text-back that can tell a flood from a faucet.</p></a>
+        <a class="service-card industry-card" href="/roofing-marketing"><h3>Roofing marketing and roofing SEO</h3><p>Roofing lead generation for storm weeks and for the replacement quotes that go quiet afterward.</p></a>
+        <a class="service-card industry-card" href="/home-remodeling-marketing"><h3>Home remodeling marketing</h3><p>Remodeling contractor marketing for showroom no-shows and quotes that take weeks.</p></a>
+        <a class="service-card industry-card" href="/dental-marketing"><h3>Dental marketing for practices</h3><p>Dental SEO, new-patient calls the desk cannot take, no-shows, and review requests.</p></a>
+        <a class="service-card industry-card" href="/medical-practice-marketing"><h3>Medical practice marketing</h3><p>Clinic marketing for after-hours inquiries, reminders, and multi-provider schedules.</p></a>
       </div>
     </div>
   </section>
@@ -2842,7 +3064,7 @@
       <p>Client, city, what changed, and the verified result.</p>
     </article>
   -->
-  <section class="selected-results" id="results" aria-label="Inside a Scalura growth system">
+  <section class="selected-results" id="growth-system" aria-label="Inside a Scalura growth system">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">The system</span>
@@ -2909,12 +3131,96 @@
       </div>
     </div>
   </section>
+  <section class="ask-section" id="results" aria-labelledby="ask-title">
+    <div class="container">
+      <p class="ask-kicker ask-reveal">Running a local service business?</p>
+      <h2 id="ask-title" class="ask-reveal">What would you like to fix first?</h2>
+      <div class="ask-bar ask-reveal">
+        <a class="ask-bar-main" href="#book">
+          <span class="ask-sr">Book a free strategy call. Example questions include showing up on Google Maps, missed after-hours calls, and mobile leads.</span>
+          <span class="ask-typed" aria-hidden="true"><span id="askTyped">Why don't I show up on Google Maps?</span><span class="ask-caret"></span></span>
+          <span class="ask-tools" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+          </span>
+        </a>
+        <a class="ask-go" href="#book" aria-label="Book a free strategy call">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="ask-grid">
+        <a class="ask-card ask-reveal" href="/hvac-marketing"><span class="ask-orb" aria-hidden="true"></span><strong>Local SEO</strong><span>Maps, service pages, and the searches that lead to a call.</span></a>
+        <a class="ask-card ask-reveal" href="/missed-call-text-back"><span class="ask-orb" aria-hidden="true"></span><strong>Missed-Call Text Back</strong><span>A text goes out when nobody can answer the phone.</span></a>
+        <a class="ask-card ask-reveal" href="/ai-receptionist"><span class="ask-orb" aria-hidden="true"></span><strong>AI Receptionist</strong><span>Answer calls and offer a time when the team is busy.</span></a>
+        <a class="ask-card ask-reveal" href="/ai-chatbot"><span class="ask-orb" aria-hidden="true"></span><strong>AI Chatbot</strong><span>Answer website questions and capture the inquiry.</span></a>
+        <a class="ask-card ask-reveal" href="/resources"><span class="ask-orb" aria-hidden="true"></span><strong>Industry playbooks</strong><span>Free PDF guides for six kinds of local business.</span></a>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var questions = [
+        "Why don't I show up on Google Maps?",
+        "How many calls am I missing after hours?",
+        "Can an AI receptionist book jobs at night?",
+        "Why are my Google Ads clicks not turning into calls?",
+        "How do I get more 5-star reviews?",
+        "Is my website losing me leads on mobile?"
+      ];
+      var typed = document.getElementById("askTyped");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var reveals = document.querySelectorAll(".ask-reveal");
+      function showAll() {
+        reveals.forEach(function (el) { el.classList.add("is-in"); });
+      }
+      if (reduce || !("IntersectionObserver" in window)) {
+        showAll();
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+      if (!typed || reduce) return;
+      var qi = 0, ci = 0, deleting = false;
+      function tick() {
+        var full = questions[qi];
+        if (!deleting) {
+          ci += 1;
+          typed.textContent = full.slice(0, ci);
+          if (ci === full.length) {
+            deleting = true;
+            setTimeout(tick, 1600);
+            return;
+          }
+          setTimeout(tick, 38);
+        } else {
+          ci -= 1;
+          typed.textContent = full.slice(0, ci);
+          if (ci === 0) {
+            deleting = false;
+            qi = (qi + 1) % questions.length;
+            setTimeout(tick, 280);
+            return;
+          }
+          setTimeout(tick, 22);
+        }
+      }
+      typed.textContent = "";
+      setTimeout(tick, 400);
+    })();
+  </script>
 
 <section class="pageone" id="real-results" aria-labelledby="real-results-title">
 <style>
 .pageone{background:#F4F7FB;padding:72px 24px 56px;color:#1A202C;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
 .pageone__title{margin:0 0 10px;text-align:center;font-family:'Plus Jakarta Sans',Montserrat,sans-serif;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.12;color:#1A3C8F}
-.selected-results .pageone__title{color:#1A3C8F}
 .pageone__lead{margin:0 auto 42px;max-width:640px;text-align:center;font-size:17px;line-height:1.5;color:#64748B}
 .pageone__row{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:start;justify-items:center}
 .pageone__item{margin:0;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;min-width:0;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -2988,8 +3294,6 @@
 })();
 </script>
 </section>
-
-  </section>
 
   <!-- SECTION 7b: OTHER REAL PROJECTS -->
   <section class="testimonials-section other-projects" id="other-projects">
@@ -3277,6 +3581,7 @@
           <p class="footer-heading">Core Solutions</p>
           <ul>
             <li><a href="#services">High-Speed Websites</a></li>
+            <li><a href="/ai-receptionist">AI receptionist</a></li>
             <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
             <li><a href="/ai-voice-agent">AI Voice Agent</a></li>
             <li><a href="/ai-chatbot">AI Chatbot</a></li>
@@ -3290,9 +3595,11 @@
         <div class="footer-col">
           <p class="footer-heading">Company</p>
           <ul>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/blog">Blog</a></li>
             <li><a href="/about">About</a></li>
             <li><a href="/contact">Contact</a></li>
-            <li><a href="#results">Results</a></li>
+            <li><a href="#real-results">Results</a></li>
             <li><a href="/hvac-funnel">HVAC audit page</a></li>
             <li><a href="/dental-funnel">Clinic audit page</a></li>
             <li><a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">Founder LinkedIn</a></li>
@@ -3339,7 +3646,7 @@
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
 
-<script src="/assets/site-nav.js?v=6" defer></script>
+<script src="/assets/site-nav.js?v=7" defer></script>
   <script src="/assets/theme.js?v=2" defer></script>
 </body>
 </html>

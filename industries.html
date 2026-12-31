@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/pages.css?v=7">
+  <link rel="stylesheet" href="/assets/pages.css?v=9">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -208,7 +208,7 @@
           "name": "Which service pages sit beside the industry guides?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Missed-call text-back has its own page: a two-way SMS, described as under 30 seconds, when a call is missed. HVAC Local Services Ads and Google Ads stay on the HVAC marketing page: setup, bidding, disputes, and search campaigns tracked to booked jobs, where Google offers them. Neither write-up adds a client result."
+            "text": "Missed-call text-back has its own page: a two-way SMS, under 30 seconds, when a call is missed. The AI receptionist page is the voice agent for contractors, HVAC, plumbers, and dental offices. HVAC Local Services Ads stay on the HVAC marketing page. None of these write-ups adds a client result."
           }
         }
       ]
@@ -216,7 +216,7 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=6">
+<link rel="stylesheet" href="/assets/site-nav.css?v=7">
   <link rel="stylesheet" href="/assets/theme.css?v=6">
 </head>
 <body>
@@ -261,11 +261,15 @@
 <a href="/home-remodeling-marketing">Remodeling<span>Consults and long quotes</span></a>
 <a href="/dental-marketing">Dental<span>AI receptionist for dental offices</span></a>
 <a href="/medical-practice-marketing">Medical clinics<span>After-hours appointment requests</span></a>
-<a href="/industries">All industries<span>The six guides in one place</span></a></div></div>
+<a href="/industries" aria-current="page">All industries<span>The six guides in one place</span></a></div></div>
       </div>
       <div class="nav-pill__item">
         <button type="button" class="nav-pill__btn" aria-expanded="false" aria-controls="pill-services">Services</button>
         <div class="nav-pill__panel" id="pill-services" hidden><div class="nav-pill__panel-card"><a href="/ai-voice-agent">AI Voice Agent<span>24/7 AI receptionist for calls</span></a>
+<a href="/ai-receptionist">AI Receptionist<span>Calls answered when the team is busy</span></a>
+<a href="/ai-receptionist-for-hvac">AI Receptionist for HVAC<span>24/7 call answering for HVAC companies</span></a>
+<a href="/ai-receptionist-for-plumbers">AI Receptionist for Plumbers<span>Answering for plumbing calls</span></a>
+<a href="/ai-receptionist-for-dental-offices">AI Receptionist for Dental Offices<span>Front desk for dental offices</span></a>
 <a href="/ai-chatbot">AI Chatbot<span>Website, SMS, and social chat</span></a>
 <a href="/branding-rebranding">Branding &amp; Rebranding<span>Logo, colors, and one look everywhere</span></a>
 <a href="/missed-call-text-back">Missed-call text-back<span>Two-way SMS when a call is missed</span></a>
@@ -305,7 +309,7 @@
 <li><a href="/home-remodeling-marketing">Remodeling<small>Consults and long quotes</small></a></li>
 <li><a href="/dental-marketing">Dental<small>AI receptionist for dental offices</small></a></li>
 <li><a href="/medical-practice-marketing">Medical clinics<small>After-hours appointment requests</small></a></li>
-<li><a href="/industries">All industries<small>The six guides in one place</small></a></li></ul>
+<li><a href="/industries" aria-current="page">All industries<small>The six guides in one place</small></a></li></ul>
       </section>
       <section class="layer-drawer__layer" data-layer="services" id="layer-services" aria-label="Services">
         <div class="layer-drawer__top">
@@ -313,6 +317,10 @@
           <button type="button" class="layer-drawer__close" data-layer-close>Close</button>
         </div>
         <ul class="layer-drawer__list"><li><a href="/ai-voice-agent">AI Voice Agent<small>24/7 AI receptionist for calls</small></a></li>
+<li><a href="/ai-receptionist">AI Receptionist<small>Calls answered when the team is busy</small></a></li>
+<li><a href="/ai-receptionist-for-hvac">AI Receptionist for HVAC<small>24/7 call answering for HVAC companies</small></a></li>
+<li><a href="/ai-receptionist-for-plumbers">AI Receptionist for Plumbers<small>Answering for plumbing calls</small></a></li>
+<li><a href="/ai-receptionist-for-dental-offices">AI Receptionist for Dental Offices<small>Front desk for dental offices</small></a></li>
 <li><a href="/ai-chatbot">AI Chatbot<small>Website, SMS, and social chat</small></a></li>
 <li><a href="/branding-rebranding">Branding &amp; Rebranding<small>Logo, colors, and one look everywhere</small></a></li>
 <li><a href="/missed-call-text-back">Missed-call text-back<small>Two-way SMS when a call is missed</small></a></li>
@@ -323,7 +331,8 @@
   </div>
 
 
-    <main id="main">
+
+<main id="main">
       <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Industries</li></ol></nav></div>
       <section class="page-hero">
         <div class="container">
@@ -350,16 +359,18 @@
       <div class="container">
         <h2>The six industry guides</h2>
         <p class="narrow">Open the page for the business you actually run. Each one links back here, links to the trades or practices next to it, and links to the short audit page where that exists.</p>
-        <div class="card-grid three"><a class="industry-tile" href="/hvac-marketing"><span class="tile-kicker">Trades</span><h3>HVAC marketing</h3><p>SEO for HVAC contractors, missed calls on the job, and lead capture that separates a no-cool emergency from a maintenance visit.</p></a><a class="industry-tile" href="/plumbing-marketing"><span class="tile-kicker">Trades</span><h3>Plumbing marketing</h3><p>Plumber SEO, after-hours bursts, and a text-back that can tell a flood from a faucet before anyone is back at the shop.</p></a><a class="industry-tile" href="/roofing-marketing"><span class="tile-kicker">Trades</span><h3>Roofing marketing</h3><p>Roofing lead generation that has to survive a storm spike and still follow a replacement quote after the weather clears.</p></a><a class="industry-tile" href="/home-remodeling-marketing"><span class="tile-kicker">Trades</span><h3>Home remodeling</h3><p>Remodeling contractor marketing for a long sales cycle, showroom no-shows, and quotes that die without a chase.</p></a><a class="industry-tile" href="/dental-marketing"><span class="tile-kicker">Practices</span><h3>Dental marketing</h3><p>Dental SEO and new-patient capture when the front desk is already with a patient, plus no-shows and reviews.</p></a><a class="industry-tile" href="/medical-practice-marketing"><span class="tile-kicker">Practices</span><h3>Medical clinics</h3><p>Clinic marketing and healthcare SEO for after-hours inquiries, multi-provider schedules, and recall.</p></a></div>
+        <div class="card-grid three"><a class="industry-tile" href="/hvac-marketing"><span class="tile-kicker">Trades</span><h3>HVAC marketing for contractors</h3><p>SEO for HVAC contractors, missed calls on the job, and lead capture that separates a no-cool emergency from a maintenance visit.</p></a><a class="industry-tile" href="/plumbing-marketing"><span class="tile-kicker">Trades</span><h3>Plumbing marketing for plumbers</h3><p>Plumber SEO, after-hours bursts, and a text-back that can tell a flood from a faucet before anyone is back at the shop.</p></a><a class="industry-tile" href="/roofing-marketing"><span class="tile-kicker">Trades</span><h3>Roofing marketing and roofing SEO</h3><p>Roofing lead generation that has to survive a storm spike and still follow a replacement quote after the weather clears.</p></a><a class="industry-tile" href="/home-remodeling-marketing"><span class="tile-kicker">Trades</span><h3>Home remodeling marketing</h3><p>Remodeling contractor marketing for a long sales cycle, showroom no-shows, and quotes that die without a chase.</p></a><a class="industry-tile" href="/dental-marketing"><span class="tile-kicker">Practices</span><h3>Dental marketing for practices</h3><p>Dental SEO and new-patient capture when the front desk is already with a patient, plus no-shows and reviews.</p></a><a class="industry-tile" href="/medical-practice-marketing"><span class="tile-kicker">Practices</span><h3>Medical practice marketing</h3><p>Clinic marketing and healthcare SEO for after-hours inquiries, multi-provider schedules, and recall.</p></a></div>
       </div>
     </section>
     <section class="section" id="services-pages">
       <div class="container">
         <h2>Which service pages sit beside the industry guides?</h2>
-        <p class="narrow">Missed-call text-back has its own page: a two-way SMS, described as under 30 seconds, when a call is missed. HVAC Local Services Ads and Google Ads stay on the HVAC marketing page: setup, bidding, disputes, and search campaigns tracked to booked jobs, where Google offers them. Neither write-up adds a client result.</p>
+        <p class="narrow">Missed-call text-back has its own page: a two-way SMS, under 30 seconds, when a call is missed. The AI receptionist page is the voice agent for contractors, HVAC, plumbers, and dental offices. HVAC Local Services Ads stay on the HVAC marketing page. None of these write-ups adds a client result.</p>
         <div class="card-grid">
           <a class="industry-tile" href="/missed-call-text-back"><span class="tile-kicker">Follow-up</span><h3>Missed-call text-back</h3><p>A two-way SMS in under 30 seconds for contractors and for dental or medical offices.</p></a>
           <a class="industry-tile" href="/hvac-marketing#local-services-ads"><span class="tile-kicker">HVAC ads</span><h3>HVAC Google Ads and LSAs</h3><p>Google Guaranteed setup, bidding, disputes, and search campaigns tracked to booked jobs.</p></a><a class="industry-tile" href="/ai-voice-agent"><span class="tile-kicker">Voice</span><h3>AI Voice Agent</h3><p>AI receptionist for HVAC and dental, and an AI voice agent for contractors.</p></a><a class="industry-tile" href="/ai-chatbot"><span class="tile-kicker">Chat</span><h3>AI Chatbot</h3><p>AI chatbot for dental practices, clinics, and contractor websites.</p></a><a class="industry-tile" href="/branding-rebranding"><span class="tile-kicker">Brand</span><h3>Branding &amp; Rebranding</h3><p>A logo and a consistent look for HVAC, plumbing, roofing, remodeling, dental, and medical practices.</p></a>
+          <a class="industry-tile" href="/ai-receptionist"><span class="tile-kicker">Voice</span><h3>AI receptionist</h3><p>A voice agent for contractors, HVAC, plumbers, roofing companies, and dental offices. Served remotely, including New York, Chicago, and Miami.</p></a><a class="industry-tile" href="/missed-call-text-back"><span class="tile-kicker">Follow-up</span><h3>Missed-call text-back</h3><p>A two-way SMS in under 30 seconds for contractors and for dental or medical offices.</p></a>
+          <a class="industry-tile" href="/hvac-marketing#local-services-ads"><span class="tile-kicker">HVAC ads</span><h3>HVAC Google Ads and LSAs</h3><p>Google Guaranteed setup, bidding, disputes, and search campaigns tracked to booked jobs.</p></a>
         </div>
       </div>
     </section>
@@ -375,7 +386,7 @@
       <div class="container narrow">
         <h2>What this site can already show</h2>
         <div class="proof-note">
-          <p>Scalura does not have a published, named HVAC, plumbing, roofing, remodeling, dental, or medical case study with before-and-after numbers. The homepage says so in the results templates, which are labeled as examples until a real result is added.</p>
+          <p>Scalura does not have a published, named HVAC, plumbing, roofing, remodeling, dental, or medical case study with before-and-after numbers.</p>
           <p>What is published: phone screenshots dated December 9, 2026, on the <a href="/#real-results">homepage</a>, showing scalura.com in results for “hvac marketing agency” and “dental marketing agency,” plus a ChatGPT screenshot describing the company. The page notes that results vary by location and device. That is a screenshot of this website, not of a contractor’s or a clinic’s lead count.</p>
           <p>Also published, and in a different industry: a Dubai corporate audit and tax firm’s technical SEO work, described on the homepage as ranking for branded Dubai searches with a 5.0 profile (106 reviews) and an 83% site-health figure. A Canadian clinic operations lead is quoted, without numbers, on after-hours booking in GoHighLevel. Other cards cover a bookstore in Pakistan, marketplace seller tools, and agency automation. None of those are a U.S. trade case study.</p>
           
@@ -411,7 +422,7 @@
 <div class="faq-item"><h3>What does a system cost?</h3><p>The homepage lists a foundation install from $1,497 setup, a growth plan from $2,497 a month with no long-term lock-in, and a custom quote for multi-location work. Those figures are the published prices. They are not a quote for your market until the call.</p></div>
 <div class="faq-item"><h3>Do you publish city landing pages?</h3><p>Not on this site. The growth tier includes city service pages for a client’s own territory. Scalura does not publish doorway pages for cities where it has no client work to show.</p></div>
 <div class="faq-item"><h3>Who runs the work?</h3><p>Zain, the founder, is named on the homepage as the person who builds and maintains the systems. The about section describes prior automation and technical SEO work. There is no staff directory and no office address published on scalura.com.</p></div>
-<div class="faq-item"><h3>Which service pages sit beside the industry guides?</h3><p>Missed-call text-back has its own page: a two-way SMS, described as under 30 seconds, when a call is missed. HVAC Local Services Ads and Google Ads stay on the HVAC marketing page: setup, bidding, disputes, and search campaigns tracked to booked jobs, where Google offers them. Neither write-up adds a client result.</p></div>
+<div class="faq-item"><h3>Which service pages sit beside the industry guides?</h3><p>Missed-call text-back has its own page: a two-way SMS, under 30 seconds, when a call is missed. The AI receptionist page is the voice agent for contractors, HVAC, plumbers, and dental offices. HVAC Local Services Ads stay on the HVAC marketing page. None of these write-ups adds a client result.</p></div>
         </div>
       </section>
       <div class="container">
@@ -455,6 +466,7 @@
         <div class="footer-col">
           <p class="footer-heading">The system</p>
           <ul>
+            <li><a href="/ai-receptionist">AI receptionist</a></li>
             <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
             <li><a href="/ai-voice-agent">AI Voice Agent</a></li>
             <li><a href="/ai-chatbot">AI Chatbot</a></li>
@@ -469,9 +481,11 @@
         <div class="footer-col">
           <p class="footer-heading">Company</p>
           <ul>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/blog">Blog</a></li>
             <li><a href="/about">About</a></li>
             <li><a href="/contact">Contact</a></li>
-            <li><a href="/#results">Results</a></li>
+            <li><a href="/#real-results">Results</a></li>
             <li><a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">Founder LinkedIn</a></li>
             <li><a href="/#book">Book a strategy call</a></li>
             <li><a href="mailto:connect@scalura.com">connect@scalura.com</a></li>
@@ -502,7 +516,7 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
-<script src="/assets/site-nav.js?v=6" defer></script>
+<script src="/assets/site-nav.js?v=7" defer></script>
   <script src="/assets/theme.js?v=2" defer></script>
 </body>
 </html>
