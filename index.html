@@ -1459,6 +1459,7 @@
       overflow: hidden;
       margin: 0;
     }
+    .result-shot picture,
     .result-shot img {
       display: block;
       width: 100%;
@@ -1469,6 +1470,28 @@
       font-size: 12px;
       color: var(--text-muted);
       word-break: break-word;
+    }
+    .system-reel {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .system-reel video,
+    .system-reel img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #FFFFFF;
+    }
+    .system-reel figcaption {
+      padding: 10px 14px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
     }
     .result-stat {
       background: #EFF6FF;
@@ -2089,6 +2112,8 @@
       .section-header { margin-bottom: 32px; }
       .section-header h2 { font-size: 27px; }
       .section-header p { font-size: 15px; }
+      .result-grid { grid-template-columns: 1fr; }
+      .system-reel { margin-bottom: 20px; }
 
       .problem-card, .mechanism-card, .service-card { padding: 24px 20px; }
       .mech-outcome-pill { padding: 9px 11px; font-size: 11.5px; }
@@ -3071,36 +3096,41 @@
         <h2>Inside a Scalura growth system</h2>
         <p class="results-note">What we set up for your business, from the missed call to the visit on the calendar.</p>
       </div>
+      <figure class="system-reel">
+        <video class="system-reel-video" autoplay muted loop playsinline preload="none" poster="/assets/showcase/ghl/annotated-loop-poster.webp" width="960" height="960" aria-label="Looping annotated screenshots of the Scalura GoHighLevel build for HVAC, plumbing, roofing, and remodeling">
+          <source src="/assets/showcase/ghl/annotated-loop.webm" type="video/webm">
+          <source src="/assets/showcase/ghl/annotated-loop.mp4" type="video/mp4">
+          <img src="/assets/showcase/ghl/annotated-loop.gif" width="960" height="960" alt="Annotated real screenshots from the Scalura GoHighLevel build, cycling through HVAC missed-call text-back, plumbing lead follow-up, roofing storm-lead emails, and a remodeling quote pipeline" loading="lazy" decoding="async">
+        </video>
+        <figcaption>Real screenshots from our GoHighLevel build</figcaption>
+      </figure>
       <div class="result-grid">
         <article class="result-card">
           <span class="result-kicker">HVAC</span>
           <h3 class="result-title">Missed calls turn into booked jobs</h3>
-          <figure class="result-shot"><img src="/assets/showcase/systems/hvac.webp" width="900" height="1400" alt="Missed-call text and a service visit for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
+          <figure class="result-shot"><picture><source srcset="/assets/showcase/ghl/hvac.webp" type="image/webp"><img src="/assets/showcase/ghl/hvac.png" width="968" height="772" alt="Annotated GoHighLevel workflow: a missed incoming call is detected, then an SMS text-back step follows" loading="lazy" decoding="async"></picture><figcaption>Real screenshot from our GoHighLevel build</figcaption></figure>
           <figure class="result-shot"><img src="/assets/proof/google-hvac-page-one.webp" width="1080" height="936" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for hvac marketing agency. Results vary by location and device.</figcaption></figure>
           <p>When nobody answers, a text asks what is wrong and a service visit lands on the calendar. Someone on your team still confirms the time.</p>
           <ul class="setup-checks"><li>Missed-call text-back</li><li>A visit on the calendar</li><li>Staff confirm the job</li></ul>
         </article>
         <article class="result-card">
           <span class="result-kicker">Plumbing</span>
-          <h3 class="result-title">Emergency calls reach the person on call</h3>
-          <figure class="result-shot"><img src="/assets/showcase/systems/plumbing.webp" width="900" height="1400" alt="Voice agent routing a plumbing call for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
-          
-          <p>The voice agent asks whether water is actively leaking, then routes a flood differently from a faucet.</p>
-          <ul class="setup-checks"><li>AI voice agent</li><li>Emergency versus a faucet</li><li>Handoff to the person on call</li></ul>
+          <h3 class="result-title">New leads get a reply in 60 seconds</h3>
+          <figure class="result-shot"><picture><source srcset="/assets/showcase/ghl/plumbing.webp" type="image/webp"><img src="/assets/showcase/ghl/plumbing.png" width="968" height="772" alt="Annotated GoHighLevel workflow: a form submission or lead tag sends a booking-link email, notifies the team, and adds a call task" loading="lazy" decoding="async"></picture><figcaption>Real screenshot from our GoHighLevel build</figcaption></figure>
+          <p>When a form is submitted or a lead tag is added, the contact gets a booking-link email, the team is notified, and a task is added to call within 5 minutes.</p>
+          <ul class="setup-checks"><li>Form submission or lead tag</li><li>Booking-link email</li><li>Team notification and call task</li></ul>
         </article>
         <article class="result-card">
           <span class="result-kicker">Roofing</span>
           <h3 class="result-title">Storm leads get a follow-up</h3>
-          <figure class="result-shot"><img src="/assets/showcase/systems/roofing.webp" width="900" height="1400" alt="Storm lead form and follow-up for Your Company" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
-          
+          <figure class="result-shot"><picture><source srcset="/assets/showcase/ghl/roofing.webp" type="image/webp"><img src="/assets/showcase/ghl/roofing.png" width="968" height="772" alt="Annotated GoHighLevel workflow: a storm lead waits 3 days, gets a nudge email, then a breakup email if still not booked" loading="lazy" decoding="async"></picture><figcaption>Real screenshot from our GoHighLevel build</figcaption></figure>
           <p>A leak inquiry is captured, a visit is offered, and the thread stays with your team until someone confirms it.</p>
           <ul class="setup-checks"><li>Storm-lead form</li><li>Follow-up sequence</li><li>Staff confirm the visit</li></ul>
         </article>
         <article class="result-card">
           <span class="result-kicker">Remodeling</span>
           <h3 class="result-title">Quote requests stay in one pipeline</h3>
-          <figure class="result-shot"><img src="/assets/showcase/systems/remodeling.webp" width="900" height="1400" alt="Quote pipeline for a remodeling consult" loading="lazy" decoding="async"><figcaption>Illustration of the system we set up</figcaption></figure>
-          
+          <figure class="result-shot"><picture><source srcset="/assets/showcase/ghl/remodeling.webp" type="image/webp"><img src="/assets/showcase/ghl/remodeling.png" width="968" height="772" alt="Annotated GoHighLevel pipeline: new leads land in the first stage, then Outreach Sent, then Discovery Call Booked" loading="lazy" decoding="async"></picture><figcaption>Real screenshot from our GoHighLevel build</figcaption></figure>
           <p>A kitchen or bath consult moves from new, to quoted, to waiting, so the longer sale is not a note on a desk.</p>
           <ul class="setup-checks"><li>Quote request pipeline</li><li>Follow-up after the quote</li><li>Staff own the next step</li></ul>
         </article>
@@ -3131,6 +3161,34 @@
       </div>
     </div>
   </section>
+  <script>
+    (function () {
+      var video = document.querySelector(".system-reel-video");
+      if (!video) return;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        video.removeAttribute("autoplay");
+        video.pause();
+        return;
+      }
+      function playReel() {
+        video.preload = "auto";
+        var play = video.play();
+        if (play && play.catch) play.catch(function () {});
+      }
+      if (!("IntersectionObserver" in window)) {
+        playReel();
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) playReel();
+          else video.pause();
+        });
+      }, { rootMargin: "200px 0px", threshold: 0.15 });
+      io.observe(video);
+    })();
+  </script>
   <section class="ask-section" id="results" aria-labelledby="ask-title">
     <div class="container">
       <p class="ask-kicker ask-reveal">Running a local service business?</p>
