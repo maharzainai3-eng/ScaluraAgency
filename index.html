@@ -3116,7 +3116,7 @@
           <source src="/assets/showcase/ghl/annotated-loop.mp4?v=2" type="video/mp4">
           <img src="/assets/showcase/ghl/annotated-loop.gif?v=2" width="960" height="960" alt="Annotated real screenshots from the Scalura GoHighLevel build, cycling through HVAC missed-call text-back, plumbing lead follow-up, roofing storm-lead emails, and a remodeling quote pipeline" loading="lazy" decoding="async">
         </video>
-        <button type="button" class="system-reel-toggle" aria-pressed="false">Pause screenshots</button>
+        <button type="button" class="system-reel-toggle" aria-pressed="true">Play screenshots</button>
         <figcaption>Real screenshots from our GoHighLevel build</figcaption>
       </figure>
       <div class="result-grid">
@@ -3183,9 +3183,9 @@
       if (!video) return;
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var userPaused = reduce;
-      var inView = false;
-      function setToggle(paused) {
+      function syncToggle() {
         if (!toggle) return;
+        var paused = video.paused;
         toggle.setAttribute("aria-pressed", paused ? "true" : "false");
         toggle.textContent = paused ? "Play screenshots" : "Pause screenshots";
       }
@@ -3193,13 +3193,16 @@
         if (userPaused) return;
         video.preload = "auto";
         var play = video.play();
-        if (play && play.catch) play.catch(function () {});
-        setToggle(false);
+        if (play && play.then) {
+          play.then(syncToggle).catch(syncToggle);
+        } else {
+          syncToggle();
+        }
       }
-      function pauseReel() {
-        video.pause();
-        setToggle(true);
-      }
+      video.addEventListener("play", syncToggle);
+      video.addEventListener("pause", syncToggle);
+      video.addEventListener("ended", syncToggle);
+      syncToggle();
       if (toggle) {
         toggle.addEventListener("click", function () {
           if (video.paused) {
@@ -3207,12 +3210,13 @@
             playReel();
           } else {
             userPaused = true;
-            pauseReel();
+            video.pause();
           }
         });
       }
       if (reduce) {
-        pauseReel();
+        video.pause();
+        syncToggle();
         return;
       }
       if (!("IntersectionObserver" in window)) {
@@ -3221,8 +3225,7 @@
       }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          inView = entry.isIntersecting;
-          if (inView) playReel();
+          if (entry.isIntersecting) playReel();
           else video.pause();
         });
       }, { rootMargin: "200px 0px", threshold: 0.15 });
