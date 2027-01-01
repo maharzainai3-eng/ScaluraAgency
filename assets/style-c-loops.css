@@ -1,0 +1,47 @@
+.style-c-loop video,
+.style-c-loop img,
+.hero-mockup-card .style-c-loop video,
+.hero-mockup-card .style-c-loop img,
+.demo-media .style-c-loop video,
+.demo-media .style-c-loop img,
+.page-photo .style-c-loop video,
+.page-photo .style-c-loop img,
+.blog-card .style-c-loop video,
+.blog-card .style-c-loop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  object-fit: contain;
+  background: #fff;
+}
+.style-c-loop-toggle {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 10px 12px 0;
+  border: 1px solid #E2E8F0;
+  background: #fff;
+  color: #1A3C8F;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hero-mockup-card .mockup-body.style-c-hero-body { padding: 0 0 16px; }
+.hero-mockup-card .style-c-caption {
+  margin: 12px 16px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #475569;
+}
+.blog-card .style-c-loop { display: block; }
+.blog-card .style-c-loop-toggle { margin-bottom: 4px; }
+html[data-theme="dark"] .style-c-loop-toggle {
+  background: #12203A;
+  border-color: #2A3B5C;
+  color: #E8EEF8;
+}
+html[data-theme="dark"] .hero-mockup-card .style-c-caption { color: #C9D4E5; }
