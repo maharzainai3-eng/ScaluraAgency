@@ -1,0 +1,246 @@
+/* Animated call and chat demos. Loaded only on pages that show the flow. */
+
+.flow-card { overflow: hidden; }
+.flow-demo {
+  container-type: inline-size;
+  background: #E8EEF8;
+  padding: 18px 16px 16px;
+}
+.flow-demo__stage {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+}
+.flow-phone {
+  width: min(100%, 280px);
+  flex: 0 0 auto;
+  background: #111827;
+  border-radius: 28px;
+  padding: 10px;
+  box-shadow: 0 18px 40px -24px rgba(13, 36, 97, 0.7);
+}
+.flow-phone__screen {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+}
+.flow-phone__bar {
+  background: #1A3C8F;
+  color: #fff;
+  padding: 12px 14px 10px;
+}
+.flow-phone__title {
+  display: block;
+  font-family: Montserrat, "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.flow-callmeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  min-height: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #DBEAFE;
+}
+.flow-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.flow-wave i {
+  display: block;
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  background: #93C5FD;
+  animation: flow-wave 0.9s ease-in-out infinite;
+}
+.flow-wave i:nth-child(2) { animation-delay: 0.12s; height: 10px; }
+.flow-wave i:nth-child(3) { animation-delay: 0.24s; height: 14px; }
+.flow-wave i:nth-child(4) { animation-delay: 0.08s; height: 8px; }
+.flow-wave i:nth-child(5) { animation-delay: 0.2s; height: 11px; }
+.flow-demo.is-live .flow-wave i { animation-play-state: running; }
+.flow-demo:not(.is-live) .flow-wave i { animation-play-state: paused; opacity: 0.55; }
+.flow-thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 12px 16px;
+  min-height: 280px;
+}
+.flow-bubble {
+  max-width: 86%;
+  padding: 8px 11px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(6px);
+}
+.flow-bubble.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.flow-bubble.is-them {
+  align-self: flex-start;
+  background: #F1F5F9;
+  color: #1E293B;
+  border-bottom-left-radius: 4px;
+}
+.flow-bubble.is-us {
+  align-self: flex-end;
+  background: #1A3C8F;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.flow-typing {
+  align-self: flex-start;
+  display: none;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #F1F5F9;
+}
+.flow-typing.is-us { align-self: flex-end; background: #1A3C8F; }
+.flow-typing.is-on { display: inline-flex; }
+.flow-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748B;
+  animation: flow-dot 1s ease-in-out infinite;
+}
+.flow-typing.is-us span { background: #DBEAFE; }
+.flow-typing span:nth-child(2) { animation-delay: 0.15s; }
+.flow-typing span:nth-child(3) { animation-delay: 0.3s; }
+.flow-handoff {
+  flex: 1 1 180px;
+  min-width: 0;
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 14px;
+  box-shadow: 0 10px 24px -18px rgba(13, 36, 97, 0.45);
+}
+.flow-handoff h3 {
+  margin: 0 0 12px;
+  font-family: Montserrat, sans-serif;
+  font-size: 18px;
+  color: #1A3C8F;
+}
+.flow-handoff ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.flow-handoff li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.flow-handoff li::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #CBD5E1;
+  flex: 0 0 auto;
+}
+.flow-handoff li.is-on {
+  background: #EFF6FF;
+  color: #1A3C8F;
+  transform: translateX(2px);
+}
+.flow-handoff li.is-on::before {
+  border-color: #1A3C8F;
+  background: #1A3C8F;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.flow-handoff li.is-done {
+  background: #ECFDF5;
+  color: #065F46;
+}
+.flow-handoff li.is-done::before {
+  border-color: #059669;
+  background: #059669;
+  box-shadow: inset 0 0 0 3px #ECFDF5;
+}
+.showcase-grid:has(.flow-demo[data-flow="call"]:only-child),
+.showcase-grid:has(> :only-child .flow-demo[data-flow="call"]) {
+  grid-template-columns: minmax(0, 680px);
+}
+.showcase-card figcaption .showcase-tag.is-demo {
+  background: #F1F5F9;
+  color: #334155;
+}
+
+@keyframes flow-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+@keyframes flow-wave {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+
+@container (max-width: 520px) {
+  .flow-demo__stage { flex-direction: column; align-items: center; }
+  .flow-phone { width: min(100%, 280px); }
+  .flow-handoff { width: min(100%, 280px); }
+  .flow-phone__screen { min-height: 320px; }
+}
+@media (max-width: 720px) {
+  .flow-demo__stage { flex-direction: column; align-items: center; }
+  .flow-handoff { width: min(100%, 280px); }
+  .flow-phone__screen { min-height: 320px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-bubble,
+  .flow-bubble.is-in,
+  .flow-handoff li,
+  .flow-wave i,
+  .flow-typing span {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+html[data-theme="dark"] .flow-demo { background: #10182A; }
+html[data-theme="dark"] .flow-phone { background: #020617; }
+html[data-theme="dark"] .flow-phone__screen { background: #0F172A; }
+html[data-theme="dark"] .flow-phone__bar { background: #16356F; }
+html[data-theme="dark"] .flow-bubble.is-them,
+html[data-theme="dark"] .flow-typing { background: #1E293B; color: #E2E8F0; }
+html[data-theme="dark"] .flow-bubble.is-us,
+html[data-theme="dark"] .flow-typing.is-us { background: #1D4ED8; color: #fff; }
+html[data-theme="dark"] .flow-handoff { background: #0F172A; }
+html[data-theme="dark"] .flow-handoff h3 { color: #93C5FD; }
+html[data-theme="dark"] .flow-handoff li { background: #162033; color: #94A3B8; }
+html[data-theme="dark"] .flow-handoff li.is-on { background: #1B2A46; color: #BFDBFE; }
+html[data-theme="dark"] .flow-handoff li.is-done { background: #12352C; color: #86EFAC; }
+html[data-theme="dark"] .showcase-card figcaption .showcase-tag.is-demo {
+  background: #1B2A46;
+  color: #CBD5E1;
+}
