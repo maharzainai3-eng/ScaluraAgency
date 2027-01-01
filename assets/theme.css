@@ -323,9 +323,6 @@ html[data-theme="dark"] tbody tr { background: var(--card-bg); color: var(--text
 html[data-theme="dark"] td.col-highlight { background: #12352C; color: #86EFAC; }
 html[data-theme="dark"] .mobile-bar { background: var(--header-bg); border-top-color: var(--card-border); }
 html[data-theme="dark"] .pageone__screen { background: #0F172A; }
-html[data-theme="dark"] .pageone__screen::after {
-  background: linear-gradient(to bottom, rgba(16, 24, 42, 0), #10182A 90%);
-}
 html[data-theme="dark"] .metric-box,
 html[data-theme="dark"] .result-shot,
 html[data-theme="dark"] .calendar-mockup,
