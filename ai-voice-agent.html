@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/pages.css?v=9">
-  <link rel="stylesheet" href="/assets/site-nav.css?v=8">
+  <link rel="stylesheet" href="/assets/pages.css?v=10">
+  <link rel="stylesheet" href="/assets/site-nav.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -149,7 +149,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="/assets/theme.css?v=6">
+  <link rel="stylesheet" href="/assets/theme.css?v=7">
 </head>
 <body>
 <header class="site-header">
@@ -283,9 +283,17 @@
       <h2>The problem</h2>
       <p>A contractor’s crew is on a roof, in a crawlspace, or under a sink when the next call comes in. A dental or medical front desk is already with a person in the chair. After hours, the phone often goes to a voicemail nobody hears until morning.</p>
       <p>Those calls are not all the same. An HVAC home with no cooling is not a filter change. A plumbing flood is not a faucet. A new dental patient is not an emergency repair. The agent has to ask which one it is, then either offer a time or hand the call to a person.</p>
-      <!-- Replace /assets/showcase/voice/call-flow.webp when a real call example exists. Do not add a number before then. -->
+      <!-- Example voice flow. Not a live client screen. -->
       <div class="showcase-grid two">
-        <figure class="showcase-card"><img src="/assets/showcase/voice/call-flow.webp" width="1100" height="760" alt="Sample design of an AI receptionist call, with a handoff to staff" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample call flow. A person still confirms the visit. Not a recorded call.</figcaption></figure>
+        <figure class="showcase-card">
+          <video class="showcase-loop-video" muted loop playsinline preload="none" poster="/assets/showcase/voice/call-flow-poster.webp" width="960" height="960" aria-label="Example AI voice agent flow: an incoming call is answered by the AI receptionist, the caller is asked what they need, urgent calls are handed to a team member, and a routine visit time is offered for a person to confirm. Not a live client screen.">
+            <source src="/assets/showcase/voice/call-flow-loop.webm" type="video/webm">
+            <source src="/assets/showcase/voice/call-flow-loop.mp4" type="video/mp4">
+            <img src="/assets/showcase/voice/call-flow-loop.gif" width="960" height="960" alt="Example AI voice agent flow: an incoming call is answered by the AI receptionist, the caller is asked what they need, urgent calls are handed to a team member, and a routine visit time is offered for a person to confirm. Not a live client screen." loading="lazy" decoding="async">
+          </video>
+          <button type="button" class="showcase-loop-toggle" aria-pressed="true">Play example</button>
+          <figcaption><span class="showcase-tag">Example</span> Example flow, not a live client screen. A person still confirms the visit.</figcaption>
+        </figure>
         <figure class="showcase-card"><img src="/assets/showcase/hvac/site-phone.webp" width="720" height="1100" alt="Sample phone design for Your HVAC company" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample phone layout for Your HVAC company. Not a client website.</figcaption></figure>
       </div>
     </div>
@@ -399,6 +407,7 @@
     <a href="#book" style="background:#F6A623;color:#1A202C;">$500 audit</a>
   </div>
   <script src="/assets/site-nav.js?v=9" defer></script>
+  <script src="/assets/showcase-loop.js?v=1" defer></script>
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
   <script src="/assets/theme.js?v=2" defer></script>

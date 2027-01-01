@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/pages.css?v=9">
+  <link rel="stylesheet" href="/assets/pages.css?v=10">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -187,8 +187,8 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=8">
-  <link rel="stylesheet" href="/assets/theme.css?v=6">
+<link rel="stylesheet" href="/assets/site-nav.css?v=9">
+  <link rel="stylesheet" href="/assets/theme.css?v=7">
 </head>
 <body>
 <header class="site-header">
@@ -342,9 +342,17 @@
         <h2>What this page will not add</h2>
         <div class="proof-note">
           <p>There is no published count of recovered calls, no client name, and no before-and-after for missed-call text-back. The results cards on the homepage are templates until a real result is added.</p>
-          <!-- Replace /assets/showcase/missed-call/text-thread.webp when you have a real text example. Do not add a recovered-call count. -->
+          <!-- Real GoHighLevel missed-call screenshot. Do not add a recovered-call count. -->
         <div class="showcase-grid two">
-          <figure class="showcase-card"><img src="/assets/showcase/missed-call/text-thread.webp" width="900" height="860" alt="Sample design of a missed-call text thread" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample missed-call text. Not a recovered-call count.</figcaption></figure>
+          <figure class="showcase-card">
+          <video class="showcase-loop-video" muted loop playsinline preload="none" poster="/assets/showcase/missed-call/text-thread-poster.webp" width="960" height="960" aria-label="Annotated GoHighLevel screenshot: a missed incoming call is detected, then an SMS text-back step follows.">
+            <source src="/assets/showcase/missed-call/text-thread-loop.webm" type="video/webm">
+            <source src="/assets/showcase/missed-call/text-thread-loop.mp4" type="video/mp4">
+            <img src="/assets/showcase/missed-call/text-thread-loop.gif" width="960" height="960" alt="Annotated GoHighLevel screenshot: a missed incoming call is detected, then an SMS text-back step follows." loading="lazy" decoding="async">
+          </video>
+          <button type="button" class="showcase-loop-toggle" aria-pressed="true">Play example</button>
+          <figcaption><span class="showcase-tag is-real">Real screenshot</span> Real screenshot from our GoHighLevel build.</figcaption>
+        </figure>
         </div>
           <p>There is no published count of recovered calls, no client name, and no before-and-after for missed-call text-back.</p>
           <!-- TODO: add real case study -->
@@ -456,6 +464,7 @@
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
 <script src="/assets/site-nav.js?v=9" defer></script>
+  <script src="/assets/showcase-loop.js?v=1" defer></script>
   <script src="/assets/theme.js?v=2" defer></script>
 </body>
 </html>

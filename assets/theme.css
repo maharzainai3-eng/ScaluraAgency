@@ -345,6 +345,11 @@ html[data-theme="dark"] .service-icon-wrap {
   border-color: #35507A;
   color: var(--link);
 }
+html[data-theme="dark"] .showcase-loop-toggle {
+  background: #12203A;
+  border-color: #2A3B5C;
+  color: #E8EEF8;
+}
 html[data-theme="dark"] .showcase-tag.is-real,
 html[data-theme="dark"] .mockup-live-event {
   background: #12352C;

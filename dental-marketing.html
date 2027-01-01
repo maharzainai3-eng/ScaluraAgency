@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/pages.css?v=9">
+  <link rel="stylesheet" href="/assets/pages.css?v=10">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -246,8 +246,8 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=8">
-  <link rel="stylesheet" href="/assets/theme.css?v=6">
+<link rel="stylesheet" href="/assets/site-nav.css?v=9">
+  <link rel="stylesheet" href="/assets/theme.css?v=7">
 </head>
 <body>
 <header class="site-header">
@@ -443,9 +443,17 @@
           <article class="info-card"><h3>Make the profile match the page</h3><p>Dental SEO here is the Google Business Profile and pages that name the treatments and locations you have. City pages, on the growth tier, are only for areas you serve.</p></article>
         </div>
         <p style="margin-top:16px;">None of these ideas adds a case study. The homepage results block for clinics is still a template.</p>
-        <!-- Replace /assets/showcase/chat/conversation.webp if you add a real dental chat example. Do not add a patient count. -->
+        <!-- Example chat flow. Not a live client screen. Do not add a patient count. -->
         <div class="showcase-grid two">
-          <figure class="showcase-card"><img src="/assets/showcase/chat/conversation.webp" width="900" height="860" alt="Sample design of a website chat asking about a cleaning visit" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample website chat. Not a real patient conversation.</figcaption></figure>
+          <figure class="showcase-card">
+          <video class="showcase-loop-video" muted loop playsinline preload="none" poster="/assets/showcase/chat/conversation-poster.webp" width="960" height="960" aria-label="Example AI chatbot flow: a visitor opens the website chat, is asked what they need, shares contact details, and a visit request is saved for a person to confirm. Not a live client screen.">
+            <source src="/assets/showcase/chat/conversation-loop.webm" type="video/webm">
+            <source src="/assets/showcase/chat/conversation-loop.mp4" type="video/mp4">
+            <img src="/assets/showcase/chat/conversation-loop.gif" width="960" height="960" alt="Example AI chatbot flow: a visitor opens the website chat, is asked what they need, shares contact details, and a visit request is saved for a person to confirm. Not a live client screen." loading="lazy" decoding="async">
+          </video>
+          <button type="button" class="showcase-loop-toggle" aria-pressed="true">Play example</button>
+          <figcaption><span class="showcase-tag">Example</span> Example flow, not a live client screen.</figcaption>
+        </figure>
         </div>
         <p style="margin-top:16px;">None of these ideas adds a case study.</p>
         <!-- TODO: add real case study -->
@@ -464,9 +472,17 @@
         <h2>AI receptionist for dental</h2>
         <p>An <a href="/ai-voice-agent">AI receptionist for dental</a> can answer a new-patient call while the desk is with someone in the chair, and offer a visit time. An <a href="/ai-chatbot">AI chatbot for dental practices</a> can answer the same questions on the website or by text. It does not collect a health history, and this site does not call it a HIPAA product.</p>
         <p>When the name or the look no longer matches the work, <a href="/branding-rebranding">branding and rebranding</a> covers the logo, the website, the Google Business Profile, and the trucks or the office. The same offer is for HVAC, plumbing, roofing, remodeling, dental, and medical practices.</p>
-        <!-- Replace /assets/showcase/voice/call-flow.webp when you have a real dental booking example. -->
+        <!-- Example voice flow. Not a live client screen. -->
         <div class="showcase-grid two">
-          <figure class="showcase-card"><img src="/assets/showcase/voice/call-flow.webp" width="1100" height="760" alt="Sample design of an AI receptionist call, with a handoff to staff" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Sample design</span> Sample call flow. A person still confirms the visit. Not a recorded call.</figcaption></figure>
+          <figure class="showcase-card">
+          <video class="showcase-loop-video" muted loop playsinline preload="none" poster="/assets/showcase/voice/call-flow-poster.webp" width="960" height="960" aria-label="Example AI voice agent flow: an incoming call is answered by the AI receptionist, the caller is asked what they need, urgent calls are handed to a team member, and a routine visit time is offered for a person to confirm. Not a live client screen.">
+            <source src="/assets/showcase/voice/call-flow-loop.webm" type="video/webm">
+            <source src="/assets/showcase/voice/call-flow-loop.mp4" type="video/mp4">
+            <img src="/assets/showcase/voice/call-flow-loop.gif" width="960" height="960" alt="Example AI voice agent flow: an incoming call is answered by the AI receptionist, the caller is asked what they need, urgent calls are handed to a team member, and a routine visit time is offered for a person to confirm. Not a live client screen." loading="lazy" decoding="async">
+          </video>
+          <button type="button" class="showcase-loop-toggle" aria-pressed="true">Play example</button>
+          <figcaption><span class="showcase-tag">Example</span> Example flow, not a live client screen. A person still confirms the visit.</figcaption>
+        </figure>
         </div>
       </div>
     </section>
@@ -575,6 +591,7 @@
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
 <script src="/assets/site-nav.js?v=9" defer></script>
+  <script src="/assets/showcase-loop.js?v=1" defer></script>
   <script src="/assets/theme.js?v=2" defer></script>
 </body>
 </html>
