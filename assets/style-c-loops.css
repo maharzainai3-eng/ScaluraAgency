@@ -39,6 +39,25 @@
 }
 .blog-card .style-c-loop { display: block; }
 .blog-card .style-c-loop-toggle { margin-bottom: 4px; }
+.blog-card.style-c-blog-card { position: relative; }
+.blog-card.style-c-blog-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.blog-card.style-c-blog-card h2 a:hover,
+.blog-card.style-c-blog-card h2 a:focus-visible {
+  text-decoration: underline;
+}
+.blog-card.style-c-blog-card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.blog-card.style-c-blog-card .style-c-loop-toggle {
+  position: relative;
+  z-index: 2;
+}
 html[data-theme="dark"] .style-c-loop-toggle {
   background: #12203A;
   border-color: #2A3B5C;

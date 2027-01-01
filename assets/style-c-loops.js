@@ -11,7 +11,7 @@
     function syncToggle() {
       if (!toggle) return;
       var paused = video.paused;
-      toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+      toggle.removeAttribute("aria-pressed");
       toggle.textContent = paused ? "Play screenshots" : "Pause screenshots";
     }
 
