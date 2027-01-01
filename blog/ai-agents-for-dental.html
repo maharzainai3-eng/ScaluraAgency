@@ -1,0 +1,756 @@
+<!-- DRAFT for preview PR. Not published. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents for Dental Practices: 7 Front-Desk Examples | Scalura</title>
+  <meta name="description" content="Seven administrative AI agents for dental practices, from new patient calls to appointment reminders, waitlists and recall, with non-PHI demo screens.">
+  <link rel="canonical" href="https://scalura.com/blog/ai-agents-for-dental">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Scalura">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="AI Agents for Dental Practices: 7 Front-Desk Examples | Scalura">
+  <meta property="og:description" content="Seven administrative AI agents for dental practices, from new patient calls to appointment reminders, waitlists and recall, with non-PHI demo screens.">
+  <meta property="og:url" content="https://scalura.com/blog/ai-agents-for-dental">
+  <meta property="og:image" content="https://scalura.com/assets/blog/ai-agents-for-dental/dental-ai-agents-overview.webp">
+  <meta property="og:image:alt" content="Diagram showing dental phone calls, missed calls, website chats, forms and recall lists flowing into a shared administrative pipeline, then on to the front desk, scheduler and practice manager. Example demo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agents for Dental Practices: 7 Front-Desk Examples | Scalura">
+  <meta name="twitter:description" content="Seven administrative AI agents for dental practices, from new patient calls to appointment reminders, waitlists and recall, with non-PHI demo screens.">
+  <meta name="twitter:image" content="https://scalura.com/assets/blog/ai-agents-for-dental/dental-ai-agents-overview.webp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=3">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1A3C8F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pages.css?v=8">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://scalura.com/#organization",
+      "name": "Scalura",
+      "alternateName": "Scalura Agency",
+      "url": "https://scalura.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://scalura.com/icon-512.png"
+      },
+      "image": "https://scalura.com/og-image.png",
+      "telephone": "+1-813-796-7646",
+      "email": "connect@scalura.com",
+      "sameAs": [
+        "https://pk.linkedin.com/in/aizain"
+      ],
+      "founder": {
+        "@id": "https://scalura.com/#zain"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "North America"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-813-796-7646",
+        "email": "connect@scalura.com",
+        "contactType": "customer support",
+        "url": "https://scalura.com/contact"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://scalura.com/#zain",
+      "name": "Zain",
+      "jobTitle": "Founder",
+      "url": "https://scalura.com/about",
+      "sameAs": [
+        "https://pk.linkedin.com/in/aizain"
+      ],
+      "worksFor": {
+        "@id": "https://scalura.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://scalura.com/#website",
+      "url": "https://scalura.com/",
+      "name": "Scalura",
+      "publisher": {
+        "@id": "https://scalura.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://scalura.com/blog/ai-agents-for-dental#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://scalura.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://scalura.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI agents for dental practices"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://scalura.com/blog/ai-agents-for-dental#post",
+      "headline": "AI Agents for Dental Practices: 7 Front-Desk Examples",
+      "description": "Seven administrative AI agents for dental practices, from new patient calls to appointment reminders, waitlists and recall, with non-PHI demo screens.",
+      "image": "https://scalura.com/assets/blog/ai-agents-for-dental/dental-ai-agents-overview.webp",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@id": "https://scalura.com/#zain"
+      },
+      "publisher": {
+        "@id": "https://scalura.com/#organization"
+      },
+      "mainEntityOfPage": "https://scalura.com/blog/ai-agents-for-dental",
+      "url": "https://scalura.com/blog/ai-agents-for-dental",
+      "isPartOf": {
+        "@id": "https://scalura.com/blog#blog"
+      },
+      "keywords": [
+        "ai agents for dental practices",
+        "ai for dental offices",
+        "ai agent for dental office",
+        "ai for dental practices",
+        "ai front desk for dental office",
+        "dental appointment reminder automation",
+        "dental recall follow-up automation"
+      ],
+      "video": [
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-dental#video-01"
+        },
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-dental#video-02"
+        },
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-dental#video-03"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://scalura.com/blog/ai-agents-for-dental#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What front-desk tasks can AI agents handle in a dental office?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Administrative tasks only: answering general hours and location questions, logging overflow booking requests, sending neutral missed-call texts, tracking appointment confirmations, notifying opted-in waitlist contacts after staff approval, and drafting general review replies for staff sign-off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an AI dental receptionist book appointments in our practice management system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the software you use and what connections it supports. We confirm what your setup allows before building and whether direct booking or staff-confirmed requests is safer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a caller asks a clinical question or reports a dental emergency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The agent does not diagnose, triage or give dental advice. Clinical questions go to staff, and anyone describing an emergency is directed immediately to emergency services or your practice's emergency instructions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should a dental practice review privacy and messaging requirements before launch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scalura does not claim HIPAA compliance for texting, voice agents or CRM workflows. Before launch, review your privacy obligations, vendor terms, staff access controls and messaging permissions, and keep all wording neutral and non-PHI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI answer insurance questions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It shouldn't confirm coverage or quote benefits. It can share approved general notes and route plan or coverage questions directly to your front desk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the front desk review automated messages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Approve every script and template before launch, check callback and reschedule tasks daily, and review every public review reply before posting."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-dental#video-01",
+      "name": "Demo: new patient call becomes a booking request confirmed by the front desk",
+      "description": "An incoming new patient call transcript fills in line by line while an administrative summary builds, ending with the front desk confirming the requested visit. Example demo with fictional non-PHI details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-dental/video-01-new-patient-call-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-dental/video-01-new-patient-call.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT10S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-dental#video-02",
+      "name": "Demo: patient requests a new appointment time and the front-desk calendar updates",
+      "description": "A patient replies to a neutral appointment reminder asking for a different time, selects an open slot, and the front-desk calendar updates. Example demo with fictional initials and no treatment details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-dental/video-02-appointment-reschedule-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-dental/video-02-appointment-reschedule.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT10S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-dental#video-03",
+      "name": "Demo: neutral review request and staff approval of a public reply",
+      "description": "A neutral review invitation is sent after a visit, a general public reply draft appears without visit details, and the practice manager reviews and approves it. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-dental/video-03-review-approval-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-dental/video-03-review-approval.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT9S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://scalura.com/blog/ai-agents-for-dental#agents",
+      "name": "Seven administrative AI agents for dental practices",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 7,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "New patient call receptionist",
+          "url": "https://scalura.com/blog/ai-agents-for-dental#agent-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Missed-call text back for the dental office",
+          "url": "https://scalura.com/blog/ai-agents-for-dental#agent-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Website chat for general dental questions",
+          "url": "https://scalura.com/blog/ai-agents-for-dental#agent-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Appointment confirmation and rescheduling agent",
+          "url": "https://scalura.com/blog/ai-agents-for-dental#agent-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Cancellation and waitlist workflow",
+          "url": "https://scalura.com/blog/ai-agents-for-dental#agent-5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Recall and unscheduled consultation follow-up agent",
+          "url": "https://scalura.com/blog/ai-agents-for-dental#agent-6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Neutral review request workflow",
+          "url": "https://scalura.com/blog/ai-agents-for-dental#agent-7"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .toc { background: #F8FAFF; border: 1px solid #E1E7F3; border-left: 4px solid #F6A623; border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+    .toc-title { font-weight: 800; color: #0D2461; margin-bottom: 8px !important; }
+    .toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+    .toc li { margin-bottom: 6px; font-size: 15.5px; break-inside: avoid; }
+    .toc a { color: #1A3C8F; text-decoration: none; font-weight: 600; }
+    .toc a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .summary-table th { background: #0D2461; color: #fff; text-align: left; padding: 10px 12px; }
+    .summary-table td { border-bottom: 1px solid #E1E7F3; padding: 10px 12px; vertical-align: top; color: #334155; }
+    .summary-table tr:nth-child(even) td { background: #F8FAFF; }
+    .section h3[id^="agent-"] { font-size: 23px; color: #0D2461; margin: 34px 0 12px; }
+    .section ol, .section ul { margin: 0 0 16px; padding-left: 24px; }
+    .section li { margin-bottom: 7px; font-size: 16.5px; color: #334155; }
+    .demo-media { margin: 22px 0; }
+    .demo-media img, .demo-media video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #E1E7F3; background: #F8FAFF; }
+    .demo-media figcaption { font-size: 14px; color: #64748B; font-style: italic; margin-top: 8px; }
+    .callout { background: #FFF7E8; border: 1px solid #F6D08A; border-radius: 12px; padding: 16px 20px; margin: 28px 0; }
+    .callout p { margin: 0 !important; }
+    .author-bio { background: #F8FAFF; border-radius: 12px; padding: 16px 20px; margin: 28px 0 10px; }
+    .author-bio p { margin: 0 !important; }
+    @media (max-width: 640px) { .toc ol { columns: 1; } }
+  </style>
+</head>
+<body>
+<header>
+    <a href="tel:18137967646" class="mobile-call-topbar">Tap to Call Direct: <span>1(813) 796-7646</span></a>
+    <div class="header-main-bar">
+      <div class="container nav-wrapper">
+        <a href="/" class="brand-logo">
+          <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475">
+          <span class="logo-text-block">
+            <span class="logo-title">SCALURA</span>
+            <span class="logo-sub">Growth Systems</span>
+          </span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/#mechanism">How It Works</a></li>
+          <li><a href="/#services">The System</a></li>
+          <li><a href="/#tiers">Offer Tiers</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="tel:18137967646" class="phone-pill">1(813) 796-7646</a>
+          <a href="/#book" class="btn btn-primary">Book Call</a>
+          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <a href="/" class="brand-logo">
+        <img src="/assets/logo_icon.png" alt="" width="287" height="475">
+        <span class="logo-text-block"><span class="logo-title" style="color:#fff;">SCALURA</span><span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span></span>
+      </a>
+      <button type="button" class="drawer-close-btn" id="closeNavDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="/#mechanism">How It Works</a></li>
+      <li><a href="/#services">The System</a></li>
+      <li><a href="/#tiers">Offer Tiers &amp; Pricing</a></li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerServicesPanel">Services <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerServicesPanel">
+          <ul>
+          <li><a href="/ai-receptionist">AI Receptionist</a></li>
+          <li><a href="/ai-chatbot">AI Chatbot</a></li>
+          <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
+          <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+          <li><a href="/hvac-funnel">HVAC Audit</a></li>
+          <li><a href="/dental-funnel">Clinic Audit</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerIndustriesPanel">Industries <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerIndustriesPanel">
+          <ul>
+          <li><a href="/industries">All Industries</a></li>
+          <li><a href="/hvac-marketing">HVAC</a></li>
+          <li><a href="/plumbing-marketing">Plumbing</a></li>
+          <li><a href="/roofing-marketing">Roofing</a></li>
+          <li><a href="/home-remodeling-marketing">Home Remodeling</a></li>
+          <li><a href="/dental-marketing">Dental</a></li>
+          <li><a href="/medical-practice-marketing">Medical Clinics</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="/resources">Resources</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="drawer-ctas">
+      <a href="/#book" class="btn btn-primary">Book a free lead audit</a>
+      <a href="tel:18137967646" class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.25);">Call 1(813) 796-7646</a>
+    </div>
+  </div>
+    <main id="main">
+      <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li aria-current="page">AI agents for dental practices</li></ol></nav></div>
+      <article>
+      <section class="page-hero">
+        <div class="container narrow">
+          <span class="eyebrow">Dental · AI agents</span>
+          <h1>AI Agents for Dental Practices: 7 Front-Desk Examples</h1>
+          <p class="lede">Seven practical administrative AI agent workflows for dental offices, from overflow calls and missed-call texts to confirmations, waitlists, recall and neutral review requests, with demo screens for each.</p>
+          <figure class="page-photo">
+            <img src="/assets/blog/ai-agents-for-dental/dental-ai-agents-overview.webp" alt="Diagram showing dental phone calls, missed calls, website chats, forms and recall lists flowing into a shared administrative pipeline, then on to the front desk, scheduler and practice manager. Example demo." width="1200" height="750" fetchpriority="high">
+            <figcaption>Example demo: how administrative dental inquiries move from first contact to your front desk. Fictional setup, no clinical data.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section" id="article">
+        <div class="container narrow">
+        <p class="post-meta">By <a href="/about">Zain</a>, founder of Scalura · Draft for review · December 30, 2026 · 11 min read</p>
+
+        <p>If you run a dental practice, you know how quickly the front desk gets pulled in five directions at once. Someone is checking in, a patient is paying on the way out, the schedule needs an adjustment, and the phone starts ringing with a new patient asking about hours or how to book. When nobody can pick up, that caller often hangs up without leaving a voicemail and tries the next office.</p>
+        <p>I wouldn't hand the whole front desk to software. The goal isn't to replace the coordinator who knows your patients and schedule. It's to catch routine administrative work that slips through the cracks when the desk is busy, while keeping every clinical question, insurance verification and final booking decision with your team. Below are seven administrative AI agents for dental practices that I'd build, how each works, and where your staff should step in. All screenshots and videos are demos using fictional details and zero treatment information.</p>
+        <p>One boundary up front: <strong>Scalura does not claim HIPAA compliance</strong> for texting, voice agents, or CRM workflows. Any practice considering automated calls, reminders or follow-up must review its own privacy obligations, vendor agreements, access controls and message wording before launch.</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="toc-title">In this article</p>
+          <ol>
+            <li><a href="#what-is-an-ai-agent">What an administrative AI agent is for a dental office</a></li>
+            <li><a href="#privacy-first">Before connecting a practice's systems</a></li>
+            <li><a href="#agent-1">1. New patient call receptionist</a></li>
+            <li><a href="#agent-2">2. Missed-call text back for the dental office</a></li>
+            <li><a href="#agent-3">3. Website chat for general dental questions</a></li>
+            <li><a href="#agent-4">4. Appointment confirmation and rescheduling agent</a></li>
+            <li><a href="#agent-5">5. Cancellation and waitlist workflow</a></li>
+            <li><a href="#agent-6">6. Recall and unscheduled consultation follow-up agent</a></li>
+            <li><a href="#agent-7">7. Neutral review request workflow</a></li>
+            <li><a href="#rollout">How to roll this out</a></li>
+            <li><a href="#mistakes">Common mistakes</a></li>
+            <li><a href="#faq">Questions dental owners ask</a></li>
+          </ol>
+        </nav>
+
+        <div class="table-wrap">
+        <table class="summary-table">
+          <thead><tr><th>Front-desk problem</th><th>Agent</th><th>What your staff still does</th></tr></thead>
+          <tbody>
+            <tr><td>New patient calls go unanswered during check-in or after hours</td><td>New patient call receptionist</td><td>Confirms bookings and handles clinical or urgent calls</td></tr>
+            <tr><td>Missed callers wait all day for a callback</td><td>Missed-call text back</td><td>Takes over the thread and confirms appointment times</td></tr>
+            <tr><td>Website visitors ask the same hours and parking questions</td><td>Website chat assistant</td><td>Answers clinical questions and verifies insurance coverage</td></tr>
+            <tr><td>Confirmations eat up hours and cancellations arrive late</td><td>Confirmation and rescheduling agent</td><td>Approves complex changes and manages the schedule</td></tr>
+            <tr><td>Openings sit empty while a waitlist sits in a binder</td><td>Cancellation and waitlist workflow</td><td>Releases openings and confirms replacement bookings</td></tr>
+            <tr><td>Recall visits and unscheduled consults drop off the list</td><td>Recall and unscheduled follow-up</td><td>Handles callbacks and all clinical follow-up</td></tr>
+            <tr><td>Review requests and replies require careful wording</td><td>Neutral review request workflow</td><td>Approves every public reply and handles concerns offline</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="what-is-an-ai-agent">What an administrative AI agent is for a dental office</h2>
+        <p>Most dental software already sends one-way reminders. An AI agent goes one practical step further: it reads a reply, recognizes what the person needs, and takes the next routine administrative step. If a patient texts back "Can we move this to next week?", the workflow tags the request, offers approved options, or puts a clear task in front of the right coordinator.</p>
+        <p>In the setups I build—often organized in a shared administrative pipeline such as GoHighLevel alongside your front desk—AI handles the narrow language step while rules handle reminders, staff handoffs and opt-outs. Any connection to practice management software depends on what your office already uses and is confirmed before building. These agents never diagnose symptoms, triage clinically, verify insurance benefits or discuss treatment plans.</p>
+
+        <h2 id="privacy-first">Before connecting a practice's systems</h2>
+        <div class="callout">
+          <p><strong>Privacy boundary:</strong> Scalura does not claim HIPAA compliance or certification for our workflows, voice agents, texting tools or CRM setups. Before connecting phone lines, forms or scheduling tools, the practice must review its privacy requirements, vendor terms, staff access controls, data collected and patient communication preferences.</p>
+        </div>
+        <ul>
+          <li><strong>Keep messages lock-screen safe.</strong> Use neutral wording—no procedure names, diagnoses or treatment details in texts or chat summaries.</li>
+          <li><strong>Collect the minimum needed.</strong> Name, callback number and a general category ("new patient visit") are enough; leave health history for existing intake forms.</li>
+          <li><strong>Honor consent and opt-outs.</strong> Automated texts stop immediately when someone replies STOP or staff take over.</li>
+          <li><strong>Keep clinical questions off the bot.</strong> Direct anyone describing pain, swelling or an emergency to emergency services or your practice's existing on-call process.</li>
+        </ul>
+
+        <h2>Responding to new patient inquiries</h2>
+        <p>The first three agents catch prospective patients when the front desk is busy in person or closed for the day.</p>
+
+        <h3 id="agent-1">1. New patient call receptionist</h3>
+        <p><strong>The problem:</strong> The front desk is checking in a patient while the phone rings, and a new patient calling for the first time may not leave a voicemail.</p>
+        <p><strong>The agent I'd build:</strong> An AI voice receptionist limited to administrative questions and appointment requests on overflow or after-hours calls.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Answers overflow or after-hours calls and states it is an automated assistant.</li>
+          <li>Answers general questions about location, hours, parking and appointment types from approved information.</li>
+          <li>Collects only the contact details and general appointment category the practice has chosen.</li>
+          <li>Offers an available window or records a booking request for front-desk confirmation.</li>
+          <li>Transfers clinical questions to staff and directs anyone describing an emergency to emergency services.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-dental/01-new-patient-call-receptionist.webp" alt="Example demo showing a new patient call transcript asking about office hours and a first visit, beside an administrative summary with contact details and a requested appointment window" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: new patient call receptionist. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-dental/video-01-new-patient-call-poster.webp" width="1200" height="750" aria-label="Demo video: a new patient call transcript fills in, becomes an administrative booking request, and the front desk confirms the appointment">
+            <source src="/assets/blog/ai-agents-for-dental/video-01-new-patient-call.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: new patient call becomes a booking request and the front desk confirms the appointment. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep the script short and administrative. Never let a voice agent confirm insurance benefits, quote fees or ask clinical intake questions. Have the practice manager approve every line first.</p>
+        <p>I explain the voice setup in more detail on the <a href="/ai-receptionist-for-dental-offices">AI receptionist for dental offices</a> page.</p>
+
+        <h3 id="agent-2">2. Missed-call text back for the dental office</h3>
+        <p><strong>The problem:</strong> A missed call during a busy morning can sit unanswered until late afternoon, by which time the caller has booked elsewhere.</p>
+        <p><strong>The agent I'd build:</strong> A missed-call text-back workflow using neutral, lock-screen-safe wording approved by the practice.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Detects an unanswered call and checks the practice's messaging rules.</li>
+          <li>Sends a short, neutral message offering scheduling help without mentioning any treatment.</li>
+          <li>Lets the caller request a callback or use the general booking link, and reminds them not to text medical details.</li>
+          <li>Creates a front-desk task when a reply needs a person.</li>
+          <li>Stops automated replies when staff take over or the person opts out.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-dental/02-missed-call-text-back-dental.webp" alt="Example demo of a neutral SMS thread after a missed call to a dental office, offering scheduling help and logging a front-desk callback request" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: missed-call text back for the dental office. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep wording completely neutral and assign one coordinator to watch incoming text tasks throughout the day.</p>
+        <p>See the <a href="/missed-call-text-back">missed-call text-back</a> page and the <a href="/blog/missed-call-text-back">missed call text back guide</a> for wording details.</p>
+
+        <h3 id="agent-3">3. Website chat for general dental questions</h3>
+        <p><strong>The problem:</strong> Visitors want quick answers about new patient visits, parking, hours or how to schedule, and the desk answers the same questions repeatedly.</p>
+        <p><strong>The agent I'd build:</strong> A website chatbot restricted to the practice's approved administrative FAQs.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Answers general questions from a written list maintained by the practice.</li>
+          <li>States clearly that it cannot give dental or medical advice.</li>
+          <li>Offers a general scheduling link or callback request.</li>
+          <li>Routes insurance coverage questions to staff rather than confirming benefits.</li>
+          <li>Saves only the minimum administrative contact details agreed with the practice.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-dental/03-website-chat-dental.webp" alt="Example demo of a dental website chat widget answering a parking question and routing an insurance coverage question to the front desk" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: website chat for general dental questions. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Never let a chatbot guess on insurance coverage. Plans vary by employer group, so routing those questions to the front desk prevents surprises at check-in.</p>
+        <p>More on how we scope website chat is on the <a href="/ai-chatbot">AI chatbot</a> page.</p>
+
+        <h2>Helping patients keep and arrange appointments</h2>
+        <p>Once visits are booked, these two workflows reduce manual confirmation calls and help fill cancellations without removing staff control.</p>
+
+        <h3 id="agent-4">4. Appointment confirmation and rescheduling agent</h3>
+        <p><strong>The problem:</strong> Staff spend hours confirming appointments, and cancelled slots are often recorded too late to offer to someone else.</p>
+        <p><strong>The agent I'd build:</strong> A neutral reminder workflow that logs confirmations and routes rescheduling requests cleanly.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Sends a neutral confirmation and reminder without naming procedures.</li>
+          <li>Records a confirmation when the patient replies.</li>
+          <li>Offers approved rescheduling options or creates a staff task when the patient needs a new time.</li>
+          <li>Updates the scheduling record through the connection confirmed during setup.</li>
+          <li>Pauses messages and alerts staff whenever a reply falls outside approved options.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-dental/04-appointment-confirmation-calendar.webp" alt="Example demo of a dental front-desk calendar showing confirmed and reschedule-requested appointments using fictional initials and no treatment details" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: appointment confirmation and rescheduling agent. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-dental/video-02-appointment-reschedule-poster.webp" width="1200" height="750" aria-label="Demo video: a patient requests a new appointment time, selects another open slot, and the front-desk calendar updates">
+            <source src="/assets/blog/ai-agents-for-dental/video-02-appointment-reschedule.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: patient requests a new time, selects another slot, and the front-desk calendar updates. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Don't auto-move specialized chair blocks. Collecting preferred days and letting the scheduler confirm avoids double-booking.</p>
+        <p>See how scheduling fits the broader front-desk system on our <a href="/dental-marketing">dental marketing</a> page.</p>
+
+        <h3 id="agent-5">5. Cancellation and waitlist workflow</h3>
+        <p><strong>The problem:</strong> When an appointment opens up, someone has to look up who wanted an earlier visit and call down the list.</p>
+        <p><strong>The agent I'd build:</strong> A staff-controlled waitlist workflow that notifies a small batch of opted-in contacts after staff release the slot.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Starts only when staff approve an open appointment for release.</li>
+          <li>Selects waitlist contacts who asked to be notified and permit messaging under practice rules.</li>
+          <li>Sends a neutral message offering the opening to a small capped batch.</li>
+          <li>Records interest and prompts the scheduler to confirm the booking.</li>
+          <li>Stops contacting other people as soon as the slot is filled.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-dental/05-cancellation-waitlist-workflow.webp" alt="Example demo of a dental waitlist screen showing an open appointment slot, notification status for opted-in contacts, and a staff button to confirm the replacement booking" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: cancellation and waitlist workflow. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Cap each batch to three to five contacts rather than blasting twenty people for one opening, and keep final confirmation with staff.</p>
+        <p>This pairs with the front-desk workflows on our <a href="/dental-marketing">dental marketing</a> page.</p>
+
+        <h2>Recall and feedback</h2>
+        <p>The last two agents keep routine recall and post-visit feedback consistent without crossing privacy lines.</p>
+
+        <h3 id="agent-6">6. Recall and unscheduled consultation follow-up agent</h3>
+        <p><strong>The problem:</strong> Patients due for a routine visit, or inquiries who asked about a consultation and didn't book, can easily drop off the front desk's list.</p>
+        <p><strong>The agent I'd build:</strong> Two separate administrative follow-ups—one for practice-defined recall dates and one for inquiries still marked "not scheduled."</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Reads recall dates supplied by the practice or spots inquiries still marked "not scheduled."</li>
+          <li>Sends a neutral reminder using approved wording, without referencing clinical findings.</li>
+          <li>Offers a general booking link or callback option.</li>
+          <li>Stops when an appointment is booked, the person declines, or they opt out.</li>
+          <li>Shows staff outstanding callbacks while all clinical follow-up remains with the dental team.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-dental/06-recall-unscheduled-pipeline.webp" alt="Example demo of an administrative dental pipeline with stages New Inquiry, Callback Needed, Appointment Requested and Scheduled, using fictional non-PHI entries" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: recall and unscheduled consultation follow-up agent. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep recall and unscheduled inquiries on separate tracks with strict message caps, and check booking status before every send.</p>
+        <p>We break down how recall fits into patient acquisition on the <a href="/dental-marketing">dental marketing</a> page and the <a href="/dental-funnel">dental funnel audit</a> page.</p>
+
+        <h3 id="agent-7">7. Neutral review request workflow</h3>
+        <p><strong>The problem:</strong> Practices want steady feedback, but review invitations and public replies need neutral wording that never reveals patient or visit details.</p>
+        <p><strong>The agent I'd build:</strong> A neutral review-request workflow with mandatory staff approval for every public reply.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Starts after a visit is marked complete, following the practice's chosen process.</li>
+          <li>Sends the same general review invitation to every patient with no incentives or satisfaction filtering.</li>
+          <li>Drafts general public replies that keep treatment, visit dates and patient status out of the text.</li>
+          <li>Flags individual concerns to the practice manager to handle offline.</li>
+          <li>Holds every public response for staff review before publishing.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-dental/07-neutral-review-request.webp" alt="Example demo of a neutral dental review-request message beside a staff approval card for a general public reply with no visit or treatment details" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: neutral review request workflow. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-dental/video-03-review-approval-poster.webp" width="1200" height="750" aria-label="Demo video: a neutral review request is sent, a general draft reply appears, and a staff member reviews and approves it">
+            <source src="/assets/blog/ai-agents-for-dental/video-03-review-approval.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: neutral review request sent, draft reply appears, and staff reviews and approves it. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Never auto-publish dental review replies. A staff member should read every draft to make sure it stays completely general.</p>
+        <p>See more on local visibility in <a href="/blog/dental-marketing-ideas">dental marketing ideas</a> and on <a href="/dental-marketing">dental marketing</a>.</p>
+
+        <h2 id="rollout">How to roll this out</h2>
+        <p>I'd start with after-hours or overflow inquiries before touching recall lists.</p>
+        <ol class="steps">
+          <li><strong>Finish your privacy and vendor review first.</strong> Have the practice manager and advisor approve privacy rules, vendor terms, staff access and minimal data fields before connecting anything.</li>
+          <li><strong>Audit one week of missed calls.</strong> Note when the desk can't answer: check-in, lunch, late afternoon or after hours.</li>
+          <li><strong>Approve scripts and neutral templates in writing.</strong> Sign off on every greeting, FAQ, text template and emergency instruction.</li>
+          <li><strong>Test from an outside phone.</strong> Test a missed call, a clinical question and an insurance question to confirm clean handoffs.</li>
+          <li><strong>Add confirmations, waitlist and recall one at a time.</strong> Only add the next workflow once the front desk owns the first.</li>
+        </ol>
+        <p>Track simple counts in your own account—missed calls, replies, confirmed requests and staff handoffs—and compare month to month for your own office.</p>
+
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Letting the chatbot answer clinical questions.</strong> Keep it strictly administrative.</li>
+          <li><strong>Confirming insurance coverage without staff verification.</strong> Always hand coverage questions to the front desk.</li>
+          <li><strong>Putting treatment details into texts or public review replies.</strong> Keep wording neutral and lock-screen safe.</li>
+          <li><strong>Skipping privacy review before launch.</strong> Review vendor terms, access controls and consent rules first.</li>
+          <li><strong>Leaving no desk owner for incoming tasks.</strong> Every callback or reschedule request needs a named coordinator.</li>
+        </ul>
+
+        <h2 id="next-step">Where I'd start in your practice</h2>
+        <p>Want to see where I'd start in your business? <a href="/#book">Book a call</a>. If you'd rather work through your marketing yourself, download the free <a href="/resources/dental">Dental Marketing Playbook</a>, or review the <a href="/dental-funnel">dental funnel audit</a>.</p>
+
+        <h2 id="faq">Questions dental owners ask</h2>
+        <div class="faq-item"><h3>What front-desk tasks can AI agents handle in a dental office?</h3><p>Administrative tasks only: answering general hours and location questions, logging overflow booking requests, sending neutral missed-call texts, tracking appointment confirmations, notifying opted-in waitlist contacts after staff approval, and drafting general review replies for staff sign-off.</p></div>
+        <div class="faq-item"><h3>Can an AI dental receptionist book appointments in our practice management system?</h3><p>It depends on the software you use and what connections it supports. We confirm what your setup allows before building and whether direct booking or staff-confirmed requests is safer.</p></div>
+        <div class="faq-item"><h3>What happens if a caller asks a clinical question or reports a dental emergency?</h3><p>The agent does not diagnose, triage or give dental advice. Clinical questions go to staff, and anyone describing an emergency is directed immediately to emergency services or your practice's emergency instructions.</p></div>
+        <div class="faq-item"><h3>How should a dental practice review privacy and messaging requirements before launch?</h3><p>Scalura does not claim HIPAA compliance for texting, voice agents or CRM workflows. Before launch, review your privacy obligations, vendor terms, staff access controls and messaging permissions, and keep all wording neutral and non-PHI.</p></div>
+        <div class="faq-item"><h3>Can the AI answer insurance questions?</h3><p>It shouldn't confirm coverage or quote benefits. It can share approved general notes and route plan or coverage questions directly to your front desk.</p></div>
+        <div class="faq-item"><h3>Should the front desk review automated messages?</h3><p>Yes. Approve every script and template before launch, check callback and reschedule tasks daily, and review every public review reply before posting.</p></div>
+
+        <div class="author-bio">
+          <p><strong>About the author:</strong> Zain is the founder of <a href="/about">Scalura</a>, where he builds marketing and follow-up systems for HVAC, plumbing, roofing, remodeling, dental and medical businesses. Connect on <a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        </div>
+
+        <h2>More from the blog</h2>
+        <p>Read <a href="/blog/dental-marketing-ideas">dental marketing ideas</a> for local visibility, or the <a href="/blog/missed-call-text-back">missed call text back guide</a> for SMS wording. The service page is <a href="/dental-marketing">dental marketing</a>.</p>
+        </div>
+      </section>
+      </article>
+      <div class="container">
+        <section class="cta-band" aria-labelledby="cta-title">
+          <h2 id="cta-title">See where an administrative AI agent fits your dental front desk</h2>
+          <p>Book a 30-minute call and we'll look at where calls, reminders or follow-ups are backing up at your front desk. Or download the free Dental Marketing Playbook.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="/#book">Book the 30-minute call</a>
+            <a class="btn btn-secondary" href="/resources/dental">Get the free dental playbook</a>
+          </div>
+        </section>
+      </div>
+    </main>
+<footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="brand-logo">
+            <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475" style="height:38px;" loading="lazy" decoding="async">
+            <span class="logo-text-block">
+              <span class="logo-title" style="color:#fff;">SCALURA</span>
+              <span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span>
+            </span>
+          </a>
+          <p>Growth systems for HVAC, plumbing, roofing, remodeling, dental practices, and medical clinics. One setup for the website, Google Business Profile, missed-call text-back, reviews, and follow-up.</p>
+          <p style="margin-top:10px;color:#fff;font-weight:600;">1(813) 796-7646</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Industries</p>
+          <ul>
+            <li><a href="/industries">All industries</a></li>
+            <li><a href="/hvac-marketing">HVAC contractors</a></li>
+            <li><a href="/plumbing-marketing">Plumbing</a></li>
+            <li><a href="/roofing-marketing">Roofing</a></li>
+            <li><a href="/home-remodeling-marketing">Home remodeling</a></li>
+            <li><a href="/dental-marketing">Dental practices</a></li>
+            <li><a href="/medical-practice-marketing">Medical clinics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">The system</p>
+          <ul>
+            <li><a href="/ai-receptionist">AI receptionist</a></li>
+            <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
+            <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+            <li><a href="/#services">Websites and follow-up</a></li>
+            <li><a href="/#tiers">Pricing</a></li>
+            <li><a href="/hvac-funnel">HVAC audit page</a></li>
+            <li><a href="/dental-funnel">Clinic audit page</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Company</p>
+          <ul>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/#real-results">Results</a></li>
+            <li><a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">Founder LinkedIn</a></li>
+            <li><a href="/#book">Book a strategy call</a></li>
+            <li><a href="mailto:connect@scalura.com">connect@scalura.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Scalura</div>
+        <div>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-sticky-bar">
+    <a href="tel:18137967646" style="background:#1A3C8F;color:#fff;">Call Now</a>
+    <a href="/#book" style="background:#F6A623;color:#1A202C;">Book a Call</a>
+  </div>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
+  <script src="/assets/founder-avatar.js?v=4" defer></script>
+  <script src="/assets/nav-drawer.js?v=4" defer></script>
+</body>
+</html>

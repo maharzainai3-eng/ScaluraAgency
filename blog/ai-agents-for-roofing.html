@@ -1,0 +1,744 @@
+<!-- DRAFT for preview PR. Not published. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents for Roofing Contractors: 7 Examples | Scalura</title>
+  <meta name="description" content="Seven AI automation examples for roofing contractors, from storm call intake and weather rescheduling to estimate follow-up and seasonal check-ins.">
+  <link rel="canonical" href="https://scalura.com/blog/ai-agents-for-roofing">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Scalura">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="AI Agents for Roofing Contractors: 7 Examples | Scalura">
+  <meta property="og:description" content="Seven AI automation examples for roofing contractors, from storm call intake and weather rescheduling to estimate follow-up and seasonal check-ins.">
+  <meta property="og:url" content="https://scalura.com/blog/ai-agents-for-roofing">
+  <meta property="og:image" content="https://scalura.com/assets/blog/ai-agents-for-roofing/roofing-ai-agents-overview.webp">
+  <meta property="og:image:alt" content="Diagram showing roofing calls, missed calls, ads, web forms and past customers flowing into a shared pipeline, then on to sales, the office, project managers and the owner. Example demo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agents for Roofing Contractors: 7 Examples | Scalura">
+  <meta name="twitter:description" content="Seven AI automation examples for roofing contractors, from storm call intake and weather rescheduling to estimate follow-up and seasonal check-ins.">
+  <meta name="twitter:image" content="https://scalura.com/assets/blog/ai-agents-for-roofing/roofing-ai-agents-overview.webp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=3">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1A3C8F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pages.css?v=8">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://scalura.com/#organization",
+      "name": "Scalura",
+      "alternateName": "Scalura Agency",
+      "url": "https://scalura.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://scalura.com/icon-512.png"
+      },
+      "image": "https://scalura.com/og-image.png",
+      "telephone": "+1-813-796-7646",
+      "email": "connect@scalura.com",
+      "sameAs": [
+        "https://pk.linkedin.com/in/aizain"
+      ],
+      "founder": {
+        "@id": "https://scalura.com/#zain"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "North America"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-813-796-7646",
+        "email": "connect@scalura.com",
+        "contactType": "customer support",
+        "url": "https://scalura.com/contact"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://scalura.com/#zain",
+      "name": "Zain",
+      "jobTitle": "Founder",
+      "url": "https://scalura.com/about",
+      "sameAs": [
+        "https://pk.linkedin.com/in/aizain"
+      ],
+      "worksFor": {
+        "@id": "https://scalura.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://scalura.com/#website",
+      "url": "https://scalura.com/",
+      "name": "Scalura",
+      "publisher": {
+        "@id": "https://scalura.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://scalura.com/blog/ai-agents-for-roofing#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://scalura.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://scalura.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI agents for roofing contractors"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://scalura.com/blog/ai-agents-for-roofing#post",
+      "headline": "AI Agents for Roofing Contractors: 7 Examples",
+      "description": "Seven AI automation examples for roofing contractors, from storm call intake and weather rescheduling to estimate follow-up and seasonal check-ins.",
+      "image": "https://scalura.com/assets/blog/ai-agents-for-roofing/roofing-ai-agents-overview.webp",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@id": "https://scalura.com/#zain"
+      },
+      "publisher": {
+        "@id": "https://scalura.com/#organization"
+      },
+      "mainEntityOfPage": "https://scalura.com/blog/ai-agents-for-roofing",
+      "url": "https://scalura.com/blog/ai-agents-for-roofing",
+      "isPartOf": {
+        "@id": "https://scalura.com/blog#blog"
+      },
+      "keywords": [
+        "ai automation for roofing contractors",
+        "ai automation for roofing companies",
+        "ai agents for roofing",
+        "ai for roofing company",
+        "ai for roofing contractors",
+        "ai receptionist for roofing",
+        "roofing estimate follow-up automation"
+      ],
+      "video": [
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-roofing#video-01"
+        },
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-roofing#video-02"
+        },
+        {
+          "@id": "https://scalura.com/blog/ai-agents-for-roofing#video-03"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://scalura.com/blog/ai-agents-for-roofing#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can a roofing company use AI during storm season?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An AI call and text workflow can answer overflow storm calls, collect ZIP codes and issue types, separate active leaks from routine inspections, and log every lead cleanly into one pipeline so no homeowner gets lost in voicemail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an AI agent give a homeowner a roofing estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and it shouldn't try. Roof pricing depends on pitch, layers, decking, materials and an on-site inspection. Use the agent to capture details and book the inspection, then let your estimator write the quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an AI agent answer questions about insurance claims?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Any question about coverage, deductibles or claim outcomes should pause automated follow-up and route directly to your salesperson or office."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can roofing leads from ads, forms and phone calls go into one pipeline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A shared pipeline can capture leads from your website forms, ad platforms, missed calls and voice intake, check for duplicate contacts, and assign each new inspection request to a rep."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should a roofing contractor automate first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with capturing inspection requests—either missed-call text back or unified web and ad lead response—so every inquiry gets an immediate reply and a clear owner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use automation during slower roofing months?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use an owner-approved seasonal check-in for eligible past customers and polite follow-up on older unclosed estimates, always respecting opt-outs and messaging permissions."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-roofing#video-01",
+      "name": "Demo: three incoming roofing calls become separate cards for leak repair, storm inspection and replacement",
+      "description": "Three incoming roofing calls arrive during a storm surge and sort cleanly into separate pipeline cards for leak repair, storm inspection and roof replacement. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-roofing/video-01-storm-call-intake-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-roofing/video-01-storm-call-intake.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT10S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-roofing#video-02",
+      "name": "Demo: office marks inspections delayed for rain, approves messages, and appointments move to new slots",
+      "description": "When rain delays an inspection day, the office approves the affected list, rescheduling texts go out, and confirmed inspections move to new calendar slots. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-roofing/video-02-weather-reschedule-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-roofing/video-02-weather-reschedule.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT10S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://scalura.com/blog/ai-agents-for-roofing#video-03",
+      "name": "Demo: past roofing customer replies to seasonal check-in and creates a new inspection card",
+      "description": "An opted-in past customer replies to an approved seasonal roof check-in asking for a look after wind, and a new inspection lead card is created automatically. Example demo with fictional details.",
+      "thumbnailUrl": "https://scalura.com/assets/blog/ai-agents-for-roofing/video-03-past-customer-checkin-poster.webp",
+      "contentUrl": "https://scalura.com/assets/blog/ai-agents-for-roofing/video-03-past-customer-checkin.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT9S",
+      "isFamilyFriendly": true
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://scalura.com/blog/ai-agents-for-roofing#agents",
+      "name": "Seven AI agent examples for roofing contractors",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 7,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Storm and inspection call agent",
+          "url": "https://scalura.com/blog/ai-agents-for-roofing#agent-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ad and web form response agent",
+          "url": "https://scalura.com/blog/ai-agents-for-roofing#agent-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Missed-call and photo collection workflow",
+          "url": "https://scalura.com/blog/ai-agents-for-roofing#agent-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Inspection reminder and weather rescheduling workflow",
+          "url": "https://scalura.com/blog/ai-agents-for-roofing#agent-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Roofing estimate follow-up agent",
+          "url": "https://scalura.com/blog/ai-agents-for-roofing#agent-5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Project update and document reminder workflow",
+          "url": "https://scalura.com/blog/ai-agents-for-roofing#agent-6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Review and past-customer check-in agent",
+          "url": "https://scalura.com/blog/ai-agents-for-roofing#agent-7"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .toc { background: #F8FAFF; border: 1px solid #E1E7F3; border-left: 4px solid #F6A623; border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+    .toc-title { font-weight: 800; color: #0D2461; margin-bottom: 8px !important; }
+    .toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+    .toc li { margin-bottom: 6px; font-size: 15.5px; break-inside: avoid; }
+    .toc a { color: #1A3C8F; text-decoration: none; font-weight: 600; }
+    .toc a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 22px 0 28px; }
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .summary-table th { background: #0D2461; color: #fff; text-align: left; padding: 10px 12px; }
+    .summary-table td { border-bottom: 1px solid #E1E7F3; padding: 10px 12px; vertical-align: top; color: #334155; }
+    .summary-table tr:nth-child(even) td { background: #F8FAFF; }
+    .section h3[id^="agent-"] { font-size: 23px; color: #0D2461; margin: 34px 0 12px; }
+    .section ol, .section ul { margin: 0 0 16px; padding-left: 24px; }
+    .section li { margin-bottom: 7px; font-size: 16.5px; color: #334155; }
+    .demo-media { margin: 22px 0; }
+    .demo-media img, .demo-media video { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #E1E7F3; background: #F8FAFF; }
+    .demo-media figcaption { font-size: 14px; color: #64748B; font-style: italic; margin-top: 8px; }
+    .callout { background: #FFF7E8; border: 1px solid #F6D08A; border-radius: 12px; padding: 16px 20px; margin: 28px 0; }
+    .callout p { margin: 0 !important; }
+    .author-bio { background: #F8FAFF; border-radius: 12px; padding: 16px 20px; margin: 28px 0 10px; }
+    .author-bio p { margin: 0 !important; }
+    @media (max-width: 640px) { .toc ol { columns: 1; } }
+  </style>
+</head>
+<body>
+<header>
+    <a href="tel:18137967646" class="mobile-call-topbar">Tap to Call Direct: <span>1(813) 796-7646</span></a>
+    <div class="header-main-bar">
+      <div class="container nav-wrapper">
+        <a href="/" class="brand-logo">
+          <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475">
+          <span class="logo-text-block">
+            <span class="logo-title">SCALURA</span>
+            <span class="logo-sub">Growth Systems</span>
+          </span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/#mechanism">How It Works</a></li>
+          <li><a href="/#services">The System</a></li>
+          <li><a href="/#tiers">Offer Tiers</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="tel:18137967646" class="phone-pill">1(813) 796-7646</a>
+          <a href="/#book" class="btn btn-primary">Book Call</a>
+          <button type="button" class="mobile-menu-btn" id="openNavDrawer" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <a href="/" class="brand-logo">
+        <img src="/assets/logo_icon.png" alt="" width="287" height="475">
+        <span class="logo-text-block"><span class="logo-title" style="color:#fff;">SCALURA</span><span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span></span>
+      </a>
+      <button type="button" class="drawer-close-btn" id="closeNavDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="/#mechanism">How It Works</a></li>
+      <li><a href="/#services">The System</a></li>
+      <li><a href="/#tiers">Offer Tiers &amp; Pricing</a></li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerServicesPanel">Services <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerServicesPanel">
+          <ul>
+          <li><a href="/ai-receptionist">AI Receptionist</a></li>
+          <li><a href="/ai-chatbot">AI Chatbot</a></li>
+          <li><a href="/missed-call-text-back">Missed-Call Text-Back</a></li>
+          <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+          <li><a href="/hvac-funnel">HVAC Audit</a></li>
+          <li><a href="/dental-funnel">Clinic Audit</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="drawer-group">
+        <button type="button" class="drawer-toggle" data-drawer-toggle aria-expanded="false" aria-controls="drawerIndustriesPanel">Industries <span class="drawer-chevron" aria-hidden="true"></span></button>
+        <div class="drawer-sub" id="drawerIndustriesPanel">
+          <ul>
+          <li><a href="/industries">All Industries</a></li>
+          <li><a href="/hvac-marketing">HVAC</a></li>
+          <li><a href="/plumbing-marketing">Plumbing</a></li>
+          <li><a href="/roofing-marketing">Roofing</a></li>
+          <li><a href="/home-remodeling-marketing">Home Remodeling</a></li>
+          <li><a href="/dental-marketing">Dental</a></li>
+          <li><a href="/medical-practice-marketing">Medical Clinics</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="/resources">Resources</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="drawer-ctas">
+      <a href="/#book" class="btn btn-primary">Book a free lead audit</a>
+      <a href="tel:18137967646" class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.25);">Call 1(813) 796-7646</a>
+    </div>
+  </div>
+    <main id="main">
+      <div class="container"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li aria-current="page">AI agents for roofing contractors</li></ol></nav></div>
+      <article>
+      <section class="page-hero">
+        <div class="container narrow">
+          <span class="eyebrow">Roofing · AI agents</span>
+          <h1>AI Agents for Roofing Contractors: 7 Examples</h1>
+          <p class="lede">Seven practical AI agent workflows for roofing companies, from storm-season call intake and safe photo collection to weather rescheduling, estimate follow-up and past-customer check-ins, with demo screens for each.</p>
+          <figure class="page-photo">
+            <img src="/assets/blog/ai-agents-for-roofing/roofing-ai-agents-overview.webp" alt="Diagram showing roofing calls, missed calls, ads, web forms and past customers flowing into a shared pipeline, then on to sales, the office, project managers and the owner. Example demo." width="1200" height="750" fetchpriority="high">
+            <figcaption>Example demo: how roofing inspection requests, estimates and updates move through one pipeline to your team. Fictional setup.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section" id="article">
+        <div class="container narrow">
+        <p class="post-meta">By <a href="/about">Zain</a>, founder of Scalura · Draft for review · December 30, 2026 · 10 min read</p>
+
+        <p>If you run a roofing company, your workload doesn't arrive in a neat, steady line. One week is quiet, and the next week a hail or wind storm hits and twenty homeowners call within an hour asking for an inspection. Meanwhile, your crews are on roofs, rain pushes back Thursday's inspection schedule, and half a dozen replacement estimates from last month are still sitting without a clear yes or no.</p>
+        <p>I wouldn't try to automate every piece of a roofing business at once. I'd start with the spot where leads leak out—usually capturing inspection requests into one place and keeping estimates from going cold. Below are seven AI agent examples for roofing contractors that I'd build, how each workflow runs step by step, and where your sales reps and project managers still step in. Every screenshot and video is a demo using fictional names, addresses and 555 numbers.</p>
+        <p>In short: AI automation for roofing contractors is a set of focused workflows that answer overflow calls, organize web and ad leads, coordinate weather delays, and keep estimates moving—while a real person handles roof inspections, pricing, warranties and insurance conversations.</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="toc-title">In this article</p>
+          <ol>
+            <li><a href="#what-is-an-ai-agent">What AI automation looks like for a roofing company</a></li>
+            <li><a href="#agent-1">1. Storm and inspection call agent</a></li>
+            <li><a href="#agent-2">2. Ad and web form response agent</a></li>
+            <li><a href="#agent-3">3. Missed-call and photo collection workflow</a></li>
+            <li><a href="#agent-4">4. Inspection reminder and weather rescheduling workflow</a></li>
+            <li><a href="#agent-5">5. Roofing estimate follow-up agent</a></li>
+            <li><a href="#agent-6">6. Project update and document reminder workflow</a></li>
+            <li><a href="#agent-7">7. Review and past-customer check-in agent</a></li>
+            <li><a href="#rollout">How to roll this out</a></li>
+            <li><a href="#mistakes">Common mistakes</a></li>
+            <li><a href="#faq">Questions roofing owners ask</a></li>
+          </ol>
+        </nav>
+
+        <div class="table-wrap">
+        <table class="summary-table">
+          <thead><tr><th>Roofing bottleneck</th><th>Agent</th><th>What your team still does</th></tr></thead>
+          <tbody>
+            <tr><td>Storm calls stack up faster than the office can answer</td><td>Storm and inspection call agent</td><td>Inspects roofs and escalates active leaks</td></tr>
+            <tr><td>Ad, form and call leads live in separate inboxes</td><td>Ad and web form response agent</td><td>Runs the inspection and owns the sales conversation</td></tr>
+            <tr><td>Missed callbacks start from scratch with zero context</td><td>Missed-call and photo collection</td><td>Reviews ground/indoor photos and calls back</td></tr>
+            <tr><td>Rain forces manual one-by-one rescheduling calls</td><td>Inspection &amp; weather rescheduling</td><td>Approves delayed days and handles conflicts</td></tr>
+            <tr><td>Estimates stall while homeowners compare or wait on insurance</td><td>Roofing estimate follow-up agent</td><td>Answers pricing, warranty and insurance questions</td></tr>
+            <tr><td>Signed customers keep calling for status and paperwork</td><td>Project update &amp; document reminders</td><td>Updates statuses and handles change orders</td></tr>
+            <tr><td>Past customers aren't contacted in slower months</td><td>Review &amp; past-customer check-in</td><td>Approves seasonal lists and public review replies</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="what-is-an-ai-agent">What AI automation looks like for a roofing company</h2>
+        <p>Good AI automation for roofing companies isn't about letting software estimate a roof from a blurry photo or talk to an insurance adjuster. It's about putting every inquiry into one shared pipeline—such as GoHighLevel or whatever CRM your office already runs—so every lead gets the same basic questions, a clear owner, and reliable follow-through.</p>
+        <p>In each workflow below, AI handles the narrow language step (classifying a storm inspection vs. a leak repair, reading a reply to an estimate check-in, summarizing a call) while rules handle deduplication, opt-outs and team notifications. Connections to your existing roofing CRM or calendar depend on what you already use and are confirmed before building.</p>
+
+        <h2>Capturing inspection requests</h2>
+        <p>The first three agents standardize how inspection requests arrive from phone calls, ads, forms and missed calls so nothing disappears during a storm rush.</p>
+
+        <h3 id="agent-1">1. Storm and inspection call agent</h3>
+        <p><strong>The problem:</strong> After a heavy storm, several homeowners call in a short window asking whether someone can inspect their roof, and overflow calls hit voicemail.</p>
+        <p><strong>The agent I'd build:</strong> An AI voice receptionist that captures the property ZIP code, callback number and issue type, then books within your scheduling rules.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Answers overflow calls and collects the property ZIP code and callback number first.</li>
+          <li>Asks whether the homeowner noticed an active leak, missing shingles or storm damage, or wants a replacement estimate.</li>
+          <li>Checks that the address falls inside your service area.</li>
+          <li>Offers an available inspection slot or logs a callback request for your office.</li>
+          <li>Flags any active interior leak as urgent and follows your escalation rules immediately.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-roofing/01-storm-inspection-call-agent.webp" alt="Example demo of a roofing call transcript for missing shingles after a storm beside an inspection booking summary" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: storm and inspection call agent. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-roofing/video-01-storm-call-intake-poster.webp" width="1200" height="750" aria-label="Demo video: three incoming roofing calls become separate pipeline cards for leak repair, storm inspection and replacement">
+            <source src="/assets/blog/ai-agents-for-roofing/video-01-storm-call-intake.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: three incoming roofing calls become separate cards for leak repair, storm inspection and replacement. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Never let the voice agent promise insurance coverage or estimate damage over the phone. Its job is intake, service-area verification and clean routing.</p>
+        <p>More details on voice intake are on the <a href="/ai-receptionist">AI receptionist</a> page.</p>
+
+        <h3 id="agent-2">2. Ad and web form response agent</h3>
+        <p><strong>The problem:</strong> Roofing inquiries come in from Google Ads, Facebook forms, your website and phone calls, often with incomplete details scattered across different tools.</p>
+        <p><strong>The agent I'd build:</strong> A unified lead-capture workflow that puts every inquiry into one pipeline, checks for duplicates, and starts a quick reply.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Receives the inquiry from your form or ad and logs its lead source.</li>
+          <li>Checks for an existing contact by phone or email so you don't create duplicate cards.</li>
+          <li>Sends a permitted first response asking about the roof issue and preferred inspection timing.</li>
+          <li>Uses the homeowner's reply to label the card as repair, storm inspection or full replacement.</li>
+          <li>Offers inspection times and notifies the assigned salesperson.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-roofing/02-ad-web-form-response.webp" alt="Example demo of a roofing CRM contact record combining website form, ad lead source and SMS reply beside a pipeline card" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: ad and web form response agent. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep the first response focused on one question and make sure every new card has a named sales rep attached so nobody assumes someone else called it.</p>
+        <p>See how we tie ads and forms into one pipeline on the <a href="/roofing-marketing">roofing marketing</a> page.</p>
+
+        <h3 id="agent-3">3. Missed-call and photo collection workflow</h3>
+        <p><strong>The problem:</strong> When you miss a call on a ladder and call back later, you start from scratch asking the same basic questions because voicemail gave you nothing.</p>
+        <p><strong>The agent I'd build:</strong> A missed-call text back that collects a short description and safe ground-level or indoor photos before your callback.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Sends a text after a missed call where messaging is permitted, with an opt-out line.</li>
+          <li>Asks what brought the homeowner to call.</li>
+          <li>Invites photos taken safely from the ground or indoors (such as a ceiling stain or fallen shingles in the yard)—explicitly telling homeowners never to climb onto a roof.</li>
+          <li>Saves the description and photos directly onto the contact record.</li>
+          <li>Creates a callback or inspection task for your team.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-roofing/03-missed-call-photo-collection.webp" alt="Example demo of a roofing SMS thread requesting a ceiling stain description and a safe indoor or ground-level photo alongside a CRM note panel" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: missed-call and photo collection workflow. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Always include the safety reminder not to get on the roof, and never let the workflow try to diagnose or quote damage from a photo.</p>
+        <p>Read more on the <a href="/missed-call-text-back">missed-call text-back</a> page and the <a href="/blog/missed-call-text-back">missed call text back guide</a>.</p>
+
+        <h2>Managing inspections and estimates</h2>
+        <p>Getting the inspection on the calendar is only half the battle. Weather shifts and long homeowner decisions are where good roofing leads stall.</p>
+
+        <h3 id="agent-4">4. Inspection reminder and weather rescheduling workflow</h3>
+        <p><strong>The problem:</strong> Rain or high wind can wipe out a full day of roof inspections, leaving the office scrambling to call homeowners one by one.</p>
+        <p><strong>The agent I'd build:</strong> An inspection reminder and weather-rescheduling workflow triggered only when your office approves a weather delay.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Sends standard inspection confirmation and reminders with any prep notes you choose (like gate access or pets indoors).</li>
+          <li>When the office marks a day's inspections as weather-delayed, gathers the affected appointments automatically.</li>
+          <li>Shows the office the exact homeowner list and message for sign-off before anything sends.</li>
+          <li>Sends each homeowner alternative inspection windows or a rescheduling link.</li>
+          <li>Updates confirmed new slots and flags unanswered or conflicting replies for a human call.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-roofing/04-inspection-weather-reschedule.webp" alt="Example demo of a roofing inspection calendar with a weather-delay banner and an office approval list of homeowners awaiting new times" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: inspection reminder and weather rescheduling workflow. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-roofing/video-02-weather-reschedule-poster.webp" width="1200" height="750" aria-label="Demo video: office marks inspections delayed for rain, approves messages, and appointments move to new calendar slots">
+            <source src="/assets/blog/ai-agents-for-roofing/video-02-weather-reschedule.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: office marks inspections delayed, approves messages, and appointments move to new slots. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Never hook weather rescheduling directly to a public forecast API without office approval—forecasts miss by a few miles all the time. Keep the human approval button in the middle.</p>
+        <p>More on inspection workflows is on our <a href="/roofing-marketing">roofing marketing</a> page.</p>
+
+        <h3 id="agent-5">5. Roofing estimate follow-up agent</h3>
+        <p><strong>The problem:</strong> Homeowners compare multiple bids, wait on an insurance adjuster, or push the project back a month, and busy reps stop checking in.</p>
+        <p><strong>The agent I'd build:</strong> A structured follow-up agent that checks in on open estimates without making pricing, warranty or insurance decisions.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Starts when the estimator marks an estimate as sent.</li>
+          <li>Sends a limited sequence of approved check-ins spaced sensibly over the next few weeks.</li>
+          <li>Classifies replies as ready to schedule, questions, waiting on insurance, later, or declined.</li>
+          <li>Pauses automation and assigns insurance, warranty and pricing questions straight to the salesperson.</li>
+          <li>Stops automatically when the job is signed, declined or the contact opts out.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-roofing/05-roofing-estimate-follow-up.webp" alt="Example demo of a roofing pipeline with stages Inspection Booked, Estimate Sent, Waiting on Customer and Signed, with a customer question assigned to sales" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: roofing estimate follow-up agent. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep the agent strictly out of insurance claim advice. If a homeowner asks how coverage works, hand that reply directly to your rep.</p>
+        <p>We also cover website chat intake for early questions on our <a href="/ai-chatbot">AI chatbot</a> page.</p>
+
+        <h2>Staying in touch after the job</h2>
+        <p>Once a contract is signed, clean administrative updates reduce inbound "when is the crew coming?" calls, and steady post-job outreach keeps your pipeline alive in slower seasons.</p>
+
+        <h3 id="agent-6">6. Project update and document reminder workflow</h3>
+        <p><strong>The problem:</strong> After signing, homeowners still need to return paperwork, pick shingle colors or confirm driveway access—and they often call the office asking what happens next.</p>
+        <p><strong>The agent I'd build:</strong> An administrative status workflow that sends project updates strictly from milestones your office records.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Starts when the sales card moves to Signed.</li>
+          <li>Sends a clear welcome message outlining the next administrative step.</li>
+          <li>Sends polite reminders for outstanding documents or access notes.</li>
+          <li>Sends status updates whenever the office moves the project to Scheduled, Materials Delivered or Completed.</li>
+          <li>Routes any questions about progress, scope changes or complaints directly to the project manager.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-roofing/06-project-update-document-reminder.webp" alt="Example demo of a roofing project status timeline showing Signed, Documents Pending, Scheduled and Completed with a customer update message" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: project update and document reminder workflow. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Only trigger updates from statuses your team genuinely keeps current. Stale statuses create confusing messages.</p>
+        <p>See how this connects to the full roofing system on <a href="/roofing-marketing">roofing marketing</a>.</p>
+
+        <h3 id="agent-7">7. Review and past-customer check-in agent</h3>
+        <p><strong>The problem:</strong> A homeowner doesn't replace a roof every year, so staying top of mind for referrals, maintenance checks and future storms takes consistent outreach nobody has time to do manually.</p>
+        <p><strong>The agent I'd build:</strong> A post-completion review request paired with an owner-approved seasonal check-in for eligible past customers.</p>
+        <p><strong>How it works:</strong></p>
+        <ol>
+          <li>Sends every completed customer the same honest-review request with no incentives or filtering.</li>
+          <li>Drafts public review replies and holds them for owner approval.</li>
+          <li>At an interval you choose, prepares a seasonal roof check-in for past customers who are eligible for marketing messages.</li>
+          <li>Shows the owner the exact contact list and message before anything sends.</li>
+          <li>Creates a new inspection lead card whenever a past customer replies that they want someone to take a look.</li>
+        </ol>
+        <figure class="demo-media">
+          <img src="/assets/blog/ai-agents-for-roofing/07-review-past-customer-checkin.webp" alt="Example demo of a two-panel roofing mockup showing a completed-project review request and a seasonal check-in that returns a past customer to the inspection pipeline" width="1200" height="750" loading="lazy">
+          <figcaption>Demo: review and past-customer check-in agent. Fictional example.</figcaption>
+        </figure>
+        <figure class="demo-media">
+          <video muted loop playsinline controls preload="metadata" poster="/assets/blog/ai-agents-for-roofing/video-03-past-customer-checkin-poster.webp" width="1200" height="750" aria-label="Demo video: a past roofing customer replies to a seasonal check-in and a new inspection card is created">
+            <source src="/assets/blog/ai-agents-for-roofing/video-03-past-customer-checkin.mp4" type="video/mp4">
+          </video>
+          <figcaption>Demo video: past customer replies to a seasonal check-in and a new inspection card is created. Fictional example.</figcaption>
+        </figure>
+        <p><strong>What to watch out for:</strong> Keep seasonal check-ins helpful and low-pressure, verify messaging permissions first, and always let the owner approve the audience before sending.</p>
+        <p>For the local search side that pairs with reviews, read our <a href="/blog/roofing-seo-guide">roofing SEO guide</a>.</p>
+
+        <h2 id="rollout">How to roll this out</h2>
+        <p>Pick one place where inspection requests arrive, standardize the four or five questions you ask, and make sure every new lead gets an owner in one pipeline before adding storm-day extras.</p>
+        <ol class="steps">
+          <li><strong>Unify intake first.</strong> Route web forms, ad leads and missed calls into one pipeline with duplicate checking.</li>
+          <li><strong>Standardize your intake questions.</strong> ZIP code, callback number, leak vs. inspection vs. replacement, and safe ground/indoor photo option.</li>
+          <li><strong>Test overflow and active-leak routing.</strong> Call your own number from an outside phone to verify active leaks escalate immediately.</li>
+          <li><strong>Add estimate follow-up next.</strong> Set a simple, polite check-in schedule and confirm pricing or insurance replies pause automation.</li>
+          <li><strong>Layer in weather rescheduling and post-job workflows last.</strong> Keep office approval in front of every weather-delay batch.</li>
+        </ol>
+        <p>Track simple numbers in your own account each month: inspection requests captured, missed calls recovered, open estimates followed up, and inspections rescheduled smoothly.</p>
+
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>
+          <li><strong>Letting an agent estimate roof damage from photos.</strong> Photos give context for the callback—nothing more.</li>
+          <li><strong>Promising or advising on insurance outcomes.</strong> Route all claim and coverage questions straight to your team.</li>
+          <li><strong>Sending weather-delay texts without office confirmation.</strong> Always review which appointments are actually moving first.</li>
+          <li><strong>Asking homeowners to climb on the roof for photos.</strong> Explicitly request ground-level or indoor photos only.</li>
+          <li><strong>Leaving estimates with no stop rule.</strong> Stop follow-up immediately when a job is signed, declined or opted out.</li>
+        </ul>
+
+        <h2 id="next-step">Where I'd start in your business</h2>
+        <p>Want to see where I'd start in your business? <a href="/#book">Book a call</a>. If you'd rather work through your marketing yourself, download the free <a href="/resources/roofing">Roofing Marketing Playbook</a>.</p>
+
+        <h2 id="faq">Questions roofing owners ask</h2>
+        <div class="faq-item"><h3>How can a roofing company use AI during storm season?</h3><p>An AI call and text workflow can answer overflow storm calls, collect ZIP codes and issue types, separate active leaks from routine inspections, and log every lead cleanly into one pipeline so no homeowner gets lost in voicemail.</p></div>
+        <div class="faq-item"><h3>Can an AI agent give a homeowner a roofing estimate?</h3><p>No, and it shouldn't try. Roof pricing depends on pitch, layers, decking, materials and an on-site inspection. Use the agent to capture details and book the inspection, then let your estimator write the quote.</p></div>
+        <div class="faq-item"><h3>Should an AI agent answer questions about insurance claims?</h3><p>No. Any question about coverage, deductibles or claim outcomes should pause automated follow-up and route directly to your salesperson or office.</p></div>
+        <div class="faq-item"><h3>Can roofing leads from ads, forms and phone calls go into one pipeline?</h3><p>Yes. A shared pipeline can capture leads from your website forms, ad platforms, missed calls and voice intake, check for duplicate contacts, and assign each new inspection request to a rep.</p></div>
+        <div class="faq-item"><h3>What should a roofing contractor automate first?</h3><p>Start with capturing inspection requests—either missed-call text back or unified web and ad lead response—so every inquiry gets an immediate reply and a clear owner.</p></div>
+        <div class="faq-item"><h3>How do I use automation during slower roofing months?</h3><p>Use an owner-approved seasonal check-in for eligible past customers and polite follow-up on older unclosed estimates, always respecting opt-outs and messaging permissions.</p></div>
+
+        <div class="author-bio">
+          <p><strong>About the author:</strong> Zain is the founder of <a href="/about">Scalura</a>, where he builds marketing and follow-up systems for HVAC, plumbing, roofing, remodeling, dental and medical businesses. Connect on <a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        </div>
+
+        <h2>More from the blog</h2>
+        <p>For search visibility and map rankings, read the <a href="/blog/roofing-seo-guide">roofing SEO guide</a>. For SMS follow-up wording, see the <a href="/blog/missed-call-text-back">missed call text back guide</a>. The service page is <a href="/roofing-marketing">roofing marketing</a>.</p>
+        </div>
+      </section>
+      </article>
+      <div class="container">
+        <section class="cta-band" aria-labelledby="cta-title">
+          <h2 id="cta-title">See where AI automation fits your roofing company</h2>
+          <p>Book a 30-minute call and we'll look at where inspection calls, weather reschedules or estimate follow-ups are backing up. Or download the free Roofing Marketing Playbook.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="/#book">Book the 30-minute call</a>
+            <a class="btn btn-secondary" href="/resources/roofing">Get the free roofing playbook</a>
+          </div>
+        </section>
+      </div>
+    </main>
+<footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="brand-logo">
+            <img src="/assets/logo_icon.png" alt="Scalura" width="287" height="475" style="height:38px;" loading="lazy" decoding="async">
+            <span class="logo-text-block">
+              <span class="logo-title" style="color:#fff;">SCALURA</span>
+              <span class="logo-sub" style="color:#4FC3F7;">Growth Systems</span>
+            </span>
+          </a>
+          <p>Growth systems for HVAC, plumbing, roofing, remodeling, dental practices, and medical clinics. One setup for the website, Google Business Profile, missed-call text-back, reviews, and follow-up.</p>
+          <p style="margin-top:10px;color:#fff;font-weight:600;">1(813) 796-7646</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Industries</p>
+          <ul>
+            <li><a href="/industries">All industries</a></li>
+            <li><a href="/hvac-marketing">HVAC contractors</a></li>
+            <li><a href="/plumbing-marketing">Plumbing</a></li>
+            <li><a href="/roofing-marketing">Roofing</a></li>
+            <li><a href="/home-remodeling-marketing">Home remodeling</a></li>
+            <li><a href="/dental-marketing">Dental practices</a></li>
+            <li><a href="/medical-practice-marketing">Medical clinics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">The system</p>
+          <ul>
+            <li><a href="/ai-receptionist">AI receptionist</a></li>
+            <li><a href="/missed-call-text-back">Missed-call text-back</a></li>
+            <li><a href="/hvac-marketing#local-services-ads">HVAC Google Ads</a></li>
+            <li><a href="/#services">Websites and follow-up</a></li>
+            <li><a href="/#tiers">Pricing</a></li>
+            <li><a href="/hvac-funnel">HVAC audit page</a></li>
+            <li><a href="/dental-funnel">Clinic audit page</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Company</p>
+          <ul>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/#real-results">Results</a></li>
+            <li><a href="https://pk.linkedin.com/in/aizain" target="_blank" rel="noopener">Founder LinkedIn</a></li>
+            <li><a href="/#book">Book a strategy call</a></li>
+            <li><a href="mailto:connect@scalura.com">connect@scalura.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Scalura</div>
+        <div>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-sticky-bar">
+    <a href="tel:18137967646" style="background:#1A3C8F;color:#fff;">Call Now</a>
+    <a href="/#book" style="background:#F6A623;color:#1A202C;">Book a Call</a>
+  </div>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
+  <script src="/assets/founder-avatar.js?v=4" defer></script>
+  <script src="/assets/nav-drawer.js?v=4" defer></script>
+</body>
+</html>
