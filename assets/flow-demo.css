@@ -2,6 +2,7 @@
 
 .flow-card { overflow: hidden; }
 .flow-demo {
+  container-type: inline-size;
   background: #E8EEF8;
   padding: 18px 16px 16px;
 }
@@ -126,7 +127,7 @@
 .flow-typing span:nth-child(3) { animation-delay: 0.3s; }
 .flow-handoff {
   flex: 1 1 180px;
-  min-width: 160px;
+  min-width: 0;
   background: #fff;
   border-radius: 18px;
   padding: 16px 14px;
@@ -202,6 +203,12 @@
   50% { transform: scaleY(1); }
 }
 
+@container (max-width: 520px) {
+  .flow-demo__stage { flex-direction: column; align-items: center; }
+  .flow-phone { width: min(100%, 280px); }
+  .flow-handoff { width: min(100%, 280px); }
+  .flow-phone__screen { min-height: 320px; }
+}
 @media (max-width: 720px) {
   .flow-demo__stage { flex-direction: column; align-items: center; }
   .flow-handoff { width: min(100%, 280px); }
