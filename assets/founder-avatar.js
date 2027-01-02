@@ -410,4 +410,49 @@ var LEAD_WEBHOOK_URL = 'PASTE_GHL_INBOUND_WEBHOOK_URL';
       requestAnimationFrame(function () { tip.classList.add('is-in'); });
     }, reduced ? 0 : 1200);
   }
+  // Allow the launcher to move left or right without changing tap-to-open.
+  launcher.style.touchAction = 'pan-y';
+  launcher.style.cursor = 'grab';
+  launcher.title = 'Drag left or right to move';
+  launcher.setAttribute('aria-label', 'Open a note from Zain, founder of Scalura. Use left and right arrow keys to move.');
+  var dragStart = null;
+  var suppressClick = false;
+  function setLauncherRight(right) {
+    var max = Math.max(8, window.innerWidth - launcher.offsetWidth - 8);
+    right = Math.max(8, Math.min(max, right));
+    dock.style.right = right + 'px';
+    if (window.innerWidth > 640) dialog.style.right = Math.max(16, Math.min(window.innerWidth - 396, right)) + 'px';
+    else dialog.style.right = '';
+  }
+  launcher.addEventListener('pointerdown', function (event) {
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    dragStart = { id: event.pointerId, x: event.clientX, right: window.innerWidth - launcher.getBoundingClientRect().right, moved: false };
+    launcher.setPointerCapture(event.pointerId);
+  });
+  launcher.addEventListener('pointermove', function (event) {
+    if (!dragStart || event.pointerId !== dragStart.id) return;
+    var dx = event.clientX - dragStart.x;
+    if (!dragStart.moved && Math.abs(dx) < 6) return;
+    dragStart.moved = true;
+    launcher.style.cursor = 'grabbing';
+    tip.style.display = 'none';
+    setLauncherRight(dragStart.right - dx);
+  });
+  launcher.addEventListener('pointerup', function (event) {
+    if (!dragStart || event.pointerId !== dragStart.id) return;
+    if (dragStart.moved) { suppressClick = true; window.setTimeout(function () { suppressClick = false; }, 500); }
+    dragStart = null;
+    launcher.style.cursor = 'grab';
+  });
+  launcher.addEventListener('pointercancel', function () { dragStart = null; launcher.style.cursor = 'grab'; });
+  launcher.addEventListener('click', function (event) { if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false; } }, true);
+  launcher.addEventListener('keydown', function (event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    tip.style.display = 'none';
+    setLauncherRight(window.innerWidth - launcher.getBoundingClientRect().right + (event.key === 'ArrowLeft' ? 24 : -24));
+  });
+  window.addEventListener('resize', function () { if (dock.style.right) setLauncherRight(parseFloat(dock.style.right)); });
+  
 })();
+

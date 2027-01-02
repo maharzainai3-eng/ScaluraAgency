@@ -40,8 +40,8 @@
 .nav-pill__logo img {
   width: 40px;
   height: 40px;
-  object-fit: cover;
-  border-radius: 50%;
+  object-fit: contain;
+  border-radius: 0;
 }
 .nav-pill__word {
   display: none;
@@ -284,8 +284,17 @@ html.nav-lock { overflow: hidden; }
   .phone-pill, .logo-sub { display: none; }
 }
 .showcase-card { margin: 0; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px -16px rgba(13,36,97,.35); }
-.showcase-card img { display: block; width: 100%; height: auto; background: #E8EEF8; }
-.showcase-card img[src*="/assets/proof/"] { height: 440px; object-fit: cover; object-position: top center; }
+.showcase-card img { display: block; width: 100%; max-width: 100%; height: auto; background: #E8EEF8; }
+.showcase-card img[src*="assets/proof/"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
 .showcase-card figcaption { padding: 12px 14px 14px; font-size: 13px; line-height: 1.45; color: #475569; }
 .showcase-tag { display: inline-block; margin: 0 0 6px; padding: 3px 8px; border-radius: 999px; background: #EFF6FF; color: #1A3C8F; font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
 .showcase-tag.is-real { background: #ECFDF5; color: #065F46; }

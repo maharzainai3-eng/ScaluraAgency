@@ -95,10 +95,10 @@
 .founder-dot { pointer-events: none; }
 .founder-dot {
   position: absolute;
-  right: 2px;
-  bottom: 2px;
-  width: 12px;
-  height: 12px;
+  right: 8px;
+  bottom: 8px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: #22C55E;
   border: 2px solid #FFFFFF;
