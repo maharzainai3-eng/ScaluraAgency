@@ -298,9 +298,21 @@
     <div class="container">
       <h2>Example brand boards</h2>
       <p class="showcase-lead">These are sample designs for a generic “Your Company.” They are not a client logo, and they are not a finished rebrand.</p>
-      <!-- Replace files in /assets/showcase/branding/: logo-lockup.webp, brand-board.webp, rollout.webp. -->
+      <div class="showcase-lead-loop">
+        <figure class="showcase-card">
+          <video class="showcase-loop-video" muted loop playsinline preload="none" poster="/assets/showcase/branding/brand-boards-poster.webp" width="960" height="960" aria-label="Looping example brand boards for a generic Your Company, cycling through the logo lockup, colors and type, and the same mark on a website, Google profile, and van. Not a client brand.">
+            <source src="/assets/showcase/branding/brand-boards-loop.webm" type="video/webm">
+            <source src="/assets/showcase/branding/brand-boards-loop.mp4" type="video/mp4">
+            <img src="/assets/showcase/branding/brand-boards-loop.gif" width="960" height="960" alt="Looping example brand boards for a generic Your Company, cycling through the logo lockup, colors and type, and the same mark on a website, Google profile, and van. Not a client brand." loading="lazy" decoding="async">
+          </video>
+          <button type="button" class="showcase-loop-toggle" aria-pressed="true">Play example</button>
+          <figcaption><span class="showcase-tag">Example</span> Example brand boards for a generic Your Company. Not a client brand.</figcaption>
+        </figure>
+      </div>
       <div class="showcase-grid">
-        <figure class="showcase-card"><img src="/assets/showcase/branding/logo-lockup.webp" width="1200" height="760" alt="Example logo lockup for Your Company on light and dark backgrounds" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Example</span> Example logo for Your Company, shown on a light background and on a dark truck or sign.</figcaption></figure><figure class="showcase-card"><img src="/assets/showcase/branding/brand-board.webp" width="1200" height="760" alt="Example brand board with colors and type for Your Company" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Example</span> Example colors and type. Not a client brand.</figcaption></figure><figure class="showcase-card"><img src="/assets/showcase/branding/rollout.webp" width="1200" height="760" alt="Example of the same Your Company mark on a website, a Google profile, and a truck" loading="lazy" decoding="async"><figcaption><span class="showcase-tag">Example</span> Example rollout: website, Google profile, and truck or sign. Not a finished install.</figcaption></figure>
+        <figure class="showcase-card"><picture><source srcset="/assets/showcase/branding/logo-lockup.avif" type="image/avif"><source srcset="/assets/showcase/branding/logo-lockup.webp" type="image/webp"><img src="/assets/showcase/branding/logo-lockup.png" width="1000" height="1000" alt="Example logo lockup for a generic Your Company on a light background, a dark van side, and a dark shop sign. Not a client brand." loading="lazy" decoding="async"></picture><figcaption><span class="showcase-tag">Example</span> Example logo for Your Company, shown on a light background and on a dark truck or sign.</figcaption></figure>
+        <figure class="showcase-card"><picture><source srcset="/assets/showcase/branding/brand-board.avif" type="image/avif"><source srcset="/assets/showcase/branding/brand-board.webp" type="image/webp"><img src="/assets/showcase/branding/brand-board.png" width="1000" height="1000" alt="Example colors and type for a generic Your Company: navy, amber, sky, paper, and ink, with Inter headings and body text. Not a client brand." loading="lazy" decoding="async"></picture><figcaption><span class="showcase-tag">Example</span> Example colors and type. Not a client brand.</figcaption></figure>
+        <figure class="showcase-card"><picture><source srcset="/assets/showcase/branding/rollout.avif" type="image/avif"><source srcset="/assets/showcase/branding/rollout.webp" type="image/webp"><img src="/assets/showcase/branding/rollout.png" width="1000" height="1000" alt="Example rollout of the same Your Company mark on a website hero, a Google Business Profile, and a dark van side. Not a client brand." loading="lazy" decoding="async"></picture><figcaption><span class="showcase-tag">Example</span> Example rollout: website, Google profile, and truck or sign. Not a finished install.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -380,6 +392,7 @@
     <a href="#book" style="background:#F6A623;color:#1A202C;">$500 audit</a>
   </div>
   <script src="/assets/site-nav.js?v=9" defer></script>
+  <script src="/assets/showcase-loop.js?v=1" defer></script>
   <link rel="stylesheet" href="/assets/founder-avatar.css?v=4">
   <script src="/assets/founder-avatar.js?v=4" defer></script>
   <script src="/assets/theme.js?v=2" defer></script>
