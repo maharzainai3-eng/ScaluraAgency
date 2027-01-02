@@ -1463,7 +1463,11 @@
     .result-shot img {
       display: block;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       height: auto;
+      object-fit: contain;
+      transform: none;
     }
     .result-shot figcaption {
       padding: 8px 12px 10px;
@@ -2333,7 +2337,7 @@
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
-<link rel="stylesheet" href="/assets/site-nav.css?v=8">
+<link rel="stylesheet" href="/assets/site-nav.css?v=9">
   <link rel="stylesheet" href="/assets/theme.css?v=6">
   <link rel="stylesheet" href="/assets/flow-demo.css?v=2">
 </head>
@@ -3128,7 +3132,7 @@
           <span class="result-kicker">HVAC</span>
           <h3 class="result-title">Missed calls turn into booked jobs</h3>
           <figure class="result-shot"><picture><source srcset="/assets/showcase/ghl/hvac.webp" type="image/webp"><img src="/assets/showcase/ghl/hvac.png" width="968" height="772" alt="Annotated GoHighLevel workflow: a missed incoming call is detected, then an SMS text-back step follows" loading="lazy" decoding="async"></picture><figcaption>Real screenshot from our GoHighLevel build</figcaption></figure>
-          <figure class="result-shot"><img src="/assets/proof/google-hvac-page-one.webp" width="1080" height="936" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for hvac marketing agency. Results vary by location and device.</figcaption></figure>
+          <figure class="result-shot"><img src="/assets/proof/google-hvac-page-one.webp?v=2" width="900" height="1689" alt="Phone screenshot of Google results for hvac marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for hvac marketing agency. Results vary by location and device.</figcaption></figure>
           <p>When nobody answers, a text asks what is wrong and a service visit lands on the calendar. Someone on your team still confirms the time.</p>
           <ul class="setup-checks"><li>Missed-call text-back</li><li>A visit on the calendar</li><li>Staff confirm the job</li></ul>
         </article>
@@ -3157,7 +3161,7 @@
           <span class="result-kicker">Dental</span>
           <h3 class="result-title">Patients request a visit in a few taps</h3>
           <figure class="result-shot"><picture><source srcset="/assets/showcase/ghl/dental.avif" type="image/avif"><source srcset="/assets/showcase/ghl/dental.webp" type="image/webp"><img src="/assets/showcase/ghl/dental.png" width="968" height="780" alt="Annotated GoHighLevel booking screen: a patient picks a time, a confirmation email is sent, and a person confirms the booking" loading="lazy" decoding="async"></picture><figcaption>Real screenshot from our GoHighLevel build</figcaption></figure>
-          <figure class="result-shot"><img src="/assets/proof/google-dental-page-one.webp" width="1080" height="912" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for dental marketing agency. Results vary by location and device.</figcaption></figure>
+          <figure class="result-shot"><img src="/assets/proof/google-dental-page-one.webp?v=2" width="900" height="1924" alt="Phone screenshot of Google results for dental marketing agency, with scalura.com first" loading="lazy" decoding="async"><figcaption>Real phone screenshot, Dec 9, 2026. Google results for dental marketing agency. Results vary by location and device.</figcaption></figure>
           <p>A patient picks a time, a confirmation email goes out, and a person confirms the booking.</p>
           <ul class="setup-checks"><li>Pick a time</li><li>Confirmation email</li><li>A person confirms the booking</li></ul>
         </article>
@@ -3328,14 +3332,13 @@
 .pageone__row{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:start;justify-items:center}
 .pageone__item{margin:0;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;min-width:0;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .pageone__item.is-in{opacity:1;transform:none}
-.pageone__item:nth-child(2){margin-top:48px}
 .pageone__pill{display:inline-block;max-width:100%;margin:0 0 16px;padding:11px 18px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;line-height:1.3;text-align:center}
 .pageone__pill--navy{background:#1A3C8F}
 .pageone__pill--amber{background:#C47D0E}
-.pageone__phone{width:min(340px,100%);margin:0 auto;padding:12px 12px 0;border-radius:40px 40px 28px 28px;background:#0b0d12;box-shadow:0 28px 40px -24px rgba(13,36,97,.45);-webkit-mask-image:linear-gradient(#000 0%,#000 64%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 64%,transparent 100%)}
-.pageone__screen{position:relative;overflow:hidden;border-radius:30px 30px 0 0;background:#fff}
-.pageone__screen img{display:block;width:100%;max-width:100%;height:auto}
-.pageone__screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(to bottom,rgba(244,247,251,0),#F4F7FB 90%);pointer-events:none}
+.pageone__phone{width:min(340px,100%);max-width:100%;margin:0 auto;padding:12px;border-radius:40px;background:#0b0d12;box-shadow:0 28px 40px -24px rgba(13,36,97,.45);overflow:visible}
+.pageone__screen{position:relative;overflow:visible;border-radius:28px;background:#fff;min-width:0}
+.pageone__open{display:block;border-radius:28px;max-width:100%}
+.pageone__screen img{display:block;width:100%;max-width:100%;min-width:0;height:auto;object-fit:contain;object-position:center;transform:none;border-radius:28px}
 .pageone__cap{margin:14px 0 0;width:100%;max-width:340px;text-align:center;font-size:13px;line-height:1.45;color:#64748B}
 .pageone__note{margin:36px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.5;color:#64748B}
 @media (hover:hover){
@@ -3344,7 +3347,7 @@
 @media (max-width:800px){
   .pageone{padding:48px 0 120px}
   .pageone__row{grid-template-columns:1fr;gap:44px;justify-items:center}
-  .pageone__item,.pageone__item:nth-child(2){width:100%;max-width:none;margin-top:0}
+  .pageone__item{width:100%;max-width:none;margin-top:0}
   .pageone__phone{width:min(84vw,340px)}
   .pageone__pill,.pageone__cap{max-width:min(84vw,340px)}
   .pageone__lead{font-size:15px;margin-bottom:32px;padding:0 20px}
@@ -3361,21 +3364,21 @@
   <figure class="pageone__item">
     <span class="pageone__pill pageone__pill--navy">Phone search: HVAC marketing agency</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/google-hvac-page-one.webp" srcset="assets/proof/google-hvac-page-one-1x.webp 540w, assets/proof/google-hvac-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of Google results for hvac marketing agency, with scalura.com first in this result" width="1080" height="936" loading="lazy" decoding="async">
+      <a class="pageone__open" href="assets/proof/google-hvac-page-one.webp?v=2"><img src="assets/proof/google-hvac-page-one.webp?v=2" srcset="assets/proof/google-hvac-page-one-1x.webp?v=2 450w, assets/proof/google-hvac-page-one.webp?v=2 900w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of Google results for hvac marketing agency, with scalura.com first in this result" width="900" height="1689" loading="lazy" decoding="async"></a>
     </div></div>
     <figcaption class="pageone__cap">Google results for “hvac marketing agency” on one phone, December 9, 2026. Where the phone was is not recorded. Results vary by location and device.</figcaption>
   </figure>
   <figure class="pageone__item">
     <span class="pageone__pill pageone__pill--amber">Phone search: dental marketing agency</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/google-dental-page-one.webp" srcset="assets/proof/google-dental-page-one-1x.webp 540w, assets/proof/google-dental-page-one.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of Google results for dental marketing agency, with scalura.com first in this result" width="1080" height="912" loading="lazy" decoding="async">
+      <a class="pageone__open" href="assets/proof/google-dental-page-one.webp?v=2"><img src="assets/proof/google-dental-page-one.webp?v=2" srcset="assets/proof/google-dental-page-one-1x.webp?v=2 450w, assets/proof/google-dental-page-one.webp?v=2 900w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of Google results for dental marketing agency, with scalura.com first in this result" width="900" height="1924" loading="lazy" decoding="async"></a>
     </div></div>
     <figcaption class="pageone__cap">Google results for “dental marketing agency” on one phone, December 9, 2026. Where the phone was is not recorded. Results vary by location and device.</figcaption>
   </figure>
   <figure class="pageone__item">
     <span class="pageone__pill pageone__pill--navy">One ChatGPT reply</span>
     <div class="pageone__phone"><div class="pageone__screen">
-      <img src="assets/proof/chatgpt-scalura-services.webp" srcset="assets/proof/chatgpt-scalura-services-1x.webp 540w, assets/proof/chatgpt-scalura-services.webp 1080w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of one ChatGPT reply describing Scalura from its website" width="1080" height="1024" loading="lazy" decoding="async">
+      <a class="pageone__open" href="assets/proof/chatgpt-scalura-services.webp?v=2"><img src="assets/proof/chatgpt-scalura-services.webp?v=2" srcset="assets/proof/chatgpt-scalura-services-1x.webp?v=2 450w, assets/proof/chatgpt-scalura-services.webp?v=2 900w" sizes="(max-width: 800px) calc(84vw - 24px), 316px" alt="Phone screenshot from December 9, 2026 of one ChatGPT reply describing Scalura from its website" width="900" height="1200" loading="lazy" decoding="async"></a>
     </div></div>
     <figcaption class="pageone__cap">One ChatGPT reply on a phone, December 9, 2026, describing Scalura from its website. A single reply is not a standing placement.</figcaption>
   </figure>
